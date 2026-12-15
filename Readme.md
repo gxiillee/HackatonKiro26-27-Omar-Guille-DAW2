@@ -6,6 +6,8 @@
   <img src="images/apser-logo.png" alt="Logotipo de Apser" height="60">
 </p>
 
+> **▶ Para probar nuestra solución, afda · dona:** `npm install` → `npm run seed` → `npm start` y abre http://localhost:3000. Instrucciones completas y usuarios de demo en [Cómo arrancar afda · dona](#cómo-arrancar-afda--dona-demo).
+
 # Hackathon Kiro AWS × Campus Digital FP
 
 *Briefing interno*
@@ -112,16 +114,52 @@ La evaluación ponderada se aplica a cada participante o pareja finalista sobre 
 
 ## Cómo arrancar afda · dona (demo)
 
-Requisitos: Node.js 24 o superior (usa el SQLite integrado `node:sqlite`, sin compilar nada).
+**Requisitos:** [Node.js](https://nodejs.org) 24 o superior. No hace falta instalar ninguna base de datos: usa el SQLite que ya trae Node (`node:sqlite`).
 
-```powershell
+```bash
+git clone https://github.com/gxiillee/HackatonKiro26-27-Omar-Guille-DAW2.git
+cd HackatonKiro26-27-Omar-Guille-DAW2
 npm install
-npm run seed     # crea data/afda-dona.db con los datos ficticios de data/demo
-npm start        # http://localhost:3000
+npm run seed      # crea la base con los datos ficticios (147 donantes, 794 donaciones)
+npm start         # abre http://localhost:3000
 ```
 
-Acceso de demo: `gestion@afda-demo.test` / `Demo-Gestion-2026!` (o `admin@afda-demo.test` / `Demo-Admin-2026!`).
+> Si te saltas `npm run seed`, la base se crea sola en el primer arranque.
 
-Flujo de la demo: login → panel (cifras reales de la BD) → Donantes → ficha de Carmen Royo (recurrente, deducción 312,50 €) → **Emitir certificado 2026** → imprimir/PDF → abrir la verificación pública del QR. Desde el panel, **Emitir los N** genera todos los certificados pendientes del ejercicio.
+### Acceso de demo
 
-Para volver a dejar la base limpia antes de una demo: para el servidor y ejecuta `npm run seed`.
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Gestión | `gestion@afda-demo.test` | `Demo-Gestion-2026!` |
+| Administración | `admin@afda-demo.test` | `Demo-Admin-2026!` |
+
+Todos los datos son **ficticios** (personas, NIF, importes y la propia entidad). El logo es un marcador provisional.
+
+### Qué probar (5 minutos)
+
+**Parte pública (sin entrar):**
+1. `http://localhost:3000` → portada: cifras del año, calculadora de cuánto desgrava, el sol de los 12 meses.
+2. **Dona** → elige importe y mira en vivo cuánto te cuesta de verdad. *(No se cobra nada: no hay pasarela de pago.)*
+3. **Verificar certificado** → pega el código de un certificado emitido.
+
+**Área de gestión (botón "Área de gestión"):**
+1. **Panel** → cifras reales de la base de datos.
+2. **Donantes** → filtros con recuento, búsqueda instantánea (tecla `/`), mini-histórico de 5 años.
+3. Entra en un donante → línea temporal y simulador ("¿y si dona algo más?").
+4. **Emitir certificado** → checklist del art. 24 de la Ley 49/2002 y, al emitir, sello + QR.
+5. **Imprimir o guardar PDF**, y escanea el QR (o pulsa "Verificación pública").
+6. **Nueva donación** → busca un donante con el teclado y mira el impacto en vivo.
+7. Desde el panel, **Emitir los N** genera de golpe todos los certificados pendientes del año.
+
+Accesibilidad: botón ♿ arriba a la derecha (modo oscuro, alto contraste, texto grande, sin animaciones). Todo se puede usar solo con teclado; `Ctrl/⌘ + K` abre la paleta de comandos.
+
+### Volver a empezar
+
+Para el servidor (`Ctrl + C`) y ejecuta `npm run seed`: la base vuelve a su estado inicial.
+
+### Estructura
+
+- `src/` → la aplicación (Express 5 + SQLite): `server.js` (rutas), `db.js` (esquema y datos), `dominio.js` (NIF, recurrencia, deducciones).
+- `data/demo/` → datos ficticios de partida.
+- `docs/mockups/` → diseños de alta fidelidad y sistema de diseño (`00-design-system.html`).
+- `docs/analisis/` → análisis y requisitos.
