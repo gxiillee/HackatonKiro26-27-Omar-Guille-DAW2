@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoja de ruta · afda · dona (Omar y Guille)</title>
+<style>
+  :root{
+    --turq:#00BBB4; --prim:#00756F; --prim-d:#005A55; --tinte:#E2F5F4;
+    --fondo:#F7FAF9; --sup:#fff; --tinta:#0B2B2A; --sec:#46605E;
+    --sol:#FFD166; --sol-t:#FFF3D6; --coral:#C2452D; --borde:#D5E3E1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 system-ui,"Segoe UI",sans-serif;color:var(--tinta);background:var(--fondo)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px 60px}
+  header{position:relative;overflow:hidden;background:var(--prim-d);color:#fff;padding:44px 0 56px;margin-bottom:28px}
+  header::before,header::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+  header::before{width:420px;height:420px;background:var(--turq);top:-160px;right:-80px}
+  header::after{width:260px;height:260px;background:var(--sol);bottom:-170px;left:10%;opacity:.35}
+  header .wrap{position:relative;padding-bottom:0}
+  .sol{display:inline-block;width:46px;height:46px;vertical-align:middle;margin-right:10px}
+  h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:.2em 0 .1em;letter-spacing:-.02em}
+  header p{margin:0;max-width:640px;font-size:1.1rem;opacity:.92}
+  .tag{display:inline-block;background:var(--sol);color:var(--tinta);font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+  h2{font-size:1.35rem;margin:42px 0 14px;display:flex;align-items:center;gap:10px}
+  h2 .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--prim);color:#fff;font-size:.95rem}
+  .card{background:var(--sup);border:1px solid var(--borde);border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgb(0 117 111/.06),0 8px 24px rgb(0 117 111/.06)}
+  .grid{display:grid;gap:14px}
+  @media(min-width:700px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
+  .big{font-size:1.25rem;font-weight:600;line-height:1.4}
+  .big mark{background:linear-gradient(transparent 60%,var(--sol) 60%);color:inherit}
+  /* fases */
+  .fases{display:grid;gap:12px}
+  @media(min-width:800px){.fases{grid-template-columns:repeat(5,1fr)}}
+  .fase{position:relative;border-radius:14px;padding:14px;background:var(--sup);border:1px solid var(--borde)}
+  .fase b{display:block;margin:4px 0 4px}
+  .fase small{color:var(--sec);display:block;line-height:1.4}
+  .fase.hecho{background:var(--tinte);border-color:#9fd8d4}
+  .fase.ahora{border:2px solid var(--coral);box-shadow:0 0 0 4px #c2452d1a}
+  .estado{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;display:inline-block}
+  .hecho .estado{background:var(--prim);color:#fff}
+  .ahora .estado{background:var(--coral);color:#fff}
+  .luego .estado{background:#e8eeed;color:var(--sec)}
+  /* timeline */
+  .tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--turq);margin-left:8px}
+  .tl li{position:relative;padding:0 0 14px 22px}
+  .tl li::before{content:"";position:absolute;left:-9px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--sup);border:3px solid var(--prim)}
+  .tl li.stop::before{background:var(--coral);border-color:var(--coral)}
+  .tl time{font-weight:700;color:var(--prim-d);font-variant-numeric:tabular-nums;margin-right:6px}
+  /* personas */
+  .persona h3{margin:0 0 6px;display:flex;align-items:center;gap:10px}
+  .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--tinta)}
+  .persona ul{margin:6px 0 0;padding-left:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--tinte);color:var(--prim-d);border-radius:999px;padding:4px 12px;font-weight:600;font-size:.9rem}
+  .chip.k{background:var(--sol-t);color:#6b4600}
+  .sw{border-radius:12px;overflow:hidden;border:1px solid var(--borde);background:var(--sup)}
+  .sw div{height:64px}
+  .sw p{margin:0;padding:8px 10px;font-size:.85rem}
+  .sw code{font-size:.8rem;color:var(--sec)}
+  ol.reglas{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  ol.reglas li{counter-increment:r;background:var(--sup);border:1px solid var(--borde);border-radius:12px;padding:12px 14px 12px 52px;position:relative}
+  ol.reglas li::before{content:counter(r);position:absolute;left:14px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--sol);display:grid;place-items:center;font-weight:800}
+  .todo label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--borde);cursor:pointer}
+  .todo input{width:20px;height:20px;accent-color:var(--prim);margin-top:2px;flex:none}
+  a{color:var(--prim)}
+  a:focus-visible,input:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;box-shadow:0 0 0 6px var(--sol)}
+  .docs{columns:2 240px;padding-left:18px}
+  footer{margin-top:40px;color:var(--sec);font-size:.9rem}
+  @media (prefers-reduced-motion:no-preference){
+    .sol .rayos{transform-origin:50% 50%;animation:gira 30s linear infinite}
+    @keyframes gira{to{transform:rotate(360deg)}}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="tag">Solo para Omar y Guille 🤫</span>
+    <h1><svg class="sol" viewBox="0 0 48 48" aria-hidden="true"><g class="rayos" stroke="#FFD166" stroke-width="2.5" stroke-linecap="round"><line x1="24" y1="2" x2="24" y2="8"/><line x1="24" y1="40" x2="24" y2="46"/><line x1="2" y1="24" x2="8" y2="24"/><line x1="40" y1="24" x2="46" y2="24"/><line x1="8.4" y1="8.4" x2="12.7" y2="12.7"/><line x1="35.3" y1="35.3" x2="39.6" y2="39.6"/><line x1="8.4" y1="39.6" x2="12.7" y2="35.3"/><line x1="35.3" y1="12.7" x2="39.6" y2="8.4"/></g><circle cx="24" cy="24" r="9" fill="none" stroke="#fff" stroke-width="3"/></svg>afda · dona — nuestra hoja de ruta</h1>
+    <p>Lo que vamos a hacer, quién hace qué y las reglas para no liarla. Lo largo está en <code>docs/analisis/</code>; esto es la chuleta.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="idea">
+    <h2 id="idea"><span class="n">💡</span>La idea en 10 segundos</h2>
+    <div class="card big">
+      La <mark>subweb de donaciones de AFDA</mark> (asociación de ansiedad y depresión de Aragón).
+      Hoy, si donas, pides el certificado por email y alguien lo hace a mano. Con nosotros:
+      <mark>registro → certificado legal en un clic → QR verificable → listo para la renta</mark>.
+      Moderna, accesible y bonita. Su turquesa, pero que por fin cumpla el contraste 😉
+    </div>
+  </section>
+
+  <section aria-labelledby="fases">
+    <h2 id="fases"><span class="n">1</span>Por dónde vamos</h2>
+    <div class="fases">
+      <div class="fase hecho"><span class="estado">✓ Hecho</span><b>Análisis</b><small>Reto, ley, requisitos, arquitectura, extras y decisiones (docs 01–11)</small></div>
+      <div class="fase ahora"><span class="estado">● Ahora</span><b>Diseño visual</b><small>Mockups: login, panel, donantes, certificado, verificación y móvil</small></div>
+      <div class="fase luego"><span class="estado">Luego</span><b>Preparar el día D</b><small>Email a AFDA, preguntar por Codex, probar Puppeteer, prompts listos</small></div>
+      <div class="fase luego"><span class="estado">Día D</span><b>Construir</b><small>Kiro: steering → specs → tareas. 3 h. El núcleo primero</small></div>
+      <div class="fase luego"><span class="estado">12:30</span><b>Pitch</b><small>3 min: problema → demo + QR en el móvil → Kiro → impacto</small></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="quien">
+    <h2 id="quien"><span class="n">2</span>Quién hace qué <small style="font-weight:400;color:var(--sec);font-size:.9rem">(propuesta, cambiadlo si queréis)</small></h2>
+    <div class="grid g2">
+      <div class="card persona">
+        <h3><span class="av" style="background:var(--turq)">O</span>Omar · el que pilota Kiro</h3>
+        <ul>
+          <li>Steering + specs (requisitos → diseño → tareas)</li>
+          <li>Ejecuta las tareas y hace commits <code>[T-x.y]</code></li>
+          <li>Núcleo: entidad, donantes, donaciones, certificado</li>
+        </ul>
+      </div>
+      <div class="card persona">
+        <h3><span class="av" style="background:var(--sol)">G</span>Guille · Codex, QA y diseño</h3>
+        <ul>
+          <li>Revisa cada bloque con Codex (errores, seguridad)</li>
+          <li>Datos sintéticos, textos legales, README y checklists</li>
+          <li>Prueba con teclado, a 320 px y con NVDA; prepara el pitch</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:10px">🔁 <b>A las 10:50 cambiamos de rol</b> (los dos tenemos que saber explicar Kiro ante el jurado).</p>
+  </section>
+
+  <section aria-labelledby="dia">
+    <h2 id="dia"><span class="n">3</span>El día D (09:00 → 12:00)</h2>
+    <div class="card">
+      <ol class="tl">
+        <li><time>09:00</time>Steering + requisitos (pegamos los docs 02, 03 y 11)</li>
+        <li><time>09:20</time>Diseño + tareas; las revisamos antes de dar a "ejecutar"</li>
+        <li><time>09:35</time><b>Núcleo</b>: entidad · donantes · donaciones · certificado</li>
+        <li class="stop"><time>10:50</time><b>PUNTO DE CONTROL</b>: ¿funciona de punta a punta? Si no, nada de extras. Etiqueta <code>v1-nucleo</code> + cambio de rol</li>
+        <li><time>11:00</time>Extras de la oleada 1: QR, login, RGPD, panel de accesibilidad, sello animado</li>
+        <li><time>11:35</time>Pulido: teclado, contraste, 320 px, README</li>
+        <li><time>11:50</time>Push final + ensayo del pitch</li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="stack">
+    <h2 id="stack"><span class="n">4</span>Con qué lo hacemos</h2>
+    <div class="chips">
+      <span class="chip">Node 26</span><span class="chip">Express 5</span><span class="chip">SQLite (node:sqlite)</span>
+      <span class="chip">Nunjucks (SSR)</span><span class="chip">Zod</span><span class="chip">Helmet + CSRF</span>
+      <span class="chip">bcryptjs</span><span class="chip">Puppeteer (PDF)</span><span class="chip">qrcode</span>
+      <span class="chip">View Transitions</span><span class="chip">node:test</span><span class="chip">axe</span>
+      <span class="chip k">Kiro · 2.000 créditos</span><span class="chip k">Codex · revisión</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="look">
+    <h2 id="look"><span class="n">5</span>Cómo se va a ver: "Sol sereno"</h2>
+    <div class="grid g4">
+      <div class="sw"><div style="background:#00BBB4"></div><p><b>Turquesa AFDA</b><br><code>#00BBB4</code> · solo decoración</p></div>
+      <div class="sw"><div style="background:#00756F"></div><p><b>Primario</b><br><code>#00756F</code> · botones y enlaces</p></div>
+      <div class="sw"><div style="background:#FFD166"></div><p><b>Sol</b><br><code>#FFD166</code> · logros y recurrentes</p></div>
+      <div class="sw"><div style="background:#C2452D"></div><p><b>Coral</b><br><code>#C2452D</code> · solo "Emitir"</p></div>
+    </div>
+    <p>El sol del logo es todo el sistema gráfico: indicador de carga, anillo de meses, sello del certificado e insignia de recurrente. Animaciones <b>calmadas</b> (es salud mental): amanecer al entrar, sello-sol que se estampa, rayos que se encienden. Nada de confeti.</p>
+  </section>
+
+  <section aria-labelledby="reglas">
+    <h2 id="reglas"><span class="n">6</span>Reglas de oro</h2>
+    <ol class="reglas">
+      <li><b>El núcleo antes que nada.</b> Sin núcleo, los extras no puntúan.</li>
+      <li><b>Todo sale de una tarea de Kiro.</b> Commit con <code>[T-x.y]</code>. Codex revisa, no construye.</li>
+      <li><b>Accesible desde la primera pantalla</b> (steering), no "al final".</li>
+      <li><b>Datos 100 % inventados.</b> Ni NIF reales ni el IBAN de AFDA.</li>
+      <li><b>Push al terminar cada bloque</b>, no a las 11:59.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="pend">
+    <h2 id="pend"><span class="n">7</span>Antes del día D</h2>
+    <div class="card todo">
+      <label><input type="checkbox"> Email a AFDA pidiendo permiso para usar su logo (plan B: una marca ficticia)</label>
+      <label><input type="checkbox"> Preguntar a la organización si podemos usar Codex</label>
+      <label><input type="checkbox"> Probar <code>npm i puppeteer</code> con la red del instituto</label>
+      <label><input type="checkbox"> Cerrar los mockups (siguiente fase)</label>
+      <label><input type="checkbox"> Confirmar en la web de la AEAT los % de deducción</label>
+      <label><input type="checkbox"> Ensayar el pitch una vez cronometrado</label>
+    </div>
+  </section>
+
+  <section aria-labelledby="docs">
+    <h2 id="docs"><span class="n">📚</span>Los docs largos</h2>
+    <ul class="docs">
+      <li><a href="analisis/01-contexto-y-estrategia.md">01 Estrategia</a></li>
+      <li><a href="analisis/02-marco-legal-y-fiscal.md">02 Ley y fiscal</a></li>
+      <li><a href="analisis/03-requisitos.md">03 Requisitos</a></li>
+      <li><a href="analisis/04-datos-arquitectura-y-pantallas.md">04 Arquitectura</a></li>
+      <li><a href="analisis/05-propuestas-kiro-y-pitch.md">05 Kiro y pitch</a></li>
+      <li><a href="analisis/07-funcionalidades-extra.md">07 Extras</a></li>
+      <li><a href="analisis/08-herramientas-ia-kiro-codex.md">08 Kiro y Codex</a></li>
+      <li><a href="analisis/09-calidad-codigo.md">09 Calidad de código</a></li>
+      <li><a href="analisis/10-decisiones.md">10 Decisiones</a></li>
+      <li><a href="analisis/11-ideas-visuales-afda.md">11 Ideas visuales AFDA</a></li>
+    </ul>
+  </section>
+
+  <footer>Hecho para nosotros dos. No es entregable 🙂</footer>
+</main>
+</body>
+</html>

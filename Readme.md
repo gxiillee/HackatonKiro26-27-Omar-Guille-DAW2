@@ -109,3 +109,19 @@ La evaluación ponderada se aplica a cada participante o pareja finalista sobre 
 | **Presentación** | 15 % | Claridad del pitch, demo con datos realistas y respuestas al jurado. |
 
 *Regla del núcleo obligatorio: la funcionalidad se valora sobre el núcleo obligatorio (hasta el 80 % de su peso). Las mejoras y el desafío completan el 20 % restante. Si el núcleo no funciona, las mejoras no puntúan.*
+
+## Cómo arrancar afda · dona (demo)
+
+Requisitos: Node.js 24 o superior (usa el SQLite integrado `node:sqlite`, sin compilar nada).
+
+```powershell
+npm install
+npm run seed     # crea data/afda-dona.db con los datos ficticios de data/demo
+npm start        # http://localhost:3000
+```
+
+Acceso de demo: `gestion@afda-demo.test` / `Demo-Gestion-2026!` (o `admin@afda-demo.test` / `Demo-Admin-2026!`).
+
+Flujo de la demo: login → panel (cifras reales de la BD) → Donantes → ficha de Carmen Royo (recurrente, deducción 312,50 €) → **Emitir certificado 2026** → imprimir/PDF → abrir la verificación pública del QR. Desde el panel, **Emitir los N** genera todos los certificados pendientes del ejercicio.
+
+Para volver a dejar la base limpia antes de una demo: para el servidor y ejecuta `npm run seed`.

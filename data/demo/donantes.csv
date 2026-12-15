@@ -1,0 +1,148 @@
+﻿id;ref;tipo;nombre;apellidos;nif;domicilio;cp;municipio;provincia;email;privacidad_version;privacidad_fecha;activo;creado_en
+1;DON-0001;FISICA;Carmen;Royo Lasierra;33654161D;Calle de las Acacias, 22, 7º Dcha.;22520;Fraga;Huesca;carmen.royo@example.com;1.0;2022-03-14;1;2022-03-14
+2;DON-0002;FISICA;Laura;Gil Lacasa;79634021V;Avenida de la Ribera, 118, 5º A;44002;Teruel;Teruel;laura.gil@example.com;1.0;2022-03-14;1;2022-03-14
+3;DON-0003;FISICA;Sergio;Pardo Escartín;31476509C;Calle de los Tilos, 128, 1º C;50014;Zaragoza;Zaragoza;;1.0;2022-03-14;1;2022-03-14
+4;DON-0004;FISICA;Fátima;Lahoz Ortega;X1727604M;Calle de las Eras, 60, 4º Dcha.;44002;Teruel;Teruel;fatima.lahoz@example.com;1.0;2022-03-14;1;2022-03-14
+5;DON-0005;FISICA;Javier;Lanuza Bernad;54993881F;Avenida Mayor, 110, 5º Izda.;50015;Zaragoza;Zaragoza;javier.lanuza@example.com;1.1;2026-03-27;1;2026-03-27
+6;DON-0006;FISICA;Unai;Sancho Pueyo;60275394F;Paseo del Carmen, 124;50830;Villanueva de Gállego;Zaragoza;;1.1;2026-10-10;1;2026-10-10
+7;DON-0007;JURIDICA;Logística Ebro Verde Demo SL;;B45816188;Calle de las Acacias, 118;22001;Huesca;Huesca;rsc@example.com;1.0;2022-03-14;1;2022-03-14
+8;DON-0008;JURIDICA;Cierzo Digital Estudio Demo SL;;B06983548;Calle de la Huerta, 75;28029;Madrid;Madrid;admin@example.com;1.1;2026-06-30;1;2026-06-30
+9;DON-0009;FISICA;Andreea;Ionescu Marín;X4583813M;Plaza del Ebro, 84, 6º D;50011;Zaragoza;Zaragoza;;1.0;2024-12-20;0;2024-12-20
+10;DON-0010;FISICA;María;Iglesias Torres;Y3773830G;Calle del Ebro, 81;08014;Barcelona;Barcelona;maria.iglesias12@example.com;1.0;2024-11-15;1;2024-11-15
+11;DON-0011;FISICA;Sonia;Muñoz Cebrián;35631011D;Camino de los Tilos, 63;22002;Huesca;Huesca;sonia.munoz85@example.com;1.1;2026-10-01;1;2026-10-01
+12;DON-0012;FISICA;Marta;Gracia Gómez;54557824F;Calle de los Almendros, 64;26005;Logroño;La Rioja;marta.gracia59@example.com;1.0;2022-06-28;1;2022-06-28
+13;DON-0013;FISICA;Antonio;Gil Lázaro;Y4770631P;Calle de la Fuente, 17, 2º B;50007;Zaragoza;Zaragoza;;1.0;2024-10-06;1;2024-10-06
+14;DON-0014;FISICA;Eva;Ortiz Cebrián;79736240R;Calle de Goya, 3, 6º Izda.;50008;Zaragoza;Zaragoza;eva.ortiz39@example.com;1.0;2024-11-05;1;2024-11-05
+15;DON-0015;FISICA;Andreea;Ramos Labarta;X1465111B;Calle del Moncayo, 115, 3º Izda.;50017;Zaragoza;Zaragoza;;1.0;2025-01-05;1;2025-01-05
+16;DON-0016;FISICA;Carmen;Pueyo Herrero;43971958Y;Camino de la Paz, 3, 9º B;50004;Zaragoza;Zaragoza;carmen.pueyo57@example.com;1.0;2024-09-21;1;2024-09-21
+17;DON-0017;FISICA;Ana;Martínez Lacasa;30617934N;Plaza del Pilar, 125, 1º C;50600;Ejea de los Caballeros;Zaragoza;ana.martinez23@example.com;1.0;2024-01-23;1;2024-01-23
+18;DON-0018;FISICA;Yeray;Labarta Molina;28729834M;Camino del Molino, 29, 9º B;50005;Zaragoza;Zaragoza;yeray.labarta14@example.com;1.1;2025-08-12;1;2025-08-12
+19;DON-0019;FISICA;Daniel;Jiménez Lanuza;37120075F;Avenida de Goya, 20, 1º B;50800;Zuera;Zaragoza;daniel.jimenez56@example.com;1.0;2023-06-20;1;2023-06-20
+20;DON-0020;FISICA;Ainhoa;López Delgado;18235618E;Plaza de Goya, 19, 8º Izda.;22005;Huesca;Huesca;;1.0;2022-04-18;1;2022-04-18
+21;DON-0021;FISICA;Ana Belén;Labarta Gimeno;41625842M;Paseo de las Moreras, 89;50003;Zaragoza;Zaragoza;;1.0;2023-10-17;1;2023-10-17
+22;DON-0022;FISICA;Marcos;Pardo Royo;25739322E;Camino de las Moreras, 27, 4º B;31002;Pamplona;Navarra;;1.1;2025-11-09;1;2025-11-09
+23;DON-0023;FISICA;Silvia;Jiménez Lanuza;64234478D;Calle de las Moreras, 70;50006;Zaragoza;Zaragoza;silvia.jimenez64@example.com;1.1;2026-08-17;1;2026-08-17
+24;DON-0024;FISICA;Mercedes;Molina Pardo;61682121P;Calle de los Tilos, 84, 8º D;50180;Utebo;Zaragoza;mercedes.molina58@example.com;1.0;2024-11-27;1;2024-11-27
+25;DON-0025;FISICA;Pilar;Gómez Serrano;53406046T;Calle de la Fuente, 34, 4º C;44001;Teruel;Teruel;pilar.gomez94@example.com;1.1;2025-08-16;1;2025-08-16
+26;DON-0026;FISICA;María José;Gil Casaus;Y5739815H;Calle de la Paz, 117, 2º D;50011;Zaragoza;Zaragoza;mariajose.gil32@example.com;1.1;2026-04-20;1;2026-04-20
+27;DON-0027;FISICA;Luis;Usón Ortiz;40600328S;Camino de los Almendros, 92, 7º A;50015;Zaragoza;Zaragoza;;1.1;2026-02-16;1;2026-02-16
+28;DON-0028;FISICA;Alberto;Sánchez Bielsa;53189637K;Calle de la Huerta, 1;50430;María de Huerva;Zaragoza;alberto.sanchez43@example.com;1.0;2023-05-21;1;2023-05-21
+29;DON-0029;FISICA;Álvaro;Molina Moreno;50185360G;Calle de San Miguel, 71, 3º B;22700;Jaca;Huesca;alvaro.molina84@example.com;1.0;2023-02-14;1;2023-02-14
+30;DON-0030;FISICA;Ignacio;Romero Ruiz;64621842F;Avenida Mayor, 123, 3º C;50012;Zaragoza;Zaragoza;;1.1;2026-09-27;1;2026-09-27
+31;DON-0031;FISICA;Mercedes;Ortega Delgado;66039597L;Camino del Gállego, 140, 9º A;44500;Andorra;Teruel;mercedes.ortega46@example.com;1.0;2022-02-15;1;2022-02-15
+32;DON-0032;FISICA;Andreea;Urrea Usón;12163110C;Avenida del Pilar, 62, 9º Izda.;50018;Zaragoza;Zaragoza;andreea.urrea70@example.com;1.1;2025-12-15;1;2025-12-15
+33;DON-0033;FISICA;Mei;Labarta Jiménez;66373661P;Calle de la Huerta, 58, 1º D;50008;Zaragoza;Zaragoza;;1.1;2026-08-04;1;2026-08-04
+34;DON-0034;FISICA;Joaquín;Martín Sánchez;45307374L;Avenida Mayor, 106;50013;Zaragoza;Zaragoza;joaquin.martin82@example.com;1.0;2023-11-17;1;2023-11-17
+35;DON-0035;FISICA;Hugo;Marín Morales;69073349W;Plaza de San Miguel, 14, 5º C;50013;Zaragoza;Zaragoza;hugo.marin90@example.com;1.1;2025-09-22;1;2025-09-22
+36;DON-0036;FISICA;Francisco Javier;Muñoz Rubio;14541461X;Avenida de los Olivos, 11;50013;Zaragoza;Zaragoza;franciscojavier.munoz76@example.com;1.1;2025-11-11;1;2025-11-11
+37;DON-0037;FISICA;Diego;Escartín Sancho;54099002N;Calle del Pilar, 133;50009;Zaragoza;Zaragoza;;1.1;2025-08-23;1;2025-08-23
+38;DON-0038;FISICA;Héctor;Molina Lasierra;25996519X;Calle de los Pinos, 72, 2º D;31011;Pamplona;Navarra;;1.1;2026-08-05;1;2026-08-05
+39;DON-0039;FISICA;Nuria;Escartín Castillo;51186189B;Avenida de la Huerta, 86, 7º Dcha.;50015;Zaragoza;Zaragoza;nuria.escartin76@example.com;1.0;2024-09-24;1;2024-09-24
+40;DON-0040;FISICA;Javier;Álvarez Ramos;49285690W;Plaza Mayor, 57, 4º Dcha.;50006;Zaragoza;Zaragoza;;1.1;2026-09-18;1;2026-09-18
+41;DON-0041;FISICA;Manuel;Sánchez Molina;76613775Q;Avenida de las Acacias, 104, 1º B;50300;Calatayud;Zaragoza;manuel.sanchez90@example.com;1.0;2023-01-13;1;2023-01-13
+42;DON-0042;FISICA;Sonia;Delgado Escartín;76539319B;Plaza del Moncayo, 78;28015;Madrid;Madrid;;1.0;2024-04-20;1;2024-04-20
+43;DON-0043;FISICA;Hugo;Artigas López;56673120Q;Calle de la Estación, 119;28004;Madrid;Madrid;hugo.artigas72@example.com;1.1;2026-07-16;1;2026-07-16
+44;DON-0044;FISICA;Sonia;Muñoz Cebrián;56484804R;Camino Mayor, 42, 7º Dcha.;44500;Andorra;Teruel;;1.0;2022-09-27;1;2022-09-27
+45;DON-0045;FISICA;Óscar;Lanuza Tena;77047199M;Calle de los Pinos, 86, 2º Izda.;44002;Teruel;Teruel;oscar.lanuza44@example.com;1.0;2024-10-26;1;2024-10-26
+46;DON-0046;FISICA;Ainhoa;Pardo Navarro;49162520C;Calle del Gállego, 131, 6º A;50017;Zaragoza;Zaragoza;;1.0;2025-02-20;1;2025-02-20
+47;DON-0047;FISICA;Begoña;Martín Navarro;41546775N;Calle de los Tilos, 115, 1º Dcha.;22300;Barbastro;Huesca;;1.1;2026-11-14;1;2026-11-14
+48;DON-0048;FISICA;Ioana;Tena Serrano;67096757F;Calle de los Tilos, 45;22005;Huesca;Huesca;;1.1;2025-10-25;1;2025-10-25
+49;DON-0049;FISICA;María Pilar;Sanz Ortiz;46379615T;Plaza de los Almendros, 104, 7º B;50011;Zaragoza;Zaragoza;mariapilar.sanz60@example.com;1.1;2026-06-16;1;2026-06-16
+50;DON-0050;FISICA;Unai;Villanueva Morales;Y9275091X;Plaza Mayor, 56, 9º D;50007;Zaragoza;Zaragoza;;1.0;2023-02-26;1;2023-02-26
+51;DON-0051;FISICA;Ana Belén;Labarta Rubio;69293961K;Paseo del Carmen, 72, 1º Dcha.;50013;Zaragoza;Zaragoza;;1.0;2024-09-08;1;2024-09-08
+52;DON-0052;FISICA;Rosa;Lasierra Pardo;77392948H;Camino de la Estación, 4;50300;Calatayud;Zaragoza;;1.1;2026-02-17;1;2026-02-17
+53;DON-0053;FISICA;María Pilar;Artigas Sancho;28130890G;Plaza de las Acacias, 30, 5º D;31011;Pamplona;Navarra;mariapilar.artigas79@example.com;1.1;2026-03-27;1;2026-03-27
+54;DON-0054;FISICA;Víctor;Bernad Castillo;54674539C;Camino del Moncayo, 62;08014;Barcelona;Barcelona;;1.0;2025-01-12;1;2025-01-12
+55;DON-0055;FISICA;Diego;Torres Pueyo;37656292W;Calle de la Huerta, 119, 6º D;50011;Zaragoza;Zaragoza;diego.torres42@example.com;1.0;2024-04-21;1;2024-04-21
+56;DON-0056;FISICA;Lorena;Gómez Martín;21488986V;Calle de los Pinos, 70, 2º D;22520;Fraga;Huesca;lorena.gomez33@example.com;1.1;2025-08-13;1;2025-08-13
+57;DON-0057;FISICA;José Luis;Lorente Lahoz;46691655E;Paseo del Ebro, 46, 9º C;50600;Ejea de los Caballeros;Zaragoza;joseluis.lorente42@example.com;1.0;2022-04-25;1;2022-04-25
+58;DON-0058;FISICA;Mercedes;Rubio Sanz;62492007H;Plaza Mayor, 117, 5º C;50010;Zaragoza;Zaragoza;;1.0;2025-04-26;1;2025-04-26
+59;DON-0059;FISICA;Irene;Lacasa Ramos;43635885D;Plaza de la Fuente, 117, 3º B;22001;Huesca;Huesca;;1.1;2025-09-15;1;2025-09-15
+60;DON-0060;FISICA;Rubén;Pueyo Pérez;31433963R;Avenida del Carmen, 59, 1º B;50002;Zaragoza;Zaragoza;ruben.pueyo21@example.com;1.0;2023-07-22;1;2023-07-22
+61;DON-0061;FISICA;Álvaro;Ramos Gracia;X2155497Y;Avenida de los Olivos, 26;50006;Zaragoza;Zaragoza;;1.1;2026-09-16;1;2026-09-16
+62;DON-0062;FISICA;Marta;Gracia Labarta;71860209K;Camino de los Olivos, 3, 3º D;22400;Monzón;Huesca;marta.gracia96@example.com;1.0;2024-11-20;1;2024-11-20
+63;DON-0063;FISICA;Rosa;Díaz Pueyo;23428190E;Camino de la Fuente, 92;50410;Cuarte de Huerva;Zaragoza;;1.1;2026-02-08;1;2026-02-08
+64;DON-0064;FISICA;María Pilar;Marín Hernández;66828739P;Camino de Goya, 82;28045;Madrid;Madrid;mariapilar.marin10@example.com;1.0;2022-10-16;1;2022-10-16
+65;DON-0065;FISICA;Víctor;Urrea Delgado;55213723S;Camino del Gállego, 135, 6º Dcha.;50009;Zaragoza;Zaragoza;victor.urrea94@example.com;1.1;2026-02-27;1;2026-02-27
+66;DON-0066;FISICA;Elena;Aznar Lasierra;59686481D;Paseo del Moncayo, 90, 7º Izda.;50017;Zaragoza;Zaragoza;elena.aznar58@example.com;1.1;2026-02-18;1;2026-02-18
+67;DON-0067;FISICA;Ionuț;Lázaro Hernández;59354851Q;Calle de las Acacias, 135, 5º D;50010;Zaragoza;Zaragoza;ionut.lazaro1@example.com;1.0;2024-01-13;1;2024-01-13
+68;DON-0068;FISICA;Raquel;Artigas Navarro;73409860R;Camino de la Huerta, 71;44002;Teruel;Teruel;;1.1;2026-01-15;1;2026-01-15
+69;DON-0069;FISICA;Teresa;Romero Rubio;63102421N;Calle de los Pinos, 94, 7º C;50003;Zaragoza;Zaragoza;teresa.romero41@example.com;1.1;2025-10-16;1;2025-10-16
+70;DON-0070;FISICA;Sara;Martínez Cebrián;31362468J;Plaza de los Almendros, 32, 3º Dcha.;50009;Zaragoza;Zaragoza;;1.1;2025-06-27;1;2025-06-27
+71;DON-0071;FISICA;Ignacio;Lázaro Sancho;10989167C;Calle de las Eras, 18, 6º Dcha.;22520;Fraga;Huesca;ignacio.lazaro1@example.com;1.0;2023-06-11;1;2023-06-11
+72;DON-0072;FISICA;Natalia;Gil Lorente;72808594R;Calle de los Pinos, 136, 7º B;50180;Utebo;Zaragoza;;1.0;2023-01-27;1;2023-01-27
+73;DON-0073;FISICA;Mercedes;Gil Molina;57813718K;Calle de los Almendros, 36, 1º Dcha.;22003;Huesca;Huesca;mercedes.gil46@example.com;1.0;2022-02-11;1;2022-02-11
+74;DON-0074;FISICA;María;Lázaro Gracia;X7279174L;Calle de las Acacias, 64, 9º A;50015;Zaragoza;Zaragoza;maria.lazaro43@example.com;1.1;2025-06-28;1;2025-06-28
+75;DON-0075;FISICA;Iván;Ibáñez Molina;28985926S;Camino de la Huerta, 43, 8º C;50011;Zaragoza;Zaragoza;ivan.ibanez80@example.com;1.0;2023-01-11;1;2023-01-11
+76;DON-0076;FISICA;Francisco Javier;Sánchez Martínez;70852490R;Calle de Goya, 107, 9º Dcha.;50013;Zaragoza;Zaragoza;;1.0;2024-03-05;1;2024-03-05
+77;DON-0077;FISICA;Elena;Hernández Royo;41352774Q;Calle del Molino, 126, 2º A;50017;Zaragoza;Zaragoza;elena.hernandez54@example.com;1.0;2024-08-09;1;2024-08-09
+78;DON-0078;FISICA;Lorena;Gracia Lacasa;28510481A;Paseo de San Miguel, 100, 6º Dcha.;31008;Pamplona;Navarra;;1.1;2026-07-21;1;2026-07-21
+79;DON-0079;FISICA;Manuel;Aznar Jiménez;49509462F;Camino del Carmen, 91, 6º A;50008;Zaragoza;Zaragoza;;1.0;2024-09-12;1;2024-09-12
+80;DON-0080;FISICA;Carlos;Villanueva Gómez;44095495X;Camino de las Moreras, 10;50009;Zaragoza;Zaragoza;;1.0;2022-02-06;1;2022-02-06
+81;DON-0081;FISICA;Ángel;Escartín Ortega;X3129451W;Camino del Carmen, 78, 2º Dcha.;50013;Zaragoza;Zaragoza;;1.0;2023-01-18;1;2023-01-18
+82;DON-0082;FISICA;Patricia;Pérez Lorente;45314405N;Camino de San Miguel, 67, 6º A;50002;Zaragoza;Zaragoza;patricia.perez82@example.com;1.0;2024-08-15;1;2024-08-15
+83;DON-0083;FISICA;Lucía;Jiménez Cebrián;44516635C;Camino de la Ribera, 111, 1º Izda.;50410;Cuarte de Huerva;Zaragoza;lucia.jimenez24@example.com;1.0;2024-07-24;1;2024-07-24
+84;DON-0084;FISICA;Mei;Navarro Álvarez;36318198W;Paseo de los Pinos, 114;44003;Teruel;Teruel;mei.navarro92@example.com;1.1;2026-07-08;1;2026-07-08
+85;DON-0085;FISICA;Nuria;Vicente Lacasa;74736640A;Calle de la Ribera, 126, 8º Izda.;50017;Zaragoza;Zaragoza;;1.1;2026-06-19;1;2026-06-19
+86;DON-0086;FISICA;Inés;Lahoz Sanz;16026082G;Camino del Huerva, 59;50002;Zaragoza;Zaragoza;;1.0;2025-02-17;1;2025-02-17
+87;DON-0087;FISICA;Ainhoa;Ortiz Blasco;78866451A;Plaza de la Fuente, 137, 7º Izda.;50004;Zaragoza;Zaragoza;ainhoa.ortiz11@example.com;1.0;2022-08-03;1;2022-08-03
+88;DON-0088;FISICA;Víctor;Lázaro Urrea;56175117D;Camino de la Libertad, 132;44003;Teruel;Teruel;victor.lazaro14@example.com;1.1;2025-10-19;1;2025-10-19
+89;DON-0089;FISICA;Diego;Lafuente Lahoz;48129143X;Calle del Huerva, 15, 1º C;22003;Huesca;Huesca;diego.lafuente79@example.com;1.1;2026-06-10;1;2026-06-10
+90;DON-0090;FISICA;Antonio;Cebrián Usón;57358606X;Calle de la Estación, 123, 2º Dcha.;50015;Zaragoza;Zaragoza;;1.0;2024-11-11;1;2024-11-11
+91;DON-0091;FISICA;Yeray;Ruiz Molina;36860230Q;Camino del Huerva, 45, 3º B;50015;Zaragoza;Zaragoza;;1.0;2024-12-04;1;2024-12-04
+92;DON-0092;FISICA;Montse;Bielsa Lacasa;55770834C;Plaza del Carmen, 21, 8º Dcha.;50003;Zaragoza;Zaragoza;montse.bielsa43@example.com;1.1;2026-03-04;1;2026-03-04
+93;DON-0093;FISICA;Sonia;Ortega Delgado;14251329T;Calle de las Eras, 100, 4º D;22300;Barbastro;Huesca;;1.1;2026-08-07;1;2026-08-07
+94;DON-0094;FISICA;Noelia;Usón Rubio;42723826S;Calle Mayor, 50, 2º A;50410;Cuarte de Huerva;Zaragoza;;1.0;2023-02-09;1;2023-02-09
+95;DON-0095;FISICA;Eva;Pérez Vicente;41479052R;Calle de las Eras, 93, 4º Dcha.;28015;Madrid;Madrid;;1.0;2025-04-11;1;2025-04-11
+96;DON-0096;FISICA;Ana Belén;Pardo Díaz;52230151A;Calle de las Acacias, 36;50014;Zaragoza;Zaragoza;;1.0;2023-04-07;1;2023-04-07
+97;DON-0097;FISICA;Miguel;Jiménez Gómez;24022368H;Calle de las Acacias, 93;50300;Calatayud;Zaragoza;miguel.jimenez6@example.com;1.0;2025-04-06;1;2025-04-06
+98;DON-0098;FISICA;Pablo;Delgado Ortiz;52902588N;Camino de los Tilos, 27, 3º Dcha.;50010;Zaragoza;Zaragoza;pablo.delgado26@example.com;1.1;2026-10-24;1;2026-10-24
+99;DON-0099;FISICA;Montse;Iglesias Lázaro;76259802J;Calle de San Miguel, 107, 7º D;50180;Utebo;Zaragoza;montse.iglesias1@example.com;1.1;2025-10-06;1;2025-10-06
+100;DON-0100;FISICA;Miguel;Sancho Gimeno;34479298K;Paseo del Cierzo, 92, 8º D;50430;María de Huerva;Zaragoza;;1.0;2023-01-22;1;2023-01-22
+101;DON-0101;FISICA;Ignacio;Romero Cortés;66419228N;Plaza del Pilar, 38, 1º Dcha.;50430;María de Huerva;Zaragoza;;1.1;2026-05-26;1;2026-05-26
+102;DON-0102;FISICA;David;Gil Lasierra;37235588Z;Camino del Carmen, 29, 7º C;50004;Zaragoza;Zaragoza;;1.1;2026-02-21;1;2026-02-21
+103;DON-0103;FISICA;María;Ibáñez Ramos;10622749S;Plaza del Cierzo, 93, 6º Izda.;50015;Zaragoza;Zaragoza;maria.ibanez7@example.com;1.1;2026-08-07;1;2026-08-07
+104;DON-0104;FISICA;Irene;Díaz Sánchez;19947096R;Avenida de las Moreras, 28, 7º Dcha.;50001;Zaragoza;Zaragoza;;1.1;2026-09-09;1;2026-09-09
+105;DON-0105;FISICA;Pilar;Molina Pardo;38495840G;Calle de las Acacias, 118;50007;Zaragoza;Zaragoza;pilar.molina66@example.com;1.0;2022-05-28;1;2022-05-28
+106;DON-0106;FISICA;Natalia;Marín Marín;51118258E;Calle del Gállego, 17, 9º Izda.;50010;Zaragoza;Zaragoza;natalia.marin44@example.com;1.0;2023-10-07;1;2023-10-07
+107;DON-0107;FISICA;Andreea;Morales Usón;25522764D;Avenida de la Ribera, 29, 9º Dcha.;50500;Tarazona;Zaragoza;;1.1;2026-06-12;1;2026-06-12
+108;DON-0108;FISICA;José Luis;Delgado Lázaro;X8521794H;Calle de los Pinos, 68, 1º Izda.;50014;Zaragoza;Zaragoza;joseluis.delgado50@example.com;1.1;2026-04-17;1;2026-04-17
+109;DON-0109;FISICA;Cristina;Lanuza Navarro;Y2685990H;Camino de las Eras, 7, 2º Dcha.;50002;Zaragoza;Zaragoza;;1.0;2024-06-02;1;2024-06-02
+110;DON-0110;FISICA;Wei;Lahoz Gracia;69161939L;Paseo de las Acacias, 7;44002;Teruel;Teruel;;1.0;2024-10-25;1;2024-10-25
+111;DON-0111;FISICA;Mohamed;Bernad Sanz;28911121Y;Camino de la Paz, 3, 4º D;50013;Zaragoza;Zaragoza;;1.0;2022-10-19;1;2022-10-19
+112;DON-0112;FISICA;Yeray;Pérez Moreno;29406545X;Avenida de la Paz, 127, 4º Dcha.;50017;Zaragoza;Zaragoza;;1.0;2022-07-03;1;2022-07-03
+113;DON-0113;FISICA;Jaime;Blasco Pardo;40695609F;Camino del Huerva, 98;50430;María de Huerva;Zaragoza;;1.0;2022-02-18;1;2022-02-18
+114;DON-0114;FISICA;Héctor;Lasierra Romero;31135474Y;Camino del Huerva, 93, 3º C;50006;Zaragoza;Zaragoza;hector.lasierra67@example.com;1.1;2026-07-01;1;2026-07-01
+115;DON-0115;FISICA;Wei;Moreno Gómez;54690075P;Calle de la Paz, 115, 4º Izda.;50018;Zaragoza;Zaragoza;wei.moreno42@example.com;1.0;2023-04-10;1;2023-04-10
+116;DON-0116;FISICA;Alba;Sanz Tena;10640338D;Avenida de la Estación, 67, 6º D;44001;Teruel;Teruel;;1.0;2022-06-11;1;2022-06-11
+117;DON-0117;FISICA;Jaime;Martínez Iglesias;79308856A;Calle del Sol, 13;50003;Zaragoza;Zaragoza;;1.0;2024-10-18;1;2024-10-18
+118;DON-0118;FISICA;María Pilar;Usón Lasierra;75273898G;Camino de San Miguel, 29, 6º B;50014;Zaragoza;Zaragoza;mariapilar.uson23@example.com;1.0;2025-03-05;1;2025-03-05
+119;DON-0119;FISICA;Natalia;Navarro Muñoz;50773715L;Avenida de las Acacias, 106, 2º B;50300;Calatayud;Zaragoza;;1.1;2026-05-20;1;2026-05-20
+120;DON-0120;FISICA;Begoña;Lasierra Labarta;32516060V;Plaza de la Ribera, 15, 4º Izda.;22520;Fraga;Huesca;begona.lasierra1@example.com;1.1;2025-09-04;1;2025-09-04
+121;DON-0121;FISICA;Adrián;Martínez Lahoz;18553659L;Paseo de la Fuente, 40, 3º A;22400;Monzón;Huesca;adrian.martinez12@example.com;1.1;2026-03-08;1;2026-03-08
+122;DON-0122;FISICA;Teresa;Lanuza Ortega;32892375Y;Plaza de la Estación, 58;50002;Zaragoza;Zaragoza;teresa.lanuza31@example.com;1.0;2024-09-15;1;2024-09-15
+123;DON-0123;FISICA;Manuel;Gómez Bernad;73346627H;Calle de la Fuente, 86, 7º D;50010;Zaragoza;Zaragoza;;1.0;2024-11-16;1;2024-11-16
+124;DON-0124;FISICA;Begoña;Sancho Martín;12007246G;Calle de los Almendros, 68, 9º C;28015;Madrid;Madrid;begona.sancho75@example.com;1.1;2026-07-25;1;2026-07-25
+125;DON-0125;FISICA;Sergio;Martín Rubio;26171989J;Camino de las Moreras, 48;08036;Barcelona;Barcelona;sergio.martin72@example.com;1.0;2022-03-27;1;2022-03-27
+126;DON-0126;FISICA;Natalia;Delgado Aznar;35324202C;Paseo del Ebro, 120;50500;Tarazona;Zaragoza;natalia.delgado32@example.com;1.0;2024-12-16;1;2024-12-16
+127;DON-0127;FISICA;Marta;Díaz Navarro;Y7940382Z;Calle del Moncayo, 133, 7º D;50009;Zaragoza;Zaragoza;marta.diaz92@example.com;1.0;2023-10-16;1;2023-10-16
+128;DON-0128;FISICA;Paula;Navarro Iglesias;36891903H;Calle del Sol, 29, 7º Dcha.;50009;Zaragoza;Zaragoza;paula.navarro41@example.com;1.0;2022-08-10;1;2022-08-10
+129;DON-0129;FISICA;Nuria;Morales Molina;11766931Q;Avenida Mayor, 74, 1º C;22005;Huesca;Huesca;;1.1;2025-11-09;1;2025-11-09
+130;DON-0130;FISICA;Ionuț;Vicente Usón;29152084K;Calle Mayor, 111, 1º C;50005;Zaragoza;Zaragoza;;1.0;2024-08-15;1;2024-08-15
+131;DON-0131;FISICA;Adrián;Gil Herrero;19400233D;Camino de la Huerta, 23, 9º B;50600;Ejea de los Caballeros;Zaragoza;adrian.gil54@example.com;1.1;2025-12-10;1;2025-12-10
+132;DON-0132;FISICA;Julia;Hernández Pérez;44925661Z;Calle de Goya, 128, 1º D;50004;Zaragoza;Zaragoza;;1.0;2023-12-14;1;2023-12-14
+133;DON-0133;FISICA;Raquel;Jiménez Serrano;25966915F;Avenida de Goya, 99, 6º D;22002;Huesca;Huesca;raquel.jimenez60@example.com;1.1;2026-02-14;1;2026-02-14
+134;DON-0134;FISICA;Ignacio;Usón Ruiz;35303469X;Camino de la Paz, 68;50015;Zaragoza;Zaragoza;;1.1;2026-03-27;1;2026-03-27
+135;DON-0135;JURIDICA;Talleres Moncayo Norte SL;;B01371459;Calle del Gállego, 34, 1º B;50015;Zaragoza;Zaragoza;contacto134@example.com;1.0;2024-01-26;1;2024-01-26
+136;DON-0136;JURIDICA;Hortalizas del Huerva SL;;B68279512;Paseo de los Olivos, 64, 4º B;22001;Huesca;Huesca;contacto135@example.com;1.0;2024-11-12;1;2024-11-12
+137;DON-0137;JURIDICA;Farmacia Delicias Ficticia SL;;B79744678;Plaza de los Tilos, 112, 2º A;50180;Utebo;Zaragoza;contacto136@example.com;1.0;2022-01-19;1;2022-01-19
+138;DON-0138;JURIDICA;Construcciones Ribera Alta SA;;A08752545;Avenida del Moncayo, 108, 8º C;50018;Zaragoza;Zaragoza;contacto137@example.com;1.0;2024-11-16;1;2024-11-16
+139;DON-0139;JURIDICA;Panadería Las Eras SL;;B42407684;Camino de la Paz, 24, 5º A;50018;Zaragoza;Zaragoza;contacto138@example.com;1.0;2024-10-23;1;2024-10-23
+140;DON-0140;JURIDICA;Asesoría Lanuza y Asociados SL;;B18572099;Plaza del Carmen, 109, 2º A;22001;Huesca;Huesca;;1.0;2023-11-21;1;2023-11-21
+141;DON-0141;JURIDICA;Clínica Dental Sonrisa Ficticia SL;;B57137283;Paseo de la Ribera, 68, 9º Dcha.;50007;Zaragoza;Zaragoza;contacto140@example.com;1.0;2024-11-09;1;2024-11-09
+142;DON-0142;JURIDICA;Fundación Ejemplo Bienestar Aragón;;G59853523;Calle de las Moreras, 91, 2º B;50410;Cuarte de Huerva;Zaragoza;;1.0;2025-05-02;1;2025-05-02
+143;DON-0143;JURIDICA;Asociación Vecinal Barrio Ficticio;;G17968850;Calle del Huerva, 112;50180;Utebo;Zaragoza;contacto142@example.com;1.0;2022-06-04;1;2022-06-04
+144;DON-0144;JURIDICA;Cooperativa Agraria Valle Inventado;;F34645432;Paseo del Moncayo, 17, 2º B;50001;Zaragoza;Zaragoza;;1.0;2023-03-12;1;2023-03-12
+145;DON-0145;JURIDICA;Librería El Rincón Imaginario SL;;B52555000;Calle de las Moreras, 45, 9º C;50180;Utebo;Zaragoza;;1.0;2024-07-10;1;2024-07-10
+146;DON-0146;JURIDICA;Gestoría Pirineo Ficticia SL;;B58222753;Plaza de San Miguel, 24, 7º D;50005;Zaragoza;Zaragoza;contacto145@example.com;1.0;2025-03-12;1;2025-03-12
+147;DON-0147;JURIDICA;Seguros Ficticios del Ebro SA;;A03929387;Calle de la Fuente, 36, 5º B;50007;Zaragoza;Zaragoza;contacto146@example.com;1.0;2023-02-04;1;2023-02-04

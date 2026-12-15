@@ -1,0 +1,113 @@
+/* ==========================================================================
+   afda · dona — MOVIMIENTO ("sereno y con propósito")
+   Regla: TODO vive dentro de @media (prefers-reduced-motion: no-preference)
+   y además exige la clase .mov en <html>, que el interruptor manual quita.
+   Solo se anima transform y opacity. Excepciones documentadas (3):
+     1) W2: un filter: blur breve sobre la hoja del certificado (una vez).
+     2) Paleta ⌘K: backdrop-filter estático del fondo (no se anima).
+     3) Check del NIF: stroke-dashoffset en un SVG de 24 px.
+   Sin movimiento, cada efecto muestra directamente su estado final.
+   ========================================================================== */
+
+@layer movimiento {
+  @media (prefers-reduced-motion: no-preference) {
+
+    /* ---- W4 · View Transitions entre documentos ---- */
+    @view-transition { navigation: auto; }
+    .mov::view-transition-group(*) { animation-duration: var(--d-3); animation-timing-function: var(--ease); }
+    .mov::view-transition-old(root) { animation: vt-sale var(--d-2) var(--ease) both; }
+    .mov::view-transition-new(root) { animation: vt-entra var(--d-3) var(--ease) both; }
+    @keyframes vt-sale  { to   { opacity: 0; transform: translateY(-6px); } }
+    @keyframes vt-entra { from { opacity: 0; transform: translateY(8px); } }
+
+    /* ---- Microinteracciones ---- */
+    .mov .btn { transition: background-color var(--d-1) var(--ease), color var(--d-1) var(--ease), box-shadow var(--d-1) var(--ease), transform var(--d-1) var(--ease); }
+    .mov .btn:active:not(:disabled), .mov .btn.es-activo { transform: translateY(1px) scale(.98); }
+    .mov .chip:active { transform: scale(.97); }
+    .mov a.tarjeta { transition: box-shadow var(--d-2) var(--ease), transform var(--d-2) var(--ease); }
+    .mov a.tarjeta:hover { transform: translateY(-2px); }
+
+    /* Check del NIF: se dibuja con un trazo */
+    .mov .campo.es-valido .campo__check path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: trazo var(--d-3) var(--ease) 60ms forwards; }
+    @keyframes trazo { to { stroke-dashoffset: 0; } }
+
+    /* Error: sacudida de 2 px como máximo, una sola vez */
+    .mov .sacude { animation: sacude 280ms var(--ease-suave); }
+    @keyframes sacude { 20% { transform: translateX(-2px); } 45% { transform: translateX(2px); } 70% { transform: translateX(-1px); } 100% { transform: none; } }
+
+    /* Tooltip y paleta ⌘K */
+    .mov .cmdk[open] { animation: cmdk-entra var(--d-2) var(--ease); }
+    .mov .cmdk[open]::backdrop { animation: fundido var(--d-2) var(--ease); }
+    @keyframes cmdk-entra { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
+    @keyframes fundido { from { opacity: 0; } }
+
+    .mov .prefs__panel:not([hidden]) { animation: cae var(--d-2) var(--ease); transform-origin: top right; }
+    @keyframes cae { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
+
+    /* Toasts */
+    .mov .toast { animation: toast-entra var(--d-3) var(--ease); }
+    .mov .toast.sale { animation: toast-sale var(--d-2) var(--ease-suave) forwards; }
+    @keyframes toast-entra { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+    @keyframes toast-sale { to { opacity: 0; transform: translateX(24px); } }
+
+    /* Skeleton: brillo lento */
+    .mov .esqueleto::after { animation: brillo 1.6s var(--ease-suave) infinite; }
+    @keyframes brillo { to { transform: translateX(100%); } }
+
+    /* ---- W5 · Sol que respira (1 → 1,04 cada 4 s) ---- */
+    .mov .respira { animation: respira var(--d-respira) ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes respira { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+    /* Indicador de carga: los rayos se encienden uno a uno */
+    .mov .sol-carga .rayo { animation: rayo-carga 1.2s var(--ease-suave) infinite; animation-delay: calc(var(--i) * 100ms); }
+    @keyframes rayo-carga { 0%, 100% { opacity: .25; } 15% { opacity: 1; } 45% { opacity: .25; } }
+
+    /* ---- W1 · Amanecer ---- */
+    .mov .amanece .aurora__capa { animation: amanecer var(--d-amb) var(--ease) both; }
+    @keyframes amanecer { from { opacity: .35; transform: translate3d(0, 10%, 0) scale(1.08); } to { opacity: 1; transform: none; } }
+    .mov .amanece [data-entra] { animation: entra var(--d-3) var(--ease) both; animation-delay: calc(240ms + var(--i, 0) * 50ms); }
+    @keyframes entra { from { opacity: 0; transform: translateY(14px); } }
+
+    /* ---- W3 · Rayos de meses ----
+       a) Si el anillo ya se ve al cargar, o el navegador no tiene view():
+          JS añade .encender y los rayos se encienden en secuencia.
+       b) Si queda por debajo y hay animation-timeline: view(), cada rayo se
+          enciende ligado al scroll (sin JS). */
+    .mov .anillo .rayo-on { transform-box: view-box; transform-origin: 100px 100px; }
+    .mov .anillo.encender .rayo-on, .mov .anillo.encender .rayo-halo {
+      animation: rayo-mes 520ms var(--ease) both; animation-delay: calc(120ms + var(--i) * 70ms);
+    }
+    @keyframes rayo-mes { from { opacity: 0; transform: scale(.72); } }
+    @supports (animation-timeline: view()) {
+      .mov .anillo.por-scroll { view-timeline-name: --anillo; }
+      .mov .anillo.por-scroll .rayo-on, .mov .anillo.por-scroll .rayo-halo {
+        animation: rayo-mes linear both; animation-timeline: --anillo;
+        animation-range: cover calc(4% + var(--i) * 2.5%) cover calc(22% + var(--i) * 2.5%);
+      }
+    }
+
+    /* ---- W2 · Sello-sol ---- */
+    .mov .emitido .cert-hoja { animation: asienta 420ms var(--ease) both; }
+    @keyframes asienta { from { transform: scale(1.025); filter: blur(3px); opacity: .7; } to { transform: none; filter: none; opacity: 1; } }
+    .mov .emitido .sello { animation: estampa 520ms var(--ease) 380ms both; transform-origin: center; }
+    @keyframes estampa { 0% { opacity: 0; transform: scale(1.5) rotate(-14deg); } 60% { opacity: 1; transform: scale(.95) rotate(-6deg); } 100% { opacity: 1; transform: scale(1) rotate(-8deg); } }
+    .mov .emitido .sello .sello-rayo { animation: rayo-sello 360ms var(--ease) both; animation-delay: calc(820ms + var(--i) * 60ms); }
+    @keyframes rayo-sello { from { opacity: .15; } }
+    .mov .emitido .cert-qr { animation: entra var(--d-3) var(--ease) 1.6s both; }
+
+    /* ---- W8 · Lote completado: una ola de luz cruza la pantalla ---- */
+    .ola {
+      position: fixed; inset: 0; z-index: 80; pointer-events: none; overflow: hidden;
+    }
+    .ola::before {
+      content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 70vw;
+      background: linear-gradient(100deg, transparent 0%, rgb(127 224 217 / .22) 30%, rgb(255 209 102 / .38) 50%, rgb(0 187 180 / .20) 70%, transparent 100%);
+      transform: translateX(-80vw) skewX(-12deg);
+      animation: ola 1400ms var(--ease-suave) forwards;
+    }
+    @keyframes ola { to { transform: translateX(110vw) skewX(-12deg); } }
+  }
+
+  /* Estado final sin movimiento: el sello aparece ya inclinado y el QR visible */
+  .emitido .sello { transform: rotate(-8deg); }
+}

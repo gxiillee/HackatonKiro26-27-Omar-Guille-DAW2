@@ -1,0 +1,15 @@
+[
+  {
+    "email": "admin@afda-demo.test",
+    "nombre": "Elena Gracia (demo)",
+    "rol": "ADMIN",
+    "password_demo": "Demo-Admin-2026!"
+  },
+  {
+    "email": "gestion@afda-demo.test",
+    "nombre": "María Usón (demo)",
+    "rol": "GESTION",
+    "password_demo": "Demo-Gestion-2026!"
+  }
+]
+

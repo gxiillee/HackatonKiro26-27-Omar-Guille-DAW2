@@ -1,0 +1,19 @@
+{
+  "name": "afda-dona",
+  "version": "0.1.0",
+  "private": true,
+  "description": "afda · dona: subweb de donaciones y certificados fiscales de AFDA (hackathon).",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/db.js --reset"
+  },
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "qrcode": "^1.5.4"
+  }
+}

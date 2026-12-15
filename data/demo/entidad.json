@@ -1,0 +1,13 @@
+{
+  "denominacion": "AFDA – Asociación de apoyo a personas con ansiedad y depresión (DATOS DE DEMO)",
+  "nif": "G19071166",
+  "nif_es_ficticio": true,
+  "acogida_ley_49_2002": 1,
+  "domicilio": "Calle Ficticia de la Demo, 1",
+  "cp": "50001",
+  "municipio": "Zaragoza",
+  "provincia": "Zaragoza",
+  "firmante_nombre": "Elena Gracia Lorente (persona ficticia)",
+  "firmante_cargo": "Secretaria",
+  "importe_minimo_certificado_cent": 1500
+}

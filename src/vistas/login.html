@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<!--
+  ==========================================================================
+  01 · LOGIN — afda · dona  ("el amanecer")
+  ==========================================================================
+  POR QUÉ ESTA COMPOSICIÓN
+
+  · Pantalla dividida 7 + 5 columnas (doc 11 §7.1). La luz (izquierda) es
+    más grande que el formulario a propósito: la primera impresión es la
+    marca y la calma, no un formulario frío. El formulario se queda en una
+    columna estrecha (máx. 400 px) porque solo pide dos datos.
+  · El sol es el protagonista: SALE del horizonte al cargar, sus 12 rayos se
+    encienden uno a uno y luego RESPIRA (W5) mientras la gestora escribe.
+    Ondas muy lentas salen de él, como una respiración guiada.
+  · Al entrar, la luz del sol inunda la pantalla (W1, primera mitad) y el
+    panel termina el amanecer al cargar (segunda mitad: tarjetas escalonadas).
+  · La aurora solo vive aquí, en la columna izquierda, y el texto se apoya
+    sobre la zona clara, nunca sobre la saturada.
+  · En móvil la luz pasa a una franja superior y la tarjeta del formulario
+    la "pisa" un poco (solapamiento) para que se lea como una sola pieza.
+  · Antes de entrar NO se muestra ningún dato de la entidad (ni cifras ni
+    donantes): sería información sin autenticar.
+  · Microcopy en tuteo y útil: aviso de Bloq Mayús, intentos restantes y
+    bloqueo de 15 min tras 5 fallos (RF-10.3), contado en vivo.
+  ==========================================================================
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar · afda · dona</title>
+  <meta name="description" content="Acceso de la gestora a afda · dona, la subweb de donaciones de AFDA. Mockup con datos ficticios.">
+  <meta name="theme-color" content="#00BBB4">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('afda-prefs') || '{}'), d = document.documentElement;
+        var t = p.tema && p.tema !== 'sistema' ? p.tema : (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro');
+        d.dataset.tema = t; if (p.contraste) d.dataset.contraste = 'alto'; d.dataset.texto = p.texto || '100';
+        if (!p.reducir && matchMedia('(prefers-reduced-motion: no-preference)').matches) d.classList.add('mov');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/motion.css">
+  <style>
+    /* ================= Composición ================= */
+    .login { display: grid; grid-template-columns: minmax(0, 1fr); min-height: calc(100dvh - 36px); }
+    @media (min-width: 900px) { .login { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+
+    /* ---- La luz (izquierda / franja superior) ---- */
+    .luz {
+      position: relative; overflow: hidden; isolation: isolate;
+      display: grid; align-content: end; gap: var(--e-4);
+      min-height: 300px; padding: var(--e-6) var(--margen) var(--e-8);
+      background: var(--fondo);
+    }
+    @media (min-width: 900px) {
+      .luz { margin: var(--e-4); border-radius: var(--r-panel); padding: var(--e-7) var(--e-8); min-height: 0; box-shadow: var(--luz-interior), var(--contorno);
+             position: sticky; top: var(--e-4); align-self: start; height: calc(100dvh - 2 * var(--e-4)); min-height: 560px; }
+    }
+    .luz .aurora__capa { inset: -40% -30%; }
+    .luz__sol {
+      position: absolute; z-index: 0; pointer-events: none;
+      width: min(400px, 52%); aspect-ratio: 1; top: 7%; right: 7%;
+      transform: translate(var(--px, 0px), var(--py, 0px));
+      transition: transform 1.2s var(--ease);
+    }
+    @media (max-width: 899px) {
+      .luz { padding-top: 172px; min-height: 0; }
+      .luz__sol { width: 168px; top: 4px; right: auto; left: 50%; margin-left: -84px; }
+      .luz__texto { text-align: center; margin-inline: auto; }
+      .luz__pie { margin-inline: auto; }
+    }
+    @media (max-width: 479px) { .luz__pie { display: none; } .luz__frase { font-size: 2rem; } }
+    .luz__texto { position: relative; z-index: 1; max-width: 30rem; }
+    .luz__frase {
+      font-family: var(--f-titulo); font-weight: 800; letter-spacing: -0.04em; line-height: 1.02;
+      font-size: clamp(2.25rem, 1rem + 3vw, 3.75rem); color: var(--tinta); text-wrap: balance;
+    }
+    .luz__frase em { font-style: normal; color: var(--primario-hover); position: relative; white-space: nowrap; }
+    .luz__frase em::after {
+      content: ""; position: absolute; left: -2%; right: -2%; bottom: .06em; height: .2em; z-index: -1;
+      background: var(--sol); border-radius: 999px; opacity: .85; transform-origin: left center;
+    }
+    [data-contraste="alto"] .luz__frase em::after { display: none; }
+    .luz__pie { color: var(--texto-sec); max-width: 34ch; margin-top: var(--e-4); }
+    .luz__pie strong { color: var(--tinta); }
+    .palabra { display: inline-block; }
+
+    /* ---- Columna del formulario ---- */
+    .acceso { display: flex; flex-direction: column; min-width: 0; padding: 0 var(--margen); }
+    .acceso__cab { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); padding: var(--e-4) 0; }
+    @media (max-width: 899px) {
+      .login { display: flex; flex-direction: column; }
+      .acceso { display: contents; }
+      .acceso__cab { order: -1; padding: var(--e-2) var(--margen); }
+      .acceso main { margin-top: -56px; position: relative; z-index: 2; padding-inline: var(--margen); }
+      .acceso .pie { padding-inline: var(--margen); }
+    }
+    .acceso main { flex: 1; display: grid; align-content: center; padding: var(--e-3) 0 var(--e-5); }
+    .tarjeta-acceso { width: 100%; max-width: 420px; margin-inline: auto; }
+    @media (max-width: 899px) {
+      .tarjeta-acceso { padding: var(--e-6) var(--e-5); border-radius: var(--r-panel); background: var(--superficie); box-shadow: var(--luz-interior), var(--contorno), var(--sombra-3); }
+    }
+    .tarjeta-acceso h1 { font-size: clamp(2rem, 1.6rem + 1.4vw, 2.625rem); letter-spacing: -0.035em; }
+    .tarjeta-acceso > p { margin-top: var(--e-2); color: var(--texto-sec); font-size: var(--t-1); }
+    .form-acceso { display: grid; gap: var(--e-4); margin-top: var(--e-5); }
+    .fila-entre { display: flex; justify-content: space-between; align-items: center; gap: var(--e-3); flex-wrap: wrap; }
+    .fila-entre a { display: inline-flex; align-items: center; min-height: var(--toque); font-weight: 600; }
+    .ver-clave { position: absolute; right: 2px; }
+    .campo__caja .input[type="password"], .campo__caja .input.con-ojo { padding-right: 52px; }
+    .mayus { display: none; align-items: center; gap: 6px; color: var(--sol-texto); font-weight: 700; }
+    .mayus.es-visible { display: flex; }
+    .resumen-error { display: none; }
+    .resumen-error.es-visible { display: grid; }
+    .seguro { display: flex; gap: var(--e-2); align-items: flex-start; color: var(--texto-sec); font-size: var(--t-meta); margin-top: var(--e-4); }
+    .seguro .i { color: var(--primario); width: 18px; height: 18px; margin-top: 1px; }
+    .demo-nota { margin-top: var(--e-3); padding: var(--e-3) var(--e-4); border-radius: var(--r-boton); border: 1.5px dashed var(--borde); color: var(--texto-sec); font-size: var(--t-meta); }
+    .demo-nota code { color: var(--tinta); font-weight: 700; }
+    .olvido { margin-top: var(--e-2); }
+    .olvido[hidden] { display: none; }
+    .acceso .pie { border-top: 0; padding-inline: 0; }
+    .acceso .pie__in { justify-content: center; }
+    .cuenta-atras { font-variant-numeric: tabular-nums; font-weight: 800; }
+
+    /* ================= El sol (SVG propio) ================= */
+    .sol-grande .onda { fill: none; stroke: var(--afda-turquesa); stroke-width: 1.5; opacity: 0; transform-box: view-box; transform-origin: 200px 200px; }
+    .sol-grande .halo { stroke: var(--sol); stroke-linecap: round; opacity: .5; }
+    .sol-grande .rayo-on { stroke: var(--rayo-on); stroke-linecap: round; }
+    .sol-grande .brillo { fill: #FFE7A3; opacity: .7; }
+    [data-tema="oscuro"] .sol-grande .brillo { fill: #FFE08A; }
+    [data-contraste="alto"] .sol-grande .halo, [data-contraste="alto"] .sol-grande .brillo, [data-contraste="alto"] .sol-grande .onda { display: none; }
+    .sol-grande .disco, .sol-grande .rayos, .sol-grande .halos { transform-box: view-box; transform-origin: 200px 200px; }
+
+    /* ================= Movimiento (todo bajo .mov y la media query) ================= */
+    @media (prefers-reduced-motion: no-preference) {
+      /* Sale el sol: sube desde el horizonte y se aclara */
+      .mov .sol-grande .astro { animation: sale 1.4s var(--ease) both; transform-box: view-box; transform-origin: 200px 200px; }
+      @keyframes sale { from { opacity: 0; transform: translateY(70px) scale(.9); } }
+      /* Los 12 rayos se encienden uno a uno */
+      .mov .sol-grande .rayos line, .mov .sol-grande .halos line { animation: rayo-luz 600ms var(--ease) both; animation-delay: calc(700ms + var(--i) * 75ms); transform-box: view-box; transform-origin: 200px 200px; }
+      @keyframes rayo-luz { from { opacity: 0; transform: scale(.78); } }
+      /* Respira (W5): 1 → 1,04 cada 4 s, cuando ya ha salido */
+      .mov .sol-grande .respira-g { animation: respira var(--d-respira) ease-in-out 2.2s infinite; transform-box: view-box; transform-origin: 200px 200px; }
+      /* Ondas lentas, como una respiración guiada */
+      .mov .sol-grande .onda { animation: onda 8s var(--ease-suave) infinite; animation-delay: calc(2.4s + var(--i) * 2.66s); }
+      @keyframes onda { 0% { opacity: 0; transform: scale(.75); } 20% { opacity: .45; } 100% { opacity: 0; transform: scale(1.9); } }
+      /* La aurora deriva muy despacio (ambiente) */
+      .mov .luz .aurora__capa { animation: deriva 26s ease-in-out infinite alternate; }
+      @keyframes deriva { from { transform: translate3d(-3%, 2%, 0) scale(1.02); } to { transform: translate3d(3%, -2%, 0) scale(1.08); } }
+      /* La frase aparece palabra a palabra, y el subrayado de sol se dibuja */
+      .mov .palabra { animation: entra 700ms var(--ease) both; animation-delay: calc(500ms + var(--i) * 90ms); }
+      .mov .luz__frase em::after { animation: subraya 700ms var(--ease) 1.3s both; }
+      @keyframes subraya { from { transform: scaleX(0); } }
+      /* El formulario entra después de la luz */
+      .mov .tarjeta-acceso > * { animation: entra 600ms var(--ease) both; animation-delay: calc(350ms + var(--i, 0) * 70ms); }
+
+      /* W1 · primera mitad del amanecer: la luz del sol inunda la pantalla */
+      .mov .amanecer-velo { opacity: 0; }
+      .mov .amaneciendo .amanecer-velo { animation: velo 900ms var(--ease-suave) forwards; }
+      @keyframes velo { from { opacity: 0; transform: scale(.2); } 60% { opacity: 1; } to { opacity: 1; transform: scale(1.6); } }
+      .mov .amaneciendo .acceso main { animation: sale-form 420ms var(--ease) forwards; }
+      @keyframes sale-form { to { opacity: 0; transform: translateY(-12px) scale(.98); } }
+      .mov .amaneciendo .sol-grande .respira-g { animation: crece 900ms var(--ease) forwards; }
+      @keyframes crece { to { transform: scale(1.25); } }
+    }
+    .amanecer-velo {
+      position: fixed; inset: -30vmax; z-index: 70; pointer-events: none; opacity: 0;
+      background: radial-gradient(circle at var(--vx, 70%) var(--vy, 35%), #FFF6DC 0%, #FFE7A3 12%, #EAF8F6 38%, var(--fondo) 60%);
+    }
+    [data-tema="oscuro"] .amanecer-velo { background: radial-gradient(circle at var(--vx, 70%) var(--vy, 35%), #3A3116 0%, #143B39 30%, var(--fondo) 60%); }
+  </style>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <nav class="barra-marca" aria-label="Web de AFDA">
+    <div class="barra-marca__in">
+      <a href="https://asociacionafda.com/"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="barra-marca__largo">Volver a&nbsp;</span>asociacionafda.com</a>
+      <span>Área privada · datos ficticios</span>
+    </div>
+  </nav>
+
+  <div class="login">
+    <!-- ======================= LA LUZ ======================= -->
+    <aside class="luz" aria-label="afda · dona">
+      <div class="aurora"><div class="aurora__capa"></div></div>
+      <svg class="sol sol-grande luz__sol" viewBox="0 0 400 400" aria-hidden="true" focusable="false" id="sol-grande"></svg>
+      <div class="luz__texto">
+        <p class="luz__frase" id="frase">Cada donación es <em>luz</em> para alguien.</p>
+        <p class="luz__pie">La subweb de donaciones de <strong>AFDA</strong>, en Aragón: registra donaciones y emite certificados fiscales listos para la renta, en un clic.</p>
+      </div>
+    </aside>
+
+    <!-- ======================= EL ACCESO ======================= -->
+    <div class="acceso">
+      <header class="acceso__cab">
+        <a class="marca" href="/login" aria-label="afda · dona (marcador provisional)">
+          <span class="marca__afda">afda<span class="marca__sol" data-sol="marca"></span></span>
+          <span class="marca__sep" aria-hidden="true">·</span>
+          <span class="marca__dona">dona</span>
+          <span class="marca__prov">provisional</span>
+        </a>
+        <div data-prefs></div>
+      </header>
+
+      <main id="contenido" tabindex="-1">
+        <div class="tarjeta-acceso">
+          <h1 style="--i:0">Hola de nuevo</h1>
+          <p style="--i:1">Entra para registrar donaciones y emitir certificados.</p>
+
+          <form class="form-acceso" id="form-acceso" action="/login" method="post" novalidate style="--i:2">
+            <div class="aviso aviso--error resumen-error" id="resumen-error" role="alert" tabindex="-1">
+              <svg class="i" aria-hidden="true"><use href="#i-circle-alert"/></svg>
+              <p id="resumen-texto"></p>
+            </div>
+
+            <div class="campo" id="campo-email">
+              <label class="campo__label" for="email">Correo electrónico</label>
+              <div class="campo__caja">
+                <svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>
+                <input class="input" id="email" name="email" value="{{email}}" type="email" autocomplete="username" inputmode="email" spellcheck="false"
+                       required aria-describedby="email-error" placeholder="nombre@afda.example">
+              </div>
+              <p class="campo__error" id="email-error"><svg class="i" aria-hidden="true"><use href="#i-circle-alert"/></svg><span class="campo__error-txt"></span></p>
+            </div>
+
+            <div class="campo" id="campo-clave">
+              <div class="fila-entre">
+                <label class="campo__label" for="clave">Contraseña</label>
+                <a href="#olvido" id="enlace-olvido" aria-expanded="false" aria-controls="olvido">¿La has olvidado?</a>
+              </div>
+              <div class="campo__caja">
+                <svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>
+                <input class="input con-ojo" id="clave" name="clave" type="password" autocomplete="current-password" required
+                       aria-describedby="clave-error mayus">
+                <button type="button" class="btn btn--fantasma btn--icono ver-clave" id="ver-clave" aria-pressed="false" aria-controls="clave">
+                  <svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span class="sr-only">Mostrar contraseña</span>
+                </button>
+              </div>
+              <p class="mayus" id="mayus" aria-live="polite"><svg class="i" aria-hidden="true"><use href="#i-triangle-alert"/></svg><span></span></p>
+              <p class="campo__error" id="clave-error"><svg class="i" aria-hidden="true"><use href="#i-circle-alert"/></svg><span class="campo__error-txt"></span></p>
+              <div class="aviso olvido" id="olvido" hidden>
+                <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+                <p>Por seguridad no la enviamos por correo. Pide a la persona administradora de AFDA que te genere una nueva desde <strong>Usuarios</strong>.</p>
+              </div>
+            </div>
+
+            <label class="casilla"><input type="checkbox" name="recordar"><span>Recordar mi correo en este equipo</span></label>
+
+            <button class="btn btn--primario btn--lg btn--bloque" type="submit" id="entrar">
+              <span class="entrar__txt">Entrar</span><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+          </form>
+
+          <p class="seguro" style="--i:3"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg>
+            <span>Contraseñas guardadas con cifrado (bcrypt). Tras 5 intentos fallidos, el acceso se pausa 15 minutos.</span></p>
+
+          <p class="demo-nota" style="--i:4"><strong>Demo:</strong> <code>gestion@afda-demo.test</code> · <code>Demo-Gestion-2026!</code></p>
+        </div>
+      </main>
+
+      <footer class="pie">
+        <div class="pie__in">
+          <nav aria-label="Información legal">
+            <ul>
+              <li><a href="/legal">Aviso legal</a></li>
+              <li><a href="/legal">Privacidad</a></li>
+              <li><a href="/legal">Cookies</a></li>
+              <li><a href="/legal">Accesibilidad</a></li>
+            </ul>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="amanecer-velo" aria-hidden="true"></div>
+
+  <script src="/assets/js/iconos.js"></script>
+  <script src="/assets/js/sol.js"></script>
+  <script src="/assets/js/afda.js"></script>
+  <script>
+    (function () {
+      const A = window.AFDA, $ = (s) => document.querySelector(s);
+      const ERROR_SERVIDOR = {{error_json}};
+
+      /* ---------- El sol grande: misma geometría que sol.js, a otra escala ---------- */
+      const C = 200, pt = (r, a) => { a = (a * Math.PI) / 180; return [(C + r * Math.cos(a)).toFixed(1), (C + r * Math.sin(a)).toFixed(1)]; };
+      let rayos = '', halos = '', ondas = '';
+      for (let i = 0; i < 12; i++) {
+        const a = -90 + i * 30, [x1, y1] = pt(98, a), [x2, y2] = pt(i % 3 === 0 ? 162 : 146, a);
+        halos += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="24" style="--i:${i}"/>`;
+        rayos += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="11" style="--i:${i}"/>`;
+      }
+      for (let i = 0; i < 3; i++) ondas += `<circle class="onda" cx="200" cy="200" r="84" style="--i:${i}"/>`;
+      $('#sol-grande').innerHTML = `${ondas}<g class="astro"><g class="respira-g">
+          <g class="halos halo">${halos}</g><g class="rayos rayo-on">${rayos}</g>
+          <g class="disco"><circle class="nucleo" cx="200" cy="200" r="70"/><circle class="brillo" cx="182" cy="180" r="38"/></g>
+        </g></g>`;
+
+      /* ---------- La frase, palabra a palabra (el texto sigue siendo uno para el lector) ---------- */
+      const frase = $('#frase');
+      frase.setAttribute('aria-label', frase.textContent);
+      let n = 0;
+      const partir = (nodo) => [...nodo.childNodes].forEach((h) => {
+        if (h.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          h.textContent.split(/(\s+)/).forEach((t) => {
+            if (!t.trim()) { frag.append(t); return; }
+            const s = document.createElement('span'); s.className = 'palabra'; s.style.setProperty('--i', n++); s.textContent = t; s.setAttribute('aria-hidden', 'true'); frag.append(s);
+          });
+          h.replaceWith(frag);
+        } else partir(h);
+      });
+      partir(frase);
+
+      /* ---------- Paralaje suave del sol (solo puntero fino y con movimiento) ---------- */
+      const fino = matchMedia('(hover: hover) and (pointer: fine)'), luz = $('.luz'), sol = $('#sol-grande');
+      luz.addEventListener('pointermove', (e) => {
+        if (!fino.matches || !A.hayMovimiento()) return;
+        const r = luz.getBoundingClientRect();
+        sol.style.setProperty('--px', `${((e.clientX - r.left) / r.width - .5) * 16}px`);
+        sol.style.setProperty('--py', `${((e.clientY - r.top) / r.height - .5) * 12}px`);
+      });
+      luz.addEventListener('pointerleave', () => { sol.style.setProperty('--px', '0px'); sol.style.setProperty('--py', '0px'); });
+
+      /* ---------- Mostrar contraseña y Bloq Mayús ---------- */
+      const clave = $('#clave'), ver = $('#ver-clave');
+      ver.addEventListener('click', () => {
+        const mostrar = clave.type === 'password';
+        clave.type = mostrar ? 'text' : 'password';
+        ver.setAttribute('aria-pressed', String(mostrar));
+        ver.querySelector('.sr-only').textContent = mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña';
+        clave.focus();
+      });
+      const mayus = $('#mayus');
+      ['keydown', 'keyup'].forEach((ev) => clave.addEventListener(ev, (e) => {
+        const on = e.getModifierState && e.getModifierState('CapsLock');
+        mayus.classList.toggle('es-visible', on);
+        mayus.querySelector('span').textContent = on ? 'Tienes activado Bloq Mayús.' : '';
+      }));
+
+      /* ---------- ¿La has olvidado? ---------- */
+      $('#enlace-olvido').addEventListener('click', (e) => {
+        e.preventDefault();
+        const o = $('#olvido'), abrir = o.hidden;
+        o.hidden = !abrir; e.currentTarget.setAttribute('aria-expanded', String(abrir));
+      });
+
+      /* ---------- Envío: validación, intentos, bloqueo y amanecer ---------- */
+      const form = $('#form-acceso'), email = $('#email'), btn = $('#entrar'), resumen = $('#resumen-error');
+      let fallos = 0, bloqueo = null;
+      const marcar = (input, msg) => {
+        const campo = input.closest('.campo');
+        campo.classList.toggle('es-error', !!msg);
+        if (msg) { input.setAttribute('aria-invalid', 'true'); campo.querySelector('.campo__error-txt').textContent = msg; if (A.hayMovimiento()) A.reproducir(input, 'sacude'); }
+        else input.removeAttribute('aria-invalid');
+      };
+      const avisar = (txt) => { $('#resumen-texto').innerHTML = txt; resumen.classList.add('es-visible'); resumen.focus(); };
+      email.addEventListener('blur', () => { if (email.value && !email.validity.valid) marcar(email, 'Revisa el correo: le falta algo (por ejemplo, la @ o el dominio).'); });
+      [email, clave].forEach((i) => i.addEventListener('input', () => { if (i.getAttribute('aria-invalid')) marcar(i, ''); }));
+
+      function bloquear() {
+        let resto = 15 * 60;
+        btn.disabled = true; email.disabled = true; clave.disabled = true;
+        const pintar = () => {
+          const m = String(Math.floor(resto / 60)).padStart(2, '0'), s = String(resto % 60).padStart(2, '0');
+          $('#resumen-texto').innerHTML = `<strong>Hemos pausado el acceso por seguridad.</strong> Ha habido 5 intentos fallidos. Podrás volver a probar en <span class="cuenta-atras">${m}:${s}</span>.`;
+        };
+        avisar(''); pintar();
+        bloqueo = setInterval(() => { resto--; if (resto <= 0) { clearInterval(bloqueo); location.reload(); } else pintar(); }, 1000);
+      }
+
+      async function amanecer() {
+        btn.setAttribute('aria-busy', 'true'); btn.setAttribute('aria-disabled', 'true');
+        btn.innerHTML = `<span class="sol-carga-mini" data-sol="carga" data-label=""></span><span>Entrando…</span>`;
+        A.pintarSoles(btn);
+        btn.querySelectorAll('.rayo').forEach((r) => (r.style.stroke = 'currentColor'));
+        // El velo nace en el centro del sol
+        const r = sol.getBoundingClientRect();
+        document.documentElement.style.setProperty('--vx', `${((r.left + r.width / 2) / innerWidth) * 100}%`);
+        document.documentElement.style.setProperty('--vy', `${((r.top + r.height / 2) / innerHeight) * 100}%`);
+        try { sessionStorage.setItem('afda-amanecer', '1'); } catch {}
+        const existe = true;
+        const ir = () => {
+          if (existe) form.submit();
+          else {
+            document.body.classList.remove('amaneciendo');
+            btn.removeAttribute('aria-busy'); btn.removeAttribute('aria-disabled');
+            btn.innerHTML = '<span class="entrar__txt">Entrar</span><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg>';
+            A.toast({ tipo: 'sol', titulo: 'Has entrado', texto: 'El panel es el siguiente mockup: aquí terminaría el amanecer.' });
+          }
+        };
+        if (A.hayMovimiento()) { setTimeout(() => document.body.classList.add('amaneciendo'), 450); setTimeout(ir, 1400); }
+        else ir();
+      }
+
+      if (ERROR_SERVIDOR) { $('#resumen-texto').innerHTML = ERROR_SERVIDOR; resumen.classList.add('es-visible'); setTimeout(() => resumen.focus(), 50); }
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (bloqueo || btn.getAttribute('aria-busy')) return;
+        resumen.classList.remove('es-visible');
+        let primero = null;
+        if (!email.value.trim()) { marcar(email, 'Escribe tu correo.'); primero = email; }
+        else if (!email.validity.valid) { marcar(email, 'Revisa el correo: le falta algo (por ejemplo, la @ o el dominio).'); primero = email; }
+        if (!clave.value) { marcar(clave, 'Escribe tu contraseña.'); primero = primero || clave; }
+        if (primero) { primero.focus(); return; }
+        if (false) {
+          fallos++;
+          clave.value = ''; clave.setAttribute('aria-invalid', 'true');
+          if (A.hayMovimiento()) A.reproducir($('.tarjeta-acceso'), 'sacude');
+          if (fallos >= 5) { bloquear(); return; }
+          const quedan = 5 - fallos;
+          avisar(`<strong>El correo o la contraseña no coinciden.</strong> ${quedan === 1 ? 'Te queda 1 intento' : `Te quedan ${quedan} intentos`} antes de una pausa de 15 minutos.`);
+          return;
+        }
+        amanecer();
+      });
+    })();
+  </script>
+</body>
+</html>

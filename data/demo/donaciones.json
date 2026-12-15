@@ -1,0 +1,6354 @@
+[
+  {
+    "donante_id": 80,
+    "fecha": "2022-02-06",
+    "importe_cent": 20000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 1
+  },
+  {
+    "donante_id": 73,
+    "fecha": "2022-02-11",
+    "importe_cent": 10000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 2
+  },
+  {
+    "donante_id": 113,
+    "fecha": "2022-02-18",
+    "importe_cent": 4000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 3
+  },
+  {
+    "donante_id": 125,
+    "fecha": "2022-03-27",
+    "importe_cent": 4000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 4
+  },
+  {
+    "donante_id": 20,
+    "fecha": "2022-04-18",
+    "importe_cent": 2500,
+    "forma_pago": "EFECTIVO",
+    "periodica_id": null,
+    "id": 5
+  },
+  {
+    "donante_id": 105,
+    "fecha": "2022-05-28",
+    "importe_cent": 10000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 6
+  },
+  {
+    "donante_id": 112,
+    "fecha": "2022-07-03",
+    "importe_cent": 20000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 7
+  },
+  {
+    "donante_id": 128,
+    "fecha": "2022-08-27",
+    "importe_cent": 10000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 8
+  },
+  {
+    "donante_id": 87,
+    "fecha": "2022-10-11",
+    "importe_cent": 2500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 9
+  },
+  {
+    "donante_id": 116,
+    "fecha": "2022-10-17",
+    "importe_cent": 4000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 10
+  },
+  {
+    "donante_id": 111,
+    "fecha": "2022-10-19",
+    "importe_cent": 5000,
+    "forma_pago": "EFECTIVO",
+    "periodica_id": null,
+    "id": 11
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2022-11-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 12
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2022-12-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 13
+  },
+  {
+    "donante_id": 31,
+    "fecha": "2022-12-08",
+    "importe_cent": 6000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 14
+  },
+  {
+    "donante_id": 12,
+    "fecha": "2022-12-09",
+    "importe_cent": 1500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 15
+  },
+  {
+    "donante_id": 137,
+    "fecha": "2022-12-09",
+    "importe_cent": 150000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 16
+  },
+  {
+    "donante_id": 143,
+    "fecha": "2022-12-11",
+    "importe_cent": 30000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 17
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2023-01-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 18
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2023-01-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 19
+  },
+  {
+    "donante_id": 128,
+    "fecha": "2023-01-11",
+    "importe_cent": 20000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 20
+  },
+  {
+    "donante_id": 81,
+    "fecha": "2023-01-18",
+    "importe_cent": 12000,
+    "forma_pago": "EFECTIVO",
+    "periodica_id": null,
+    "id": 21
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2023-02-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 22
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2023-02-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 23
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2023-02-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 24
+  },
+  {
+    "donante_id": 29,
+    "fecha": "2023-02-14",
+    "importe_cent": 1500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 25
+  },
+  {
+    "donante_id": 41,
+    "fecha": "2023-02-27",
+    "importe_cent": 3000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 26
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2023-03-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 27
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2023-03-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 28
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2023-03-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 29
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2023-03-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 30
+  },
+  {
+    "donante_id": 105,
+    "fecha": "2023-03-09",
+    "importe_cent": 10000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 31
+  },
+  {
+    "donante_id": 31,
+    "fecha": "2023-03-20",
+    "importe_cent": 3000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 32
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2023-04-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 33
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2023-04-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 34
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2023-04-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 35
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2023-04-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 36
+  },
+  {
+    "donante_id": 96,
+    "fecha": "2023-04-07",
+    "importe_cent": 1500,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 37
+  },
+  {
+    "donante_id": 75,
+    "fecha": "2023-04-28",
+    "importe_cent": 4000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 38
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2023-05-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 39
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2023-05-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 40
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2023-05-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 41
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2023-05-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 42
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2023-06-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 43
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2023-06-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 44
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2023-06-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 45
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2023-06-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 46
+  },
+  {
+    "donante_id": 71,
+    "fecha": "2023-06-11",
+    "importe_cent": 3750,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 47
+  },
+  {
+    "donante_id": 19,
+    "fecha": "2023-06-20",
+    "importe_cent": 3000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 48
+  },
+  {
+    "donante_id": 87,
+    "fecha": "2023-06-24",
+    "importe_cent": 2500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 49
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2023-07-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 50
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2023-07-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 51
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2023-07-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 52
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2023-07-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 53
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2023-08-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 54
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2023-08-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 55
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2023-08-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 56
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2023-08-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 57
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2023-09-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 58
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2023-09-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 59
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2023-09-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 60
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2023-09-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 61
+  },
+  {
+    "donante_id": 116,
+    "fecha": "2023-09-22",
+    "importe_cent": 4000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 62
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2023-10-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 63
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2023-10-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 64
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2023-10-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 65
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2023-10-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 66
+  },
+  {
+    "donante_id": 57,
+    "fecha": "2023-10-08",
+    "importe_cent": 2500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 67
+  },
+  {
+    "donante_id": 44,
+    "fecha": "2023-10-09",
+    "importe_cent": 2000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 68
+  },
+  {
+    "donante_id": 100,
+    "fecha": "2023-10-09",
+    "importe_cent": 1000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 69
+  },
+  {
+    "donante_id": 115,
+    "fecha": "2023-10-10",
+    "importe_cent": 15000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 70
+  },
+  {
+    "donante_id": 127,
+    "fecha": "2023-10-16",
+    "importe_cent": 7500,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 71
+  },
+  {
+    "donante_id": 21,
+    "fecha": "2023-10-17",
+    "importe_cent": 2500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 72
+  },
+  {
+    "donante_id": 125,
+    "fecha": "2023-11-01",
+    "importe_cent": 4000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 73
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2023-11-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 74
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2023-11-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 75
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2023-11-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 76
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2023-11-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 77
+  },
+  {
+    "donante_id": 106,
+    "fecha": "2023-11-08",
+    "importe_cent": 2500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 78
+  },
+  {
+    "donante_id": 111,
+    "fecha": "2023-11-21",
+    "importe_cent": 3000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 79
+  },
+  {
+    "donante_id": 147,
+    "fecha": "2023-12-02",
+    "importe_cent": 60000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 80
+  },
+  {
+    "donante_id": 1,
+    "fecha": "2023-12-04",
+    "importe_cent": 30000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 81
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2023-12-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 82
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2023-12-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 83
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2023-12-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 84
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2023-12-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 85
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2023-12-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 86
+  },
+  {
+    "donante_id": 144,
+    "fecha": "2023-12-07",
+    "importe_cent": 60000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 87
+  },
+  {
+    "donante_id": 143,
+    "fecha": "2023-12-08",
+    "importe_cent": 40000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 88
+  },
+  {
+    "donante_id": 140,
+    "fecha": "2023-12-10",
+    "importe_cent": 110000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 89
+  },
+  {
+    "donante_id": 137,
+    "fecha": "2023-12-12",
+    "importe_cent": 150000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 90
+  },
+  {
+    "donante_id": 7,
+    "fecha": "2023-12-15",
+    "importe_cent": 100000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 91
+  },
+  {
+    "donante_id": 100,
+    "fecha": "2023-12-18",
+    "importe_cent": 1500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 92
+  },
+  {
+    "donante_id": 31,
+    "fecha": "2023-12-19",
+    "importe_cent": 6000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 93
+  },
+  {
+    "donante_id": 132,
+    "fecha": "2023-12-20",
+    "importe_cent": 30000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 94
+  },
+  {
+    "donante_id": 21,
+    "fecha": "2023-12-21",
+    "importe_cent": 500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 95
+  },
+  {
+    "donante_id": 132,
+    "fecha": "2023-12-22",
+    "importe_cent": 4000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 96
+  },
+  {
+    "donante_id": 94,
+    "fecha": "2023-12-24",
+    "importe_cent": 20000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 97
+  },
+  {
+    "donante_id": 28,
+    "fecha": "2023-12-25",
+    "importe_cent": 2500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 98
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2024-01-05",
+    "importe_cent": 1250,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 99
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2024-01-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 100
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2024-01-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 101
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2024-01-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 102
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2024-01-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 103
+  },
+  {
+    "donante_id": 112,
+    "fecha": "2024-01-20",
+    "importe_cent": 30000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 104
+  },
+  {
+    "donante_id": 106,
+    "fecha": "2024-01-24",
+    "importe_cent": 2500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 105
+  },
+  {
+    "donante_id": 132,
+    "fecha": "2024-01-25",
+    "importe_cent": 30000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 106
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2024-02-05",
+    "importe_cent": 1250,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 107
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2024-02-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 108
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2024-02-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 109
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2024-02-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 110
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2024-02-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 111
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2024-03-05",
+    "importe_cent": 1250,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 112
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2024-03-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 113
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2024-03-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 114
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2024-03-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 115
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2024-03-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 116
+  },
+  {
+    "donante_id": 125,
+    "fecha": "2024-03-07",
+    "importe_cent": 4000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 117
+  },
+  {
+    "donante_id": 41,
+    "fecha": "2024-03-14",
+    "importe_cent": 2500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 118
+  },
+  {
+    "donante_id": 28,
+    "fecha": "2024-03-16",
+    "importe_cent": 2500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 119
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2024-04-05",
+    "importe_cent": 1250,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 120
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2024-04-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 121
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2024-04-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 122
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2024-04-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 123
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2024-04-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 124
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2024-05-05",
+    "importe_cent": 1250,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 125
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2024-05-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 126
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2024-05-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 127
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2024-05-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 128
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2024-05-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 129
+  },
+  {
+    "donante_id": 4,
+    "fecha": "2024-05-20",
+    "importe_cent": 10000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 130
+  },
+  {
+    "donante_id": 109,
+    "fecha": "2024-06-02",
+    "importe_cent": 1500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 131
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2024-06-05",
+    "importe_cent": 1250,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 132
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2024-06-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 133
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2024-06-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 134
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2024-06-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 135
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2024-06-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 136
+  },
+  {
+    "donante_id": 41,
+    "fecha": "2024-06-19",
+    "importe_cent": 4000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 137
+  },
+  {
+    "donante_id": 42,
+    "fecha": "2024-06-19",
+    "importe_cent": 4000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 138
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2024-07-05",
+    "importe_cent": 1250,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 139
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2024-07-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 140
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2024-07-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 141
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2024-07-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 142
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2024-07-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 143
+  },
+  {
+    "donante_id": 83,
+    "fecha": "2024-07-24",
+    "importe_cent": 3750,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 144
+  },
+  {
+    "donante_id": 83,
+    "fecha": "2024-07-24",
+    "importe_cent": 2500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 145
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2024-08-05",
+    "importe_cent": 1250,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 146
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2024-08-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 147
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2024-08-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 148
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2024-08-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 149
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2024-08-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 150
+  },
+  {
+    "donante_id": 76,
+    "fecha": "2024-08-07",
+    "importe_cent": 15000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 151
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2024-09-05",
+    "importe_cent": 1250,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 152
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2024-09-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 153
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2024-09-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 154
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2024-09-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 155
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2024-09-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 156
+  },
+  {
+    "donante_id": 77,
+    "fecha": "2024-09-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 16,
+    "id": 157
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2024-09-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 158
+  },
+  {
+    "donante_id": 51,
+    "fecha": "2024-09-08",
+    "importe_cent": 12000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 159
+  },
+  {
+    "donante_id": 79,
+    "fecha": "2024-09-12",
+    "importe_cent": 2500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 160
+  },
+  {
+    "donante_id": 116,
+    "fecha": "2024-09-17",
+    "importe_cent": 4000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 161
+  },
+  {
+    "donante_id": 39,
+    "fecha": "2024-09-24",
+    "importe_cent": 10000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 162
+  },
+  {
+    "donante_id": 75,
+    "fecha": "2024-09-27",
+    "importe_cent": 4000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 163
+  },
+  {
+    "donante_id": 115,
+    "fecha": "2024-09-27",
+    "importe_cent": 15000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 164
+  },
+  {
+    "donante_id": 94,
+    "fecha": "2024-10-02",
+    "importe_cent": 20000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 165
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2024-10-05",
+    "importe_cent": 1250,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 166
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2024-10-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 167
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2024-10-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 168
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2024-10-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 169
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2024-10-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 170
+  },
+  {
+    "donante_id": 77,
+    "fecha": "2024-10-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 16,
+    "id": 171
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2024-10-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 172
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2024-10-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 173
+  },
+  {
+    "donante_id": 13,
+    "fecha": "2024-10-06",
+    "importe_cent": 5000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 174
+  },
+  {
+    "donante_id": 67,
+    "fecha": "2024-10-09",
+    "importe_cent": 1000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 175
+  },
+  {
+    "donante_id": 3,
+    "fecha": "2024-10-10",
+    "importe_cent": 20000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 176
+  },
+  {
+    "donante_id": 60,
+    "fecha": "2024-10-10",
+    "importe_cent": 1500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 177
+  },
+  {
+    "donante_id": 57,
+    "fecha": "2024-10-11",
+    "importe_cent": 2000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 178
+  },
+  {
+    "donante_id": 82,
+    "fecha": "2024-10-11",
+    "importe_cent": 1500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 179
+  },
+  {
+    "donante_id": 19,
+    "fecha": "2024-10-12",
+    "importe_cent": 20000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 180
+  },
+  {
+    "donante_id": 55,
+    "fecha": "2024-10-12",
+    "importe_cent": 20000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 181
+  },
+  {
+    "donante_id": 100,
+    "fecha": "2024-10-12",
+    "importe_cent": 1000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 182
+  },
+  {
+    "donante_id": 117,
+    "fecha": "2024-10-18",
+    "importe_cent": 15000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 183
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2024-11-05",
+    "importe_cent": 1250,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 184
+  },
+  {
+    "donante_id": 14,
+    "fecha": "2024-11-05",
+    "importe_cent": 20000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 185
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2024-11-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 186
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2024-11-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 187
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2024-11-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 188
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2024-11-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 189
+  },
+  {
+    "donante_id": 77,
+    "fecha": "2024-11-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 16,
+    "id": 190
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2024-11-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 191
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2024-11-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 192
+  },
+  {
+    "donante_id": 90,
+    "fecha": "2024-11-11",
+    "importe_cent": 2500,
+    "forma_pago": "EFECTIVO",
+    "periodica_id": null,
+    "id": 193
+  },
+  {
+    "donante_id": 62,
+    "fecha": "2024-11-20",
+    "importe_cent": 5000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 194
+  },
+  {
+    "donante_id": 24,
+    "fecha": "2024-11-27",
+    "importe_cent": 6000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 195
+  },
+  {
+    "donante_id": 110,
+    "fecha": "2024-11-27",
+    "importe_cent": 6000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 196
+  },
+  {
+    "donante_id": 136,
+    "fecha": "2024-12-02",
+    "importe_cent": 210000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 197
+  },
+  {
+    "donante_id": 137,
+    "fecha": "2024-12-02",
+    "importe_cent": 150000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 198
+  },
+  {
+    "donante_id": 1,
+    "fecha": "2024-12-03",
+    "importe_cent": 30000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 199
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2024-12-05",
+    "importe_cent": 1250,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 200
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2024-12-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 201
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2024-12-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 202
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2024-12-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 203
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2024-12-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 204
+  },
+  {
+    "donante_id": 77,
+    "fecha": "2024-12-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 16,
+    "id": 205
+  },
+  {
+    "donante_id": 82,
+    "fecha": "2024-12-05",
+    "importe_cent": 1000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 206
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2024-12-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 207
+  },
+  {
+    "donante_id": 109,
+    "fecha": "2024-12-05",
+    "importe_cent": 6000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 208
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2024-12-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 209
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2024-12-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 210
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2024-12-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 211
+  },
+  {
+    "donante_id": 141,
+    "fecha": "2024-12-05",
+    "importe_cent": 100000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 212
+  },
+  {
+    "donante_id": 135,
+    "fecha": "2024-12-06",
+    "importe_cent": 70000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 213
+  },
+  {
+    "donante_id": 17,
+    "fecha": "2024-12-07",
+    "importe_cent": 2500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 214
+  },
+  {
+    "donante_id": 100,
+    "fecha": "2024-12-07",
+    "importe_cent": 2000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 215
+  },
+  {
+    "donante_id": 144,
+    "fecha": "2024-12-08",
+    "importe_cent": 70000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 216
+  },
+  {
+    "donante_id": 21,
+    "fecha": "2024-12-10",
+    "importe_cent": 1000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 217
+  },
+  {
+    "donante_id": 138,
+    "fecha": "2024-12-10",
+    "importe_cent": 60000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 218
+  },
+  {
+    "donante_id": 140,
+    "fecha": "2024-12-10",
+    "importe_cent": 120000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 219
+  },
+  {
+    "donante_id": 143,
+    "fecha": "2024-12-10",
+    "importe_cent": 50000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 220
+  },
+  {
+    "donante_id": 147,
+    "fecha": "2024-12-10",
+    "importe_cent": 60000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 221
+  },
+  {
+    "donante_id": 145,
+    "fecha": "2024-12-11",
+    "importe_cent": 210000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 222
+  },
+  {
+    "donante_id": 139,
+    "fecha": "2024-12-12",
+    "importe_cent": 75000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 223
+  },
+  {
+    "donante_id": 7,
+    "fecha": "2024-12-13",
+    "importe_cent": 120000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 224
+  },
+  {
+    "donante_id": 10,
+    "fecha": "2024-12-15",
+    "importe_cent": 6000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 225
+  },
+  {
+    "donante_id": 126,
+    "fecha": "2024-12-16",
+    "importe_cent": 2500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 226
+  },
+  {
+    "donante_id": 9,
+    "fecha": "2024-12-20",
+    "importe_cent": 5000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 227
+  },
+  {
+    "donante_id": 57,
+    "fecha": "2024-12-21",
+    "importe_cent": 1000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 228
+  },
+  {
+    "donante_id": 87,
+    "fecha": "2024-12-21",
+    "importe_cent": 2500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 229
+  },
+  {
+    "donante_id": 45,
+    "fecha": "2024-12-26",
+    "importe_cent": 6000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 230
+  },
+  {
+    "donante_id": 31,
+    "fecha": "2024-12-29",
+    "importe_cent": 6000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 231
+  },
+  {
+    "donante_id": 105,
+    "fecha": "2024-12-31",
+    "importe_cent": 10000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 232
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2025-01-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 233
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2025-01-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 234
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2025-01-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 235
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2025-01-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 236
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2025-01-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 237
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2025-01-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 238
+  },
+  {
+    "donante_id": 77,
+    "fecha": "2025-01-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 16,
+    "id": 239
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2025-01-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 240
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2025-01-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 241
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2025-01-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 242
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2025-01-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 243
+  },
+  {
+    "donante_id": 10,
+    "fecha": "2025-01-17",
+    "importe_cent": 2000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 244
+  },
+  {
+    "donante_id": 75,
+    "fecha": "2025-01-27",
+    "importe_cent": 4000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 245
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2025-02-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 246
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2025-02-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 247
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2025-02-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 248
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2025-02-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 249
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2025-02-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 250
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2025-02-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 251
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2025-02-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 252
+  },
+  {
+    "donante_id": 77,
+    "fecha": "2025-02-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 16,
+    "id": 253
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2025-02-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 254
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2025-02-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 255
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2025-02-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 256
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2025-02-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 257
+  },
+  {
+    "donante_id": 51,
+    "fecha": "2025-02-12",
+    "importe_cent": 25000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 258
+  },
+  {
+    "donante_id": 28,
+    "fecha": "2025-02-17",
+    "importe_cent": 3000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 259
+  },
+  {
+    "donante_id": 86,
+    "fecha": "2025-02-17",
+    "importe_cent": 7500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 260
+  },
+  {
+    "donante_id": 105,
+    "fecha": "2025-02-28",
+    "importe_cent": 25000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 261
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2025-03-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 262
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2025-03-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 263
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2025-03-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 264
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2025-03-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 265
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2025-03-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 266
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2025-03-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 267
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2025-03-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 268
+  },
+  {
+    "donante_id": 77,
+    "fecha": "2025-03-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 16,
+    "id": 269
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2025-03-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 270
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2025-03-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 271
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2025-03-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 272
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2025-03-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 273
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2025-03-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 274
+  },
+  {
+    "donante_id": 125,
+    "fecha": "2025-03-28",
+    "importe_cent": 4000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 275
+  },
+  {
+    "donante_id": 42,
+    "fecha": "2025-03-30",
+    "importe_cent": 4000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 276
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2025-04-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 277
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2025-04-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 278
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2025-04-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 279
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2025-04-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 280
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2025-04-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 281
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2025-04-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 282
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2025-04-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 283
+  },
+  {
+    "donante_id": 77,
+    "fecha": "2025-04-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 16,
+    "id": 284
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2025-04-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 285
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2025-04-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 286
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2025-04-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 287
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2025-04-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 288
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2025-04-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 289
+  },
+  {
+    "donante_id": 76,
+    "fecha": "2025-04-10",
+    "importe_cent": 15000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 290
+  },
+  {
+    "donante_id": 95,
+    "fecha": "2025-04-11",
+    "importe_cent": 4000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 291
+  },
+  {
+    "donante_id": 109,
+    "fecha": "2025-04-13",
+    "importe_cent": 6000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 292
+  },
+  {
+    "donante_id": 46,
+    "fecha": "2025-04-17",
+    "importe_cent": 25000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 293
+  },
+  {
+    "donante_id": 115,
+    "fecha": "2025-05-01",
+    "importe_cent": 15000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 294
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2025-05-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 295
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2025-05-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 296
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2025-05-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 297
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2025-05-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 298
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2025-05-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 299
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2025-05-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 300
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2025-05-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 301
+  },
+  {
+    "donante_id": 77,
+    "fecha": "2025-05-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 16,
+    "id": 302
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2025-05-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 303
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2025-05-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 304
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2025-05-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 305
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2025-05-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 306
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2025-05-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 307
+  },
+  {
+    "donante_id": 106,
+    "fecha": "2025-05-21",
+    "importe_cent": 2500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 308
+  },
+  {
+    "donante_id": 116,
+    "fecha": "2025-05-22",
+    "importe_cent": 4000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 309
+  },
+  {
+    "donante_id": 39,
+    "fecha": "2025-05-31",
+    "importe_cent": 30000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 310
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2025-06-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 311
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2025-06-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 312
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2025-06-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 313
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2025-06-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 314
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2025-06-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 315
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2025-06-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 316
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2025-06-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 317
+  },
+  {
+    "donante_id": 77,
+    "fecha": "2025-06-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 16,
+    "id": 318
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2025-06-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 319
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2025-06-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 320
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2025-06-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 321
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2025-06-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 322
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2025-06-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 323
+  },
+  {
+    "donante_id": 110,
+    "fecha": "2025-06-25",
+    "importe_cent": 6000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 324
+  },
+  {
+    "donante_id": 70,
+    "fecha": "2025-06-27",
+    "importe_cent": 7500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 325
+  },
+  {
+    "donante_id": 19,
+    "fecha": "2025-06-29",
+    "importe_cent": 25000,
+    "forma_pago": "EFECTIVO",
+    "periodica_id": null,
+    "id": 326
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2025-07-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 327
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2025-07-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 328
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2025-07-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 329
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2025-07-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 330
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2025-07-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 331
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2025-07-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 332
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2025-07-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 333
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2025-07-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 334
+  },
+  {
+    "donante_id": 77,
+    "fecha": "2025-07-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 16,
+    "id": 335
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2025-07-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 336
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2025-07-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 337
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2025-07-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 338
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2025-07-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 339
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2025-07-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 340
+  },
+  {
+    "donante_id": 10,
+    "fecha": "2025-07-10",
+    "importe_cent": 6000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 341
+  },
+  {
+    "donante_id": 13,
+    "fecha": "2025-07-28",
+    "importe_cent": 5000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 342
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2025-08-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 343
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2025-08-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 344
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2025-08-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 345
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2025-08-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 346
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2025-08-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 347
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2025-08-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 348
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2025-08-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 349
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2025-08-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 350
+  },
+  {
+    "donante_id": 77,
+    "fecha": "2025-08-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 16,
+    "id": 351
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2025-08-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 352
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2025-08-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 353
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2025-08-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 354
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2025-08-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 355
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2025-08-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 356
+  },
+  {
+    "donante_id": 18,
+    "fecha": "2025-08-12",
+    "importe_cent": 1500,
+    "forma_pago": "EFECTIVO",
+    "periodica_id": null,
+    "id": 357
+  },
+  {
+    "donante_id": 56,
+    "fecha": "2025-08-13",
+    "importe_cent": 7500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 358
+  },
+  {
+    "donante_id": 37,
+    "fecha": "2025-08-23",
+    "importe_cent": 2500,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 359
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2025-09-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 360
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2025-09-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 361
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2025-09-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 362
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2025-09-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 363
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2025-09-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 364
+  },
+  {
+    "donante_id": 55,
+    "fecha": "2025-09-05",
+    "importe_cent": 25000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 365
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2025-09-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 366
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2025-09-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 367
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2025-09-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 368
+  },
+  {
+    "donante_id": 77,
+    "fecha": "2025-09-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 16,
+    "id": 369
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2025-09-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 370
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2025-09-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 371
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2025-09-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 372
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2025-09-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 373
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2025-09-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 374
+  },
+  {
+    "donante_id": 59,
+    "fecha": "2025-09-15",
+    "importe_cent": 10000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 375
+  },
+  {
+    "donante_id": 17,
+    "fecha": "2025-09-20",
+    "importe_cent": 2500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 376
+  },
+  {
+    "donante_id": 35,
+    "fecha": "2025-09-22",
+    "importe_cent": 3000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 377
+  },
+  {
+    "donante_id": 120,
+    "fecha": "2025-09-24",
+    "importe_cent": 4000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 378
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2025-10-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 379
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2025-10-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 380
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2025-10-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 381
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2025-10-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 382
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2025-10-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 383
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2025-10-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 384
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2025-10-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 385
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2025-10-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 386
+  },
+  {
+    "donante_id": 77,
+    "fecha": "2025-10-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 16,
+    "id": 387
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2025-10-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 388
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2025-10-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 389
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2025-10-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 390
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2025-10-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 391
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2025-10-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 392
+  },
+  {
+    "donante_id": 99,
+    "fecha": "2025-10-06",
+    "importe_cent": 12000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 393
+  },
+  {
+    "donante_id": 25,
+    "fecha": "2025-10-08",
+    "importe_cent": 1000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 394
+  },
+  {
+    "donante_id": 60,
+    "fecha": "2025-10-08",
+    "importe_cent": 500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 395
+  },
+  {
+    "donante_id": 67,
+    "fecha": "2025-10-08",
+    "importe_cent": 1000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 396
+  },
+  {
+    "donante_id": 97,
+    "fecha": "2025-10-08",
+    "importe_cent": 15000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 397
+  },
+  {
+    "donante_id": 100,
+    "fecha": "2025-10-08",
+    "importe_cent": 1000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 398
+  },
+  {
+    "donante_id": 3,
+    "fecha": "2025-10-09",
+    "importe_cent": 15000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 399
+  },
+  {
+    "donante_id": 16,
+    "fecha": "2025-10-09",
+    "importe_cent": 2500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 400
+  },
+  {
+    "donante_id": 94,
+    "fecha": "2025-10-09",
+    "importe_cent": 20000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 401
+  },
+  {
+    "donante_id": 12,
+    "fecha": "2025-10-11",
+    "importe_cent": 1000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 402
+  },
+  {
+    "donante_id": 117,
+    "fecha": "2025-10-11",
+    "importe_cent": 15000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 403
+  },
+  {
+    "donante_id": 62,
+    "fecha": "2025-10-12",
+    "importe_cent": 2000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 404
+  },
+  {
+    "donante_id": 31,
+    "fecha": "2025-10-17",
+    "importe_cent": 15000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 405
+  },
+  {
+    "donante_id": 48,
+    "fecha": "2025-10-25",
+    "importe_cent": 5000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 406
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2025-11-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 407
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2025-11-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 408
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2025-11-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 409
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2025-11-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 410
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2025-11-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 411
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2025-11-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 412
+  },
+  {
+    "donante_id": 70,
+    "fecha": "2025-11-05",
+    "importe_cent": 2500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 413
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2025-11-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 414
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2025-11-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 415
+  },
+  {
+    "donante_id": 77,
+    "fecha": "2025-11-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 16,
+    "id": 416
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2025-11-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 417
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2025-11-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 418
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2025-11-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 419
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2025-11-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 420
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2025-11-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 421
+  },
+  {
+    "donante_id": 22,
+    "fecha": "2025-11-09",
+    "importe_cent": 3000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 422
+  },
+  {
+    "donante_id": 132,
+    "fecha": "2025-11-09",
+    "importe_cent": 30000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 423
+  },
+  {
+    "donante_id": 69,
+    "fecha": "2025-11-10",
+    "importe_cent": 5000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 424
+  },
+  {
+    "donante_id": 128,
+    "fecha": "2025-11-10",
+    "importe_cent": 20000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 425
+  },
+  {
+    "donante_id": 36,
+    "fecha": "2025-11-11",
+    "importe_cent": 5000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 426
+  },
+  {
+    "donante_id": 110,
+    "fecha": "2025-11-11",
+    "importe_cent": 1500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 427
+  },
+  {
+    "donante_id": 83,
+    "fecha": "2025-11-27",
+    "importe_cent": 3750,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 428
+  },
+  {
+    "donante_id": 141,
+    "fecha": "2025-12-01",
+    "importe_cent": 110000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 429
+  },
+  {
+    "donante_id": 1,
+    "fecha": "2025-12-02",
+    "importe_cent": 40000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 430
+  },
+  {
+    "donante_id": 145,
+    "fecha": "2025-12-02",
+    "importe_cent": 210000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 431
+  },
+  {
+    "donante_id": 147,
+    "fecha": "2025-12-02",
+    "importe_cent": 70000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 432
+  },
+  {
+    "donante_id": 136,
+    "fecha": "2025-12-03",
+    "importe_cent": 210000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 433
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2025-12-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 434
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2025-12-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 435
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2025-12-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 436
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2025-12-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 437
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2025-12-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 438
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2025-12-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 439
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2025-12-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 440
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2025-12-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 441
+  },
+  {
+    "donante_id": 88,
+    "fecha": "2025-12-05",
+    "importe_cent": 10000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 442
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2025-12-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 443
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2025-12-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 444
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2025-12-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 445
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2025-12-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 446
+  },
+  {
+    "donante_id": 129,
+    "fecha": "2025-12-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 26,
+    "id": 447
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2025-12-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 448
+  },
+  {
+    "donante_id": 139,
+    "fecha": "2025-12-06",
+    "importe_cent": 75000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 449
+  },
+  {
+    "donante_id": 143,
+    "fecha": "2025-12-07",
+    "importe_cent": 50000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 450
+  },
+  {
+    "donante_id": 146,
+    "fecha": "2025-12-07",
+    "importe_cent": 160000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 451
+  },
+  {
+    "donante_id": 140,
+    "fecha": "2025-12-08",
+    "importe_cent": 120000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 452
+  },
+  {
+    "donante_id": 87,
+    "fecha": "2025-12-09",
+    "importe_cent": 2500,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 453
+  },
+  {
+    "donante_id": 142,
+    "fecha": "2025-12-09",
+    "importe_cent": 70000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 454
+  },
+  {
+    "donante_id": 144,
+    "fecha": "2025-12-09",
+    "importe_cent": 70000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 455
+  },
+  {
+    "donante_id": 131,
+    "fecha": "2025-12-10",
+    "importe_cent": 15000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 456
+  },
+  {
+    "donante_id": 7,
+    "fecha": "2025-12-12",
+    "importe_cent": 150000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 457
+  },
+  {
+    "donante_id": 138,
+    "fecha": "2025-12-12",
+    "importe_cent": 70000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 458
+  },
+  {
+    "donante_id": 18,
+    "fecha": "2025-12-17",
+    "importe_cent": 20000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 459
+  },
+  {
+    "donante_id": 57,
+    "fecha": "2025-12-17",
+    "importe_cent": 1000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 460
+  },
+  {
+    "donante_id": 58,
+    "fecha": "2025-12-17",
+    "importe_cent": 2500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 461
+  },
+  {
+    "donante_id": 82,
+    "fecha": "2025-12-19",
+    "importe_cent": 2000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 462
+  },
+  {
+    "donante_id": 62,
+    "fecha": "2025-12-26",
+    "importe_cent": 5000,
+    "forma_pago": "EFECTIVO",
+    "periodica_id": null,
+    "id": 463
+  },
+  {
+    "donante_id": 73,
+    "fecha": "2025-12-30",
+    "importe_cent": 3750,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 464
+  },
+  {
+    "donante_id": 126,
+    "fecha": "2025-12-31",
+    "importe_cent": 15000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 465
+  },
+  {
+    "donante_id": 83,
+    "fecha": "2026-01-02",
+    "importe_cent": 4000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 466
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2026-01-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 467
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2026-01-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 468
+  },
+  {
+    "donante_id": 32,
+    "fecha": "2026-01-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 4,
+    "id": 469
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2026-01-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 470
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2026-01-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 471
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2026-01-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 472
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2026-01-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 473
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2026-01-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 474
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2026-01-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 475
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2026-01-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 476
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2026-01-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 477
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2026-01-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 478
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2026-01-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 479
+  },
+  {
+    "donante_id": 129,
+    "fecha": "2026-01-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 26,
+    "id": 480
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2026-01-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 481
+  },
+  {
+    "donante_id": 94,
+    "fecha": "2026-01-14",
+    "importe_cent": 20000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 482
+  },
+  {
+    "donante_id": 126,
+    "fecha": "2026-01-31",
+    "importe_cent": 15000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 483
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2026-02-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 484
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2026-02-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 485
+  },
+  {
+    "donante_id": 32,
+    "fecha": "2026-02-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 4,
+    "id": 486
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2026-02-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 487
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2026-02-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 488
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2026-02-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 489
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2026-02-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 490
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2026-02-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 491
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2026-02-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 492
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2026-02-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 493
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2026-02-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 494
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2026-02-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 495
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2026-02-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 496
+  },
+  {
+    "donante_id": 129,
+    "fecha": "2026-02-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 26,
+    "id": 497
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2026-02-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 498
+  },
+  {
+    "donante_id": 52,
+    "fecha": "2026-02-17",
+    "importe_cent": 2000,
+    "forma_pago": "EFECTIVO",
+    "periodica_id": null,
+    "id": 499
+  },
+  {
+    "donante_id": 19,
+    "fecha": "2026-02-21",
+    "importe_cent": 25000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 500
+  },
+  {
+    "donante_id": 65,
+    "fecha": "2026-02-27",
+    "importe_cent": 6000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 501
+  },
+  {
+    "donante_id": 92,
+    "fecha": "2026-03-04",
+    "importe_cent": 5000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 502
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2026-03-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 503
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2026-03-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 504
+  },
+  {
+    "donante_id": 27,
+    "fecha": "2026-03-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 3,
+    "id": 505
+  },
+  {
+    "donante_id": 32,
+    "fecha": "2026-03-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 4,
+    "id": 506
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2026-03-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 507
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2026-03-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 508
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2026-03-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 509
+  },
+  {
+    "donante_id": 62,
+    "fecha": "2026-03-05",
+    "importe_cent": 5000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 510
+  },
+  {
+    "donante_id": 63,
+    "fecha": "2026-03-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 12,
+    "id": 511
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2026-03-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 512
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2026-03-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 513
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2026-03-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 514
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2026-03-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 515
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2026-03-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 516
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2026-03-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 517
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2026-03-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 518
+  },
+  {
+    "donante_id": 129,
+    "fecha": "2026-03-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 26,
+    "id": 519
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2026-03-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 520
+  },
+  {
+    "donante_id": 10,
+    "fecha": "2026-03-10",
+    "importe_cent": 6000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 521
+  },
+  {
+    "donante_id": 62,
+    "fecha": "2026-03-13",
+    "importe_cent": 1500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 522
+  },
+  {
+    "donante_id": 117,
+    "fecha": "2026-03-21",
+    "importe_cent": 2000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 523
+  },
+  {
+    "donante_id": 5,
+    "fecha": "2026-03-27",
+    "importe_cent": 100000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 524
+  },
+  {
+    "donante_id": 53,
+    "fecha": "2026-03-27",
+    "importe_cent": 2000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 525
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2026-04-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 526
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2026-04-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 527
+  },
+  {
+    "donante_id": 27,
+    "fecha": "2026-04-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 3,
+    "id": 528
+  },
+  {
+    "donante_id": 32,
+    "fecha": "2026-04-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 4,
+    "id": 529
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2026-04-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 530
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2026-04-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 531
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2026-04-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 532
+  },
+  {
+    "donante_id": 63,
+    "fecha": "2026-04-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 12,
+    "id": 533
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2026-04-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 534
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2026-04-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 535
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2026-04-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 536
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2026-04-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 537
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2026-04-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 538
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2026-04-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 539
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2026-04-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 540
+  },
+  {
+    "donante_id": 129,
+    "fecha": "2026-04-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 26,
+    "id": 541
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2026-04-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 542
+  },
+  {
+    "donante_id": 134,
+    "fecha": "2026-04-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 28,
+    "id": 543
+  },
+  {
+    "donante_id": 28,
+    "fecha": "2026-04-13",
+    "importe_cent": 3000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 544
+  },
+  {
+    "donante_id": 35,
+    "fecha": "2026-04-16",
+    "importe_cent": 25000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 545
+  },
+  {
+    "donante_id": 102,
+    "fecha": "2026-05-04",
+    "importe_cent": 3750,
+    "forma_pago": "EFECTIVO",
+    "periodica_id": null,
+    "id": 546
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2026-05-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 547
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2026-05-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 548
+  },
+  {
+    "donante_id": 27,
+    "fecha": "2026-05-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 3,
+    "id": 549
+  },
+  {
+    "donante_id": 32,
+    "fecha": "2026-05-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 4,
+    "id": 550
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2026-05-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 551
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2026-05-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 552
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2026-05-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 553
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2026-05-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 554
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2026-05-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 555
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2026-05-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 556
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2026-05-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 557
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2026-05-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 558
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2026-05-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 559
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2026-05-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 560
+  },
+  {
+    "donante_id": 129,
+    "fecha": "2026-05-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 26,
+    "id": 561
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2026-05-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 562
+  },
+  {
+    "donante_id": 134,
+    "fecha": "2026-05-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 28,
+    "id": 563
+  },
+  {
+    "donante_id": 66,
+    "fecha": "2026-05-08",
+    "importe_cent": 30000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 564
+  },
+  {
+    "donante_id": 4,
+    "fecha": "2026-05-18",
+    "importe_cent": 10000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 565
+  },
+  {
+    "donante_id": 117,
+    "fecha": "2026-05-30",
+    "importe_cent": 15000,
+    "forma_pago": "EFECTIVO",
+    "periodica_id": null,
+    "id": 566
+  },
+  {
+    "donante_id": 65,
+    "fecha": "2026-05-31",
+    "importe_cent": 20000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 567
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2026-06-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 568
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2026-06-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 569
+  },
+  {
+    "donante_id": 27,
+    "fecha": "2026-06-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 3,
+    "id": 570
+  },
+  {
+    "donante_id": 32,
+    "fecha": "2026-06-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 4,
+    "id": 571
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2026-06-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 572
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2026-06-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 573
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2026-06-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 574
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2026-06-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 575
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2026-06-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 576
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2026-06-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 577
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2026-06-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 578
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2026-06-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 579
+  },
+  {
+    "donante_id": 119,
+    "fecha": "2026-06-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 23,
+    "id": 580
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2026-06-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 581
+  },
+  {
+    "donante_id": 123,
+    "fecha": "2026-06-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 25,
+    "id": 582
+  },
+  {
+    "donante_id": 129,
+    "fecha": "2026-06-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 26,
+    "id": 583
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2026-06-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 584
+  },
+  {
+    "donante_id": 134,
+    "fecha": "2026-06-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 28,
+    "id": 585
+  },
+  {
+    "donante_id": 68,
+    "fecha": "2026-06-07",
+    "importe_cent": 5000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 586
+  },
+  {
+    "donante_id": 110,
+    "fecha": "2026-06-17",
+    "importe_cent": 6000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 587
+  },
+  {
+    "donante_id": 97,
+    "fecha": "2026-06-25",
+    "importe_cent": 15000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 588
+  },
+  {
+    "donante_id": 8,
+    "fecha": "2026-06-30",
+    "importe_cent": 200000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 589
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2026-07-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 590
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2026-07-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 591
+  },
+  {
+    "donante_id": 27,
+    "fecha": "2026-07-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 3,
+    "id": 592
+  },
+  {
+    "donante_id": 32,
+    "fecha": "2026-07-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 4,
+    "id": 593
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2026-07-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 594
+  },
+  {
+    "donante_id": 49,
+    "fecha": "2026-07-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 9,
+    "id": 595
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2026-07-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 596
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2026-07-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 597
+  },
+  {
+    "donante_id": 58,
+    "fecha": "2026-07-05",
+    "importe_cent": 2500,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 598
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2026-07-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 599
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2026-07-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 600
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2026-07-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 601
+  },
+  {
+    "donante_id": 89,
+    "fecha": "2026-07-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 18,
+    "id": 602
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2026-07-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 603
+  },
+  {
+    "donante_id": 107,
+    "fecha": "2026-07-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 20,
+    "id": 604
+  },
+  {
+    "donante_id": 114,
+    "fecha": "2026-07-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 21,
+    "id": 605
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2026-07-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 606
+  },
+  {
+    "donante_id": 119,
+    "fecha": "2026-07-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 23,
+    "id": 607
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2026-07-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 608
+  },
+  {
+    "donante_id": 129,
+    "fecha": "2026-07-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 26,
+    "id": 609
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2026-07-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 610
+  },
+  {
+    "donante_id": 134,
+    "fecha": "2026-07-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 28,
+    "id": 611
+  },
+  {
+    "donante_id": 84,
+    "fecha": "2026-07-08",
+    "importe_cent": 2500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 612
+  },
+  {
+    "donante_id": 31,
+    "fecha": "2026-07-10",
+    "importe_cent": 20000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 613
+  },
+  {
+    "donante_id": 43,
+    "fecha": "2026-07-16",
+    "importe_cent": 2500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 614
+  },
+  {
+    "donante_id": 113,
+    "fecha": "2026-07-20",
+    "importe_cent": 3750,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 615
+  },
+  {
+    "donante_id": 55,
+    "fecha": "2026-07-28",
+    "importe_cent": 2500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 616
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2026-08-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 617
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2026-08-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 618
+  },
+  {
+    "donante_id": 27,
+    "fecha": "2026-08-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 3,
+    "id": 619
+  },
+  {
+    "donante_id": 32,
+    "fecha": "2026-08-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 4,
+    "id": 620
+  },
+  {
+    "donante_id": 33,
+    "fecha": "2026-08-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 5,
+    "id": 621
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2026-08-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 622
+  },
+  {
+    "donante_id": 38,
+    "fecha": "2026-08-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 7,
+    "id": 623
+  },
+  {
+    "donante_id": 49,
+    "fecha": "2026-08-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 9,
+    "id": 624
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2026-08-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 625
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2026-08-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 626
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2026-08-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 627
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2026-08-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 628
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2026-08-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 629
+  },
+  {
+    "donante_id": 78,
+    "fecha": "2026-08-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 17,
+    "id": 630
+  },
+  {
+    "donante_id": 89,
+    "fecha": "2026-08-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 18,
+    "id": 631
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2026-08-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 632
+  },
+  {
+    "donante_id": 107,
+    "fecha": "2026-08-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 20,
+    "id": 633
+  },
+  {
+    "donante_id": 114,
+    "fecha": "2026-08-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 21,
+    "id": 634
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2026-08-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 635
+  },
+  {
+    "donante_id": 119,
+    "fecha": "2026-08-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 23,
+    "id": 636
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2026-08-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 637
+  },
+  {
+    "donante_id": 129,
+    "fecha": "2026-08-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 26,
+    "id": 638
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2026-08-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 639
+  },
+  {
+    "donante_id": 134,
+    "fecha": "2026-08-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 28,
+    "id": 640
+  },
+  {
+    "donante_id": 109,
+    "fecha": "2026-08-10",
+    "importe_cent": 6000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 641
+  },
+  {
+    "donante_id": 17,
+    "fecha": "2026-08-12",
+    "importe_cent": 2500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 642
+  },
+  {
+    "donante_id": 23,
+    "fecha": "2026-08-17",
+    "importe_cent": 5000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 643
+  },
+  {
+    "donante_id": 69,
+    "fecha": "2026-08-24",
+    "importe_cent": 5000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 644
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2026-09-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 645
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2026-09-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 646
+  },
+  {
+    "donante_id": 27,
+    "fecha": "2026-09-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 3,
+    "id": 647
+  },
+  {
+    "donante_id": 32,
+    "fecha": "2026-09-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 4,
+    "id": 648
+  },
+  {
+    "donante_id": 33,
+    "fecha": "2026-09-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 5,
+    "id": 649
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2026-09-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 650
+  },
+  {
+    "donante_id": 38,
+    "fecha": "2026-09-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 7,
+    "id": 651
+  },
+  {
+    "donante_id": 49,
+    "fecha": "2026-09-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 9,
+    "id": 652
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2026-09-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 653
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2026-09-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 654
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2026-09-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 655
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2026-09-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 656
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2026-09-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 657
+  },
+  {
+    "donante_id": 78,
+    "fecha": "2026-09-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 17,
+    "id": 658
+  },
+  {
+    "donante_id": 89,
+    "fecha": "2026-09-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 18,
+    "id": 659
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2026-09-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 660
+  },
+  {
+    "donante_id": 107,
+    "fecha": "2026-09-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 20,
+    "id": 661
+  },
+  {
+    "donante_id": 114,
+    "fecha": "2026-09-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 21,
+    "id": 662
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2026-09-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 663
+  },
+  {
+    "donante_id": 119,
+    "fecha": "2026-09-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 23,
+    "id": 664
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2026-09-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 665
+  },
+  {
+    "donante_id": 129,
+    "fecha": "2026-09-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 26,
+    "id": 666
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2026-09-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 667
+  },
+  {
+    "donante_id": 134,
+    "fecha": "2026-09-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 28,
+    "id": 668
+  },
+  {
+    "donante_id": 105,
+    "fecha": "2026-09-06",
+    "importe_cent": 2000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 669
+  },
+  {
+    "donante_id": 105,
+    "fecha": "2026-09-08",
+    "importe_cent": 25000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 670
+  },
+  {
+    "donante_id": 88,
+    "fecha": "2026-09-15",
+    "importe_cent": 10000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 671
+  },
+  {
+    "donante_id": 42,
+    "fecha": "2026-09-16",
+    "importe_cent": 4000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 672
+  },
+  {
+    "donante_id": 116,
+    "fecha": "2026-09-16",
+    "importe_cent": 4000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 673
+  },
+  {
+    "donante_id": 40,
+    "fecha": "2026-09-18",
+    "importe_cent": 12000,
+    "forma_pago": "EFECTIVO",
+    "periodica_id": null,
+    "id": 674
+  },
+  {
+    "donante_id": 39,
+    "fecha": "2026-09-22",
+    "importe_cent": 30000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 675
+  },
+  {
+    "donante_id": 55,
+    "fecha": "2026-09-22",
+    "importe_cent": 25000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 676
+  },
+  {
+    "donante_id": 22,
+    "fecha": "2026-09-24",
+    "importe_cent": 6000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 677
+  },
+  {
+    "donante_id": 69,
+    "fecha": "2026-09-29",
+    "importe_cent": 3750,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 678
+  },
+  {
+    "donante_id": 120,
+    "fecha": "2026-10-03",
+    "importe_cent": 4000,
+    "forma_pago": "EFECTIVO",
+    "periodica_id": null,
+    "id": 679
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2026-10-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 680
+  },
+  {
+    "donante_id": 11,
+    "fecha": "2026-10-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 1,
+    "id": 681
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2026-10-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 682
+  },
+  {
+    "donante_id": 27,
+    "fecha": "2026-10-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 3,
+    "id": 683
+  },
+  {
+    "donante_id": 32,
+    "fecha": "2026-10-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 4,
+    "id": 684
+  },
+  {
+    "donante_id": 33,
+    "fecha": "2026-10-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 5,
+    "id": 685
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2026-10-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 686
+  },
+  {
+    "donante_id": 38,
+    "fecha": "2026-10-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 7,
+    "id": 687
+  },
+  {
+    "donante_id": 49,
+    "fecha": "2026-10-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 9,
+    "id": 688
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2026-10-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 689
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2026-10-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 690
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2026-10-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 691
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2026-10-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 692
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2026-10-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 693
+  },
+  {
+    "donante_id": 78,
+    "fecha": "2026-10-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 17,
+    "id": 694
+  },
+  {
+    "donante_id": 89,
+    "fecha": "2026-10-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 18,
+    "id": 695
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2026-10-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 696
+  },
+  {
+    "donante_id": 107,
+    "fecha": "2026-10-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 20,
+    "id": 697
+  },
+  {
+    "donante_id": 114,
+    "fecha": "2026-10-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 21,
+    "id": 698
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2026-10-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 699
+  },
+  {
+    "donante_id": 119,
+    "fecha": "2026-10-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 23,
+    "id": 700
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2026-10-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 701
+  },
+  {
+    "donante_id": 129,
+    "fecha": "2026-10-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 26,
+    "id": 702
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2026-10-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 703
+  },
+  {
+    "donante_id": 134,
+    "fecha": "2026-10-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 28,
+    "id": 704
+  },
+  {
+    "donante_id": 21,
+    "fecha": "2026-10-08",
+    "importe_cent": 1000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 705
+  },
+  {
+    "donante_id": 84,
+    "fecha": "2026-10-08",
+    "importe_cent": 1500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 706
+  },
+  {
+    "donante_id": 3,
+    "fecha": "2026-10-10",
+    "importe_cent": 40000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 707
+  },
+  {
+    "donante_id": 6,
+    "fecha": "2026-10-10",
+    "importe_cent": 1000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 708
+  },
+  {
+    "donante_id": 57,
+    "fecha": "2026-10-10",
+    "importe_cent": 1000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 709
+  },
+  {
+    "donante_id": 100,
+    "fecha": "2026-10-10",
+    "importe_cent": 500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 710
+  },
+  {
+    "donante_id": 108,
+    "fecha": "2026-10-10",
+    "importe_cent": 5000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 711
+  },
+  {
+    "donante_id": 25,
+    "fecha": "2026-10-11",
+    "importe_cent": 2000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 712
+  },
+  {
+    "donante_id": 82,
+    "fecha": "2026-10-11",
+    "importe_cent": 1500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 713
+  },
+  {
+    "donante_id": 61,
+    "fecha": "2026-10-12",
+    "importe_cent": 500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 714
+  },
+  {
+    "donante_id": 67,
+    "fecha": "2026-10-12",
+    "importe_cent": 1000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 715
+  },
+  {
+    "donante_id": 93,
+    "fecha": "2026-10-12",
+    "importe_cent": 1500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 716
+  },
+  {
+    "donante_id": 70,
+    "fecha": "2026-10-14",
+    "importe_cent": 7500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 717
+  },
+  {
+    "donante_id": 128,
+    "fecha": "2026-10-23",
+    "importe_cent": 20000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 718
+  },
+  {
+    "donante_id": 98,
+    "fecha": "2026-10-24",
+    "importe_cent": 15000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 719
+  },
+  {
+    "donante_id": 26,
+    "fecha": "2026-11-03",
+    "importe_cent": 2500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 720
+  },
+  {
+    "donante_id": 87,
+    "fecha": "2026-11-03",
+    "importe_cent": 3750,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 721
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2026-11-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 722
+  },
+  {
+    "donante_id": 11,
+    "fecha": "2026-11-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 1,
+    "id": 723
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2026-11-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 724
+  },
+  {
+    "donante_id": 27,
+    "fecha": "2026-11-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 3,
+    "id": 725
+  },
+  {
+    "donante_id": 32,
+    "fecha": "2026-11-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 4,
+    "id": 726
+  },
+  {
+    "donante_id": 33,
+    "fecha": "2026-11-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 5,
+    "id": 727
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2026-11-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 728
+  },
+  {
+    "donante_id": 38,
+    "fecha": "2026-11-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 7,
+    "id": 729
+  },
+  {
+    "donante_id": 49,
+    "fecha": "2026-11-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 9,
+    "id": 730
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2026-11-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 731
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2026-11-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 732
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2026-11-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 733
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2026-11-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 734
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2026-11-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 735
+  },
+  {
+    "donante_id": 78,
+    "fecha": "2026-11-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 17,
+    "id": 736
+  },
+  {
+    "donante_id": 89,
+    "fecha": "2026-11-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 18,
+    "id": 737
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2026-11-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 738
+  },
+  {
+    "donante_id": 107,
+    "fecha": "2026-11-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 20,
+    "id": 739
+  },
+  {
+    "donante_id": 114,
+    "fecha": "2026-11-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 21,
+    "id": 740
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2026-11-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 741
+  },
+  {
+    "donante_id": 119,
+    "fecha": "2026-11-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 23,
+    "id": 742
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2026-11-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 743
+  },
+  {
+    "donante_id": 129,
+    "fecha": "2026-11-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 26,
+    "id": 744
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2026-11-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 745
+  },
+  {
+    "donante_id": 134,
+    "fecha": "2026-11-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 28,
+    "id": 746
+  },
+  {
+    "donante_id": 132,
+    "fecha": "2026-11-13",
+    "importe_cent": 30000,
+    "forma_pago": "EFECTIVO",
+    "periodica_id": null,
+    "id": 747
+  },
+  {
+    "donante_id": 1,
+    "fecha": "2026-12-01",
+    "importe_cent": 50000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 748
+  },
+  {
+    "donante_id": 143,
+    "fecha": "2026-12-01",
+    "importe_cent": 50000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 749
+  },
+  {
+    "donante_id": 30,
+    "fecha": "2026-12-02",
+    "importe_cent": 4000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 750
+  },
+  {
+    "donante_id": 141,
+    "fecha": "2026-12-02",
+    "importe_cent": 110000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 751
+  },
+  {
+    "donante_id": 2,
+    "fecha": "2026-12-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": null,
+    "id": 752
+  },
+  {
+    "donante_id": 11,
+    "fecha": "2026-12-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 1,
+    "id": 753
+  },
+  {
+    "donante_id": 15,
+    "fecha": "2026-12-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 2,
+    "id": 754
+  },
+  {
+    "donante_id": 27,
+    "fecha": "2026-12-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 3,
+    "id": 755
+  },
+  {
+    "donante_id": 32,
+    "fecha": "2026-12-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 4,
+    "id": 756
+  },
+  {
+    "donante_id": 33,
+    "fecha": "2026-12-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 5,
+    "id": 757
+  },
+  {
+    "donante_id": 34,
+    "fecha": "2026-12-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 6,
+    "id": 758
+  },
+  {
+    "donante_id": 38,
+    "fecha": "2026-12-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 7,
+    "id": 759
+  },
+  {
+    "donante_id": 47,
+    "fecha": "2026-12-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 8,
+    "id": 760
+  },
+  {
+    "donante_id": 49,
+    "fecha": "2026-12-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 9,
+    "id": 761
+  },
+  {
+    "donante_id": 50,
+    "fecha": "2026-12-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 10,
+    "id": 762
+  },
+  {
+    "donante_id": 54,
+    "fecha": "2026-12-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 11,
+    "id": 763
+  },
+  {
+    "donante_id": 64,
+    "fecha": "2026-12-05",
+    "importe_cent": 3500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 13,
+    "id": 764
+  },
+  {
+    "donante_id": 72,
+    "fecha": "2026-12-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 14,
+    "id": 765
+  },
+  {
+    "donante_id": 74,
+    "fecha": "2026-12-05",
+    "importe_cent": 1200,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 15,
+    "id": 766
+  },
+  {
+    "donante_id": 78,
+    "fecha": "2026-12-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 17,
+    "id": 767
+  },
+  {
+    "donante_id": 89,
+    "fecha": "2026-12-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 18,
+    "id": 768
+  },
+  {
+    "donante_id": 91,
+    "fecha": "2026-12-05",
+    "importe_cent": 2000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 19,
+    "id": 769
+  },
+  {
+    "donante_id": 104,
+    "fecha": "2026-12-05",
+    "importe_cent": 20000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 770
+  },
+  {
+    "donante_id": 107,
+    "fecha": "2026-12-05",
+    "importe_cent": 3000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 20,
+    "id": 771
+  },
+  {
+    "donante_id": 114,
+    "fecha": "2026-12-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 21,
+    "id": 772
+  },
+  {
+    "donante_id": 118,
+    "fecha": "2026-12-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 22,
+    "id": 773
+  },
+  {
+    "donante_id": 119,
+    "fecha": "2026-12-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 23,
+    "id": 774
+  },
+  {
+    "donante_id": 122,
+    "fecha": "2026-12-05",
+    "importe_cent": 2500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 24,
+    "id": 775
+  },
+  {
+    "donante_id": 129,
+    "fecha": "2026-12-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 26,
+    "id": 776
+  },
+  {
+    "donante_id": 130,
+    "fecha": "2026-12-05",
+    "importe_cent": 1500,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 27,
+    "id": 777
+  },
+  {
+    "donante_id": 134,
+    "fecha": "2026-12-05",
+    "importe_cent": 1000,
+    "forma_pago": "DOMICILIACION",
+    "periodica_id": 28,
+    "id": 778
+  },
+  {
+    "donante_id": 135,
+    "fecha": "2026-12-05",
+    "importe_cent": 80000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 779
+  },
+  {
+    "donante_id": 145,
+    "fecha": "2026-12-05",
+    "importe_cent": 220000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 780
+  },
+  {
+    "donante_id": 59,
+    "fecha": "2026-12-06",
+    "importe_cent": 10000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 781
+  },
+  {
+    "donante_id": 137,
+    "fecha": "2026-12-06",
+    "importe_cent": 150000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 782
+  },
+  {
+    "donante_id": 138,
+    "fecha": "2026-12-07",
+    "importe_cent": 80000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 783
+  },
+  {
+    "donante_id": 82,
+    "fecha": "2026-12-08",
+    "importe_cent": 1000,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 784
+  },
+  {
+    "donante_id": 140,
+    "fecha": "2026-12-08",
+    "importe_cent": 120000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 785
+  },
+  {
+    "donante_id": 101,
+    "fecha": "2026-12-09",
+    "importe_cent": 500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 786
+  },
+  {
+    "donante_id": 139,
+    "fecha": "2026-12-09",
+    "importe_cent": 75000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 787
+  },
+  {
+    "donante_id": 7,
+    "fecha": "2026-12-11",
+    "importe_cent": 150000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 788
+  },
+  {
+    "donante_id": 131,
+    "fecha": "2026-12-11",
+    "importe_cent": 20000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 789
+  },
+  {
+    "donante_id": 67,
+    "fecha": "2026-12-12",
+    "importe_cent": 1500,
+    "forma_pago": "BIZUM",
+    "periodica_id": null,
+    "id": 790
+  },
+  {
+    "donante_id": 144,
+    "fecha": "2026-12-12",
+    "importe_cent": 70000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 791
+  },
+  {
+    "donante_id": 146,
+    "fecha": "2026-12-12",
+    "importe_cent": 160000,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 792
+  },
+  {
+    "donante_id": 83,
+    "fecha": "2026-12-13",
+    "importe_cent": 7500,
+    "forma_pago": "TRANSFERENCIA",
+    "periodica_id": null,
+    "id": 793
+  },
+  {
+    "donante_id": 103,
+    "fecha": "2026-12-14",
+    "importe_cent": 20000,
+    "forma_pago": "TARJETA",
+    "periodica_id": null,
+    "id": 794
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "id": 1,
+    "donante_id": 11,
+    "importe_cent": 1200,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2026-10-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 2,
+    "donante_id": 15,
+    "importe_cent": 1500,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2025-01-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 3,
+    "donante_id": 27,
+    "importe_cent": 2000,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2026-03-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 4,
+    "donante_id": 32,
+    "importe_cent": 1000,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2026-01-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 5,
+    "donante_id": 33,
+    "importe_cent": 1500,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2026-08-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 6,
+    "donante_id": 34,
+    "importe_cent": 1000,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2023-12-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 7,
+    "donante_id": 38,
+    "importe_cent": 2500,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2026-08-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 8,
+    "donante_id": 47,
+    "importe_cent": 2000,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2026-12-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 9,
+    "donante_id": 49,
+    "importe_cent": 1200,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2026-07-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 10,
+    "donante_id": 50,
+    "importe_cent": 3000,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2023-03-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 11,
+    "donante_id": 54,
+    "importe_cent": 3000,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2025-02-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 12,
+    "donante_id": 63,
+    "importe_cent": 1500,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2026-03-05",
+    "fin": "2026-04-28",
+    "activa": 0
+  },
+  {
+    "id": 13,
+    "donante_id": 64,
+    "importe_cent": 3000,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2022-11-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 14,
+    "donante_id": 72,
+    "importe_cent": 1500,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2023-02-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 15,
+    "donante_id": 74,
+    "importe_cent": 1200,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2025-07-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 16,
+    "donante_id": 77,
+    "importe_cent": 3000,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2024-09-05",
+    "fin": "2025-11-28",
+    "activa": 0
+  },
+  {
+    "id": 17,
+    "donante_id": 78,
+    "importe_cent": 1000,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2026-08-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 18,
+    "donante_id": 89,
+    "importe_cent": 2500,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2026-07-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 19,
+    "donante_id": 91,
+    "importe_cent": 1500,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2024-12-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 20,
+    "donante_id": 107,
+    "importe_cent": 3000,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2026-07-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 21,
+    "donante_id": 114,
+    "importe_cent": 1500,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2026-07-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 22,
+    "donante_id": 118,
+    "importe_cent": 1000,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2025-03-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 23,
+    "donante_id": 119,
+    "importe_cent": 1000,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2026-06-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 24,
+    "donante_id": 122,
+    "importe_cent": 2000,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2024-10-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 25,
+    "donante_id": 123,
+    "importe_cent": 1500,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2024-12-05",
+    "fin": "2026-06-28",
+    "activa": 0
+  },
+  {
+    "id": 26,
+    "donante_id": 129,
+    "importe_cent": 1500,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2025-12-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 27,
+    "donante_id": 130,
+    "importe_cent": 1000,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2024-09-05",
+    "fin": null,
+    "activa": 1
+  },
+  {
+    "id": 28,
+    "donante_id": 134,
+    "importe_cent": 1000,
+    "periodicidad": "MENSUAL",
+    "forma_pago": "DOMICILIACION",
+    "inicio": "2026-04-05",
+    "fin": null,
+    "activa": 1
+  }
+]

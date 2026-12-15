@@ -1,0 +1,296 @@
+/* ==========================================================================
+   afda · dona — BASE: reset, tipografía, foco, armazón de página y aurora.
+   ========================================================================== */
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--fondo);
+    color: var(--tinta);
+    font-family: var(--f-texto);
+    font-size: var(--t-0);
+    line-height: 1.5;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  img, svg, video { display: block; max-width: 100%; }
+  svg { overflow: visible; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  p, ul, ol, dl, figure, blockquote { margin: 0; }
+  ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+
+  /* ---- Títulos: Plus Jakarta Sans con carácter ---- */
+  h1, h2, h3, h4 {
+    margin: 0;
+    font-family: var(--f-titulo);
+    color: var(--tinta);
+    letter-spacing: var(--tracking-titulo);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  h1 { font-size: var(--t-5); font-weight: 800; }
+  h2 { font-size: var(--t-4); font-weight: 750; }
+  h3 { font-size: var(--t-2); font-weight: 700; letter-spacing: -0.015em; }
+  h4 { font-size: var(--t-1); font-weight: 700; letter-spacing: -0.01em; }
+  p  { text-wrap: pretty; }
+
+  a { color: var(--primario); text-decoration-thickness: 1.5px; text-underline-offset: .18em; }
+  a:hover { color: var(--primario-hover); text-decoration-thickness: 2.5px; }
+
+  strong, b { font-weight: 700; }
+  small { font-size: var(--t-meta); }
+  code, kbd, samp { font-family: var(--f-mono); font-size: .9em; }
+  hr { border: 0; height: 1px; background: var(--linea); margin: var(--e-6) 0; }
+
+  .num, .cifra, td.importe, data { font-variant-numeric: tabular-nums; }
+
+  ::selection { background: var(--sol); color: var(--sobre-sol); }
+
+  /* ---- Foco: anillo tinta 3 px + halo sol. Visible sobre cualquier fondo. ---- */
+  :focus { outline: none; }
+  :focus-visible {
+    outline: 3px solid var(--foco-anillo);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 8px var(--foco-halo);
+    border-radius: 6px;
+  }
+  /* Windows "contraste alto" (forced-colors): el sistema manda */
+  @media (forced-colors: active) {
+    :focus-visible { outline: 3px solid Highlight; box-shadow: none; }
+  }
+
+  /* ---- Saltar al contenido ---- */
+  .saltar {
+    position: absolute; left: var(--e-4); top: var(--e-3); z-index: 100;
+    padding: var(--e-3) var(--e-4);
+    background: var(--tinta); color: var(--fondo);
+    font-weight: 700; border-radius: var(--r-campo); text-decoration: none;
+    transform: translateY(-160%);
+  }
+  .saltar:focus-visible { transform: none; }
+  .saltar:hover { color: var(--fondo); }
+
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* Antetítulo: Jakarta en versalitas con aire */
+  .antetitulo {
+    display: inline-flex; align-items: center; gap: var(--e-2);
+    font-family: var(--f-titulo); font-size: var(--t-meta); font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--texto-sec);
+  }
+  .lead { font-size: var(--t-1); color: var(--texto-sec); max-width: 62ch; }
+  .sec { color: var(--texto-sec); }
+
+  /* Icono Lucide en línea (trazo 1,75, redondeado) */
+  .i {
+    width: 1.25em; height: 1.25em; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 1.75;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .i--lg { width: 1.5em; height: 1.5em; }
+
+  /* =======================================================================
+     ARMAZÓN: barra de marca → (lateral | cabecera + contenido + pie) → nav inferior
+     ======================================================================= */
+
+  /* Barra turquesa: el guiño directo a asociacionafda.com (tinta encima, 6,3:1) */
+  .barra-marca {
+    background: var(--afda-turquesa);
+    color: var(--sobre-turquesa);
+    font-size: var(--t-meta);
+    font-weight: 700;
+  }
+  .barra-marca__in {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--e-4);
+    min-height: 36px; padding-inline: var(--margen);
+  }
+  .barra-marca a {
+    color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    min-height: 36px;
+  }
+  .barra-marca a:hover { text-decoration: underline; color: inherit; }
+  @media (max-width: 479px) {
+    .barra-marca__largo { display: none; }
+    .cabecera .marca__prov { display: none; }
+  }
+
+  /* Marca provisional "afda + sol · dona" (hasta tener permiso del logo) */
+  .marca {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--primario-hover); text-decoration: none; min-height: var(--toque);
+  }
+  .marca:hover { color: var(--primario-hover); }
+  .marca__afda {
+    position: relative;
+    font-family: var(--f-marca); font-weight: 700; font-size: 1.625rem; letter-spacing: -.02em;
+    line-height: 1; padding-right: 14px;
+  }
+  .marca__sol { position: absolute; right: -6px; top: -12px; width: 22px; height: 22px; }
+  .marca__sep { color: var(--afda-turquesa); font-family: var(--f-marca); font-weight: 700; font-size: 1.4rem; }
+  .marca__dona { font-family: var(--f-marca); font-weight: 600; font-size: 1.375rem; color: var(--tinta); }
+  .marca__prov {
+    font-size: .6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--sol-texto); background: var(--sol-tinte); border-radius: 999px; padding: 2px 8px;
+    border: 1px dashed currentColor;
+  }
+
+  /* ---- Página de aplicación ---- */
+  .app-marco {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: calc(100dvh - 36px);
+  }
+  .lateral { display: none; }
+  .app-col { display: flex; flex-direction: column; min-width: 0; }
+
+  .cabecera {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; gap: var(--e-3);
+    min-height: 68px; padding: var(--e-3) var(--margen);
+    background: color-mix(in srgb, var(--fondo) 82%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid var(--linea);
+  }
+  .cabecera__acciones { margin-left: auto; display: flex; align-items: center; gap: var(--e-2); }
+
+  main { flex: 1; min-width: 0; }
+  .contenido {
+    width: 100%; max-width: calc(var(--ancho-max) + 2 * var(--margen));
+    margin-inline: auto; padding: var(--e-6) var(--margen) var(--e-8);
+  }
+
+  /* Retícula de 12 columnas (4 en móvil, 8 en tableta) */
+  .reticula {
+    display: grid; gap: var(--col-gap);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .reticula > * { grid-column: 1 / -1; min-width: 0; }
+  @media (min-width: 768px) {
+    .reticula { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1200px) {
+    .reticula { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  }
+
+  /* Barra lateral: carril de iconos en tableta, completa en escritorio */
+  @media (min-width: 768px) {
+    .app-marco { grid-template-columns: 76px minmax(0, 1fr); }
+    .lateral {
+      display: flex; flex-direction: column; gap: var(--e-2);
+      position: sticky; top: 0; height: 100dvh; padding: var(--e-4) var(--e-3);
+      background: var(--superficie);
+      box-shadow: 1px 0 0 var(--linea);
+    }
+    .lateral .marca__dona, .lateral .marca__sep, .lateral .marca__prov, .lateral .nav-lat__txt,
+    .lateral .lateral__pie-txt { display: none; }
+  }
+  @media (min-width: 1200px) {
+    .app-marco { grid-template-columns: var(--lateral) minmax(0, 1fr); }
+    .lateral { padding: var(--e-5) var(--e-4); }
+    .lateral .marca__dona, .lateral .marca__sep, .lateral .nav-lat__txt,
+    .lateral .lateral__pie-txt { display: inline; }
+    .lateral .marca__prov { display: inline-block; }
+  }
+  .lateral__marca { padding: 0 var(--e-2) var(--e-5); flex-wrap: wrap; }
+  .nav-lat { display: grid; gap: 2px; }
+  .nav-lat a {
+    display: flex; align-items: center; gap: var(--e-3);
+    min-height: var(--toque); padding: 0 var(--e-3);
+    border-radius: var(--r-boton);
+    color: var(--texto-sec); text-decoration: none; font-weight: 600;
+  }
+  .nav-lat a:hover { background: var(--superficie-2); color: var(--tinta); }
+  .nav-lat a[aria-current="page"] { background: var(--primario-tinte); color: var(--primario-hover); }
+  .nav-lat a[aria-current="page"] .i { color: var(--primario); }
+  .lateral__pie { margin-top: auto; display: grid; gap: 2px; }
+
+  /* Barra de navegación inferior (móvil) */
+  .nav-inferior {
+    position: fixed; inset: auto 0 0 0; z-index: 30;
+    display: grid; grid-template-columns: repeat(5, 1fr); align-items: end;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--superficie) 92%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 -1px 0 var(--linea), 0 -12px 30px -18px rgb(0 90 85 / .35);
+  }
+  .nav-inferior a {
+    display: grid; justify-items: center; gap: 2px; min-height: 52px; padding-top: 6px;
+    color: var(--texto-sec); text-decoration: none; font-size: .8125rem; font-weight: 600;
+    border-radius: var(--r-boton);
+  }
+  .nav-inferior a[aria-current="page"] { color: var(--primario); }
+  .nav-inferior a[aria-current="page"] .i { stroke-width: 2.25; }
+  .nav-inferior__mas {
+    width: 52px; height: 52px; margin: -18px auto 0; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--primario); color: var(--sobre-primario); box-shadow: var(--sombra-boton);
+  }
+  @media (min-width: 768px) { .nav-inferior { display: none; } }
+  @media (max-width: 767px) { body.app { padding-bottom: 76px; } }
+
+  /* ---- Pie legal (en todas las páginas) ---- */
+  .pie {
+    padding: var(--e-5) var(--margen) var(--e-6);
+    color: var(--texto-sec);
+    border-top: 1px solid var(--linea);
+  }
+  .pie__in {
+    max-width: var(--ancho-max); margin-inline: auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3) var(--e-5);
+  }
+  .pie nav ul { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-2); list-style: none; padding: 0; margin: 0; }
+  .pie nav li { display: flex; align-items: center; gap: var(--e-2); }
+  .pie nav li + li::before { content: "·"; color: var(--borde); }
+  .pie a { color: var(--texto-sec); display: inline-flex; align-items: center; min-height: var(--toque); }
+  .pie a:hover { color: var(--primario-hover); }
+
+  /* Pie profundo de marca (páginas públicas y documentación) */
+  .pie--marca {
+    border: 0; color: #fff;
+    background: linear-gradient(135deg, #005A55 0%, #00756F 100%);
+  }
+  .pie--marca a, .pie--marca nav li + li::before { color: #fff; }
+  .pie--marca a:hover { color: #FFD166; }
+  [data-contraste="alto"] .pie--marca { background: #000; border-top: 2px solid #fff; }
+
+  /* =======================================================================
+     AURORA + GRANO (solo login, cabecera de la ficha, verificación y la
+     franja del saludo del panel). Nunca hay texto sobre la parte saturada.
+     ======================================================================= */
+  .aurora {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+    isolation: isolate;
+  }
+  .aurora__capa {
+    position: absolute; inset: -30% -20%;
+    background:
+      radial-gradient(38% 46% at 22% 30%, rgb(0 187 180 / .34), transparent 70%),
+      radial-gradient(30% 40% at 64% 18%, rgb(127 224 217 / .32), transparent 72%),
+      radial-gradient(26% 34% at 82% 64%, rgb(255 209 102 / .30), transparent 70%),
+      radial-gradient(34% 40% at 36% 82%, rgb(0 187 180 / .18), transparent 72%);
+  }
+  [data-tema="oscuro"] .aurora__capa {
+    background:
+      radial-gradient(38% 46% at 22% 30%, rgb(47 211 203 / .20), transparent 70%),
+      radial-gradient(30% 40% at 64% 18%, rgb(31 140 134 / .26), transparent 72%),
+      radial-gradient(26% 34% at 82% 64%, rgb(255 209 102 / .12), transparent 70%);
+  }
+  /* Grano 2–3 %: para que no parezca un degradado de plantilla */
+  .aurora::after {
+    content: ""; position: absolute; inset: 0; opacity: .07; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.17 0 0 0 0 0.16 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  [data-tema="oscuro"] .aurora::after { mix-blend-mode: screen; opacity: .05; }
+  [data-contraste="alto"] .aurora { display: none; }
+  @media (forced-colors: active) { .aurora { display: none; } }
+}

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<!--
+  ==========================================================================
+  02 · PANEL — afda · dona  ("el amanecer termina aquí")
+  ==========================================================================
+  POR QUÉ ESTA COMPOSICIÓN
+
+  · Es la segunda mitad del amanecer (W1): si vienes del login, la luz que
+    inundó la pantalla se retira y las tarjetas aparecen escalonadas, 50 ms
+    cada una. Si entras directamente, solo se escalonan las tarjetas.
+  · Saludo con una aurora muy tenue detrás (ajuste 2 de la propuesta) y una
+    línea de contexto útil, no decorativa: días que quedan del ejercicio y
+    plazo del modelo 182. Es lo que una gestora necesita saber en diciembre.
+  · Bento con jerarquía clara (doc 11 §7.3):
+      - La tarjeta grande es lo recaudado: contador (W6) + anillo-sol de
+        meses (W3). Ocupa 2/3 porque es la pregunta nº 1 de la junta.
+      - A su lado, lo accionable: certificados pendientes con el ÚNICO botón
+        coral de la pantalla («Emitir los 96»), que dispara la ola de luz (W8).
+      - Debajo, el detalle: mes a mes frente a 2025 (con tabla equivalente,
+        RF-13.1), actividad reciente, recurrentes y formas de pago.
+  · En móvil el orden cambia por prioridad de acción: total → certificados →
+    donantes → recurrentes → gráfico → actividad → formas de pago.
+  · Cursor de luz (W7) sobre las tarjetas, solo con ratón.
+  · Todas las cifras salen de data/demo (semilla 20261215, corte 14-12-2026):
+    el panel cuadra con la base de datos que usará la aplicación.
+  ==========================================================================
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel · afda · dona</title>
+  <meta name="description" content="Panel de donaciones de AFDA: recaudación del ejercicio, donantes, recurrentes y certificados pendientes. Mockup con datos ficticios.">
+  <meta name="theme-color" content="#00BBB4">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('afda-prefs') || '{}'), d = document.documentElement;
+        var t = p.tema && p.tema !== 'sistema' ? p.tema : (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro');
+        d.dataset.tema = t; if (p.contraste) d.dataset.contraste = 'alto'; d.dataset.texto = p.texto || '100';
+        if (!p.reducir && matchMedia('(prefers-reduced-motion: no-preference)').matches) d.classList.add('mov');
+        if (sessionStorage.getItem('afda-amanecer')) { d.classList.add('llega'); sessionStorage.removeItem('afda-amanecer'); }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <style>
+    /* ================= Cabecera de la app ================= */
+    .cabecera .marca { flex-wrap: nowrap; }
+    @media (min-width: 768px) { .cabecera .marca { display: none; } }
+    .cabecera .btn--primario { display: none; }
+    @media (min-width: 768px) { .cabecera .btn--primario { display: inline-flex; } }
+    .usuario { display: flex; align-items: center; gap: var(--e-3); padding: var(--e-3); border-radius: var(--r-boton); background: var(--superficie-2); }
+    .usuario__txt { line-height: 1.25; min-width: 0; }
+    .usuario__txt strong { display: block; }
+    .usuario__txt span { color: var(--texto-sec); font-size: var(--t-meta); }
+    @media (min-width: 768px) and (max-width: 1199px) { .usuario { padding: 0; background: none; justify-content: center; } .usuario__txt { display: none; } }
+
+    /* ================= Saludo ================= */
+    .saludo { position: relative; isolation: isolate; padding: var(--e-6) var(--e-6) var(--e-6); margin-bottom: var(--e-6); border-radius: var(--r-panel); overflow: hidden; }
+    .saludo .aurora { opacity: .55; }
+    .saludo > :not(.aurora) { position: relative; z-index: 1; }
+    [data-tema="oscuro"] .saludo .aurora { opacity: .7; }
+    @media (max-width: 767px) { .saludo { padding: var(--e-5) var(--e-4); margin-inline: calc(var(--margen) * -0.5); } }
+    .saludo__fila { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--e-4) var(--e-6); }
+    .saludo h1 { font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem); letter-spacing: -0.035em; }
+    .saludo h1 .sol-hola { display: inline-block; width: .9em; height: .9em; vertical-align: -0.08em; margin-left: .15em; }
+    .saludo__fecha { color: var(--texto-sec); margin-top: var(--e-2); font-size: var(--t-1); }
+    .hitos { display: flex; flex-wrap: wrap; gap: var(--e-2); margin-top: var(--e-4); padding: 0; list-style: none; }
+    .hito { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border-radius: 999px;
+            background: color-mix(in srgb, var(--superficie) 80%, transparent); box-shadow: var(--contorno); font-weight: 600; }
+    .hito .i { width: 18px; height: 18px; flex: none; color: var(--primario); }
+    .hito strong { font-variant-numeric: tabular-nums; }
+    .hito--sol { background: var(--sol-tinte); color: var(--sol-texto); box-shadow: none; }
+    .hito--sol .i { color: var(--sol-texto); }
+    [data-contraste="alto"] .hito { background: #000; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+    /* ================= Bento ================= */
+    .bento { display: grid; gap: var(--col-gap); grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "hero" "cert" "don" "rec" "graf" "act" "pago"; }
+    @media (min-width: 768px) {
+      .bento { grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas: "hero hero" "don cert" "graf graf" "rec pago" "act act"; }
+    }
+    @media (min-width: 1200px) {
+      .bento { grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-areas: "hero hero don" "hero hero cert" "graf graf act" "rec pago act"; }
+    }
+    .a-hero { grid-area: hero; } .a-hero > .hero { flex: 1; } .a-don { grid-area: don; } .a-cert { grid-area: cert; }
+    .a-graf { grid-area: graf; } .a-act { grid-area: act; } .a-rec { grid-area: rec; } .a-pago { grid-area: pago; }
+    .bento > .tarjeta { min-width: 0; display: flex; flex-direction: column; }
+    .bento h2 { font-size: var(--t-1); letter-spacing: -0.01em; }
+    .etiqueta { display: inline-flex; align-items: center; gap: 8px; color: var(--texto-sec); font-weight: 700; }
+    .etiqueta .i { width: 20px; height: 20px; color: var(--primario); }
+    .pie-tarjeta { margin-top: auto; padding-top: var(--e-4); }
+    .enlace-flecha { display: inline-flex; align-items: center; gap: 6px; min-height: var(--toque); font-weight: 700; }
+    .enlace-flecha .i { width: 18px; height: 18px; transition: transform var(--d-2) var(--ease); }
+    .enlace-flecha:hover .i { transform: translateX(3px); }
+
+    /* ---- Tarjeta grande: recaudado ---- */
+    .hero { display: grid; gap: var(--e-4) var(--e-5); align-items: center; grid-template-columns: minmax(0, 1fr); height: 100%; align-content: space-between; }
+    @media (min-width: 640px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(180px, 260px); } .hero__datos { grid-column: 1 / -1; } }
+    .hero .cifra-xl { margin-top: var(--e-3); font-size: clamp(2.5rem, 1.4rem + 2.6vw, 4rem); white-space: nowrap; }
+    .hero .cifra-xl .cent { font-size: .5em; letter-spacing: -0.02em; color: var(--texto-sec); }
+    .hero__comp { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-4); margin-top: var(--e-3); align-items: center; }
+    .hero__comp .sec { color: var(--texto-sec); }
+    .hero__datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-3); margin: 0; }
+    @media (min-width: 900px) { .hero__datos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .hero__datos { padding-top: var(--e-4); border-top: 1px solid var(--linea); }
+    .dato { padding: 0; }
+    .dato dt { color: var(--texto-sec); font-size: var(--t-meta); font-weight: 700; }
+    .dato dd { margin: 2px 0 0; white-space: nowrap; font-family: var(--f-titulo); font-weight: 800; font-size: var(--t-1); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .hero__anillo { justify-self: center; width: 100%; max-width: 300px; }
+    .hero__anillo figcaption { text-align: center; color: var(--texto-sec); font-size: var(--t-meta); margin-top: var(--e-2); }
+    @media (max-width: 639px) { .hero__anillo { max-width: 200px; } }
+
+    /* ---- Donantes ---- */
+    .pila { display: flex; align-items: center; margin-top: var(--e-4); }
+    .pila .avatar { width: 40px; height: 40px; font-size: .9rem; box-shadow: 0 0 0 3px var(--superficie); }
+    .pila .avatar + .avatar { margin-left: -6px; }
+    .pila__mas { margin-left: var(--e-3); color: var(--texto-sec); font-weight: 700; }
+    .mini-dato { display: flex; align-items: baseline; gap: var(--e-2); flex-wrap: wrap; margin-top: var(--e-2); color: var(--texto-sec); }
+    .mini-dato strong { color: var(--tinta); }
+
+    /* ---- Certificados ---- */
+    .cert__fila { display: flex; align-items: center; gap: var(--e-4); margin-top: var(--e-2); }
+    .cert__fila .sello-mini { width: 68px; height: 68px; flex: none; margin-left: auto; padding: 3px; border-radius: 50%; background: #FFFDF6; box-shadow: var(--contorno), var(--sombra-1); }
+    .cert__fila .sello-mini svg { width: 100%; height: 100%; }
+    .cert__progreso { height: 8px; border-radius: 999px; background: var(--superficie-2); overflow: hidden; margin-top: var(--e-4); box-shadow: inset 0 0 0 1px var(--linea); }
+    .cert__barra { height: 100%; width: 100%; background: linear-gradient(90deg, var(--primario), var(--afda-turquesa) 60%, var(--sol)); transform-origin: left center; transform: scaleX(var(--p, 0)); transition: transform 200ms linear; }
+    [data-contraste="alto"] .cert__barra { background: var(--primario); }
+    .cert__nota { color: var(--texto-sec); font-size: var(--t-meta); margin-top: var(--e-3); }
+    .cert .acciones { display: flex; flex-wrap: wrap; gap: var(--e-2); margin-top: var(--e-4); }
+    .cert.hecho .solo-pendiente { display: none; }
+    .cert:not(.hecho) .solo-hecho { display: none; }
+
+    /* ---- Gráfico mes a mes ---- */
+    .graf__cab { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: center; justify-content: space-between; margin-bottom: var(--e-4); }
+    .leyenda { display: flex; gap: var(--e-4); flex-wrap: wrap; color: var(--texto-sec); font-size: var(--t-meta); font-weight: 600; margin: 0; padding: 0; list-style: none; }
+    .leyenda li { display: inline-flex; align-items: center; gap: 6px; }
+    .leyenda .m { width: 14px; height: 14px; border-radius: 4px; background: var(--primario); }
+    .leyenda .m--25 { background: transparent; box-shadow: inset 0 0 0 2px var(--borde); }
+    .barras { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(4px, 1vw, 12px);
+              height: 240px; align-items: end; padding: 28px 0 0; border-bottom: 1.5px solid var(--linea);
+              background: repeating-linear-gradient(to top, transparent 0 59px, var(--linea) 59px 60px); background-position: 0 -1px; }
+    .barra { position: relative; height: 100%; display: flex; align-items: end; justify-content: center; }
+    .barra__25, .barra__26 { position: absolute; bottom: 0; min-height: 4px; border-radius: 6px 6px 2px 2px; transform-origin: bottom; }
+    .barra__25 { width: 86%; height: var(--h25); border: 2px dashed var(--borde); }
+    .barra__26 { width: 58%; height: var(--h26); background: linear-gradient(180deg, var(--primario) 0%, var(--primario-hover) 100%); }
+    .barra--curso .barra__26 { background: repeating-linear-gradient(135deg, var(--primario) 0 6px, var(--primario-hover) 6px 12px); }
+    .barra:hover .barra__26 { background: var(--afda-turquesa); }
+    .barra__tip { position: absolute; bottom: calc(var(--h-max) + 8px); left: 50%; translate: -50% 0; white-space: nowrap; pointer-events: none;
+                  padding: 4px 8px; border-radius: 8px; background: var(--tinta); color: var(--fondo); font-size: var(--t-meta); font-weight: 700;
+                  opacity: 0; transition: opacity var(--d-1) var(--ease); z-index: 2; }
+    .barra:hover .barra__tip { opacity: 1; }
+    .barra:first-child .barra__tip { left: 0; translate: 0 0; }
+    .barra:nth-last-child(-n+2) .barra__tip { left: auto; right: 0; translate: 0 0; }
+    .callout { position: absolute; right: 0; top: 0; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+               background: var(--sol-tinte); color: var(--sol-texto); font-weight: 700; font-size: var(--t-meta); white-space: nowrap; }
+    .callout .i { width: 16px; height: 16px; }
+    .meses-eje { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(4px, 1vw, 12px); margin-top: 8px; text-align: center; color: var(--texto-sec); font-size: var(--t-meta); font-weight: 600; }
+    .meses-eje .actual { color: var(--tinta); font-weight: 800; }
+    @media (max-width: 479px) { .meses-eje .largo { display: none; } }
+    @media (min-width: 480px) { .meses-eje .corto { display: none; } }
+    .graf__nota { margin-top: var(--e-4); color: var(--texto-sec); font-size: var(--t-meta); }
+    .graf .tabla-marco { box-shadow: var(--contorno); }
+    .tabla .neg { color: var(--error); }
+    .tabla .pos { color: var(--exito); }
+
+    /* ---- Actividad reciente ---- */
+    .actividad { list-style: none; padding: 0; margin: 0; display: grid; }
+    .actividad li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--e-3); align-items: center; padding: var(--e-3) 0; }
+    .actividad li + li { border-top: 1px solid var(--linea); }
+    .actividad li > span:nth-child(2) { display: block; min-width: 0; }
+    .actividad .nombre { display: block; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+    .actividad .meta { display: flex; align-items: center; gap: 6px; color: var(--texto-sec); font-size: var(--t-meta); }
+    .actividad .meta .i { width: 16px; height: 16px; }
+    .actividad .cant { font-family: var(--f-titulo); font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .actividad .cant small { display: block; font-family: var(--f-texto); font-weight: 600; color: var(--texto-sec); font-size: var(--t-meta); }
+    .actividad .nueva { background: linear-gradient(90deg, var(--sol-tinte), transparent 70%); margin-inline: calc(var(--e-5) * -1); padding-inline: var(--e-5); }
+    [data-contraste="alto"] .actividad .nueva { background: none; }
+    .avatar--emp { border-radius: 12px; }
+
+    /* ---- Recurrentes ---- */
+    .rec__fila { display: flex; align-items: center; gap: var(--e-4); margin-top: var(--e-2); }
+    .rec__fila [data-sol="recurrente"] { width: 56px; height: 56px; flex: none; }
+    .rec__fila [data-sol="recurrente"] svg { width: 100%; height: 100%; }
+    .comparar { display: grid; grid-template-columns: auto 1fr auto; gap: 6px var(--e-3); align-items: center; margin-top: var(--e-4); font-size: var(--t-meta); font-weight: 600; }
+    .comparar .pista { height: 10px; border-radius: 999px; background: var(--superficie-2); overflow: hidden; }
+    .comparar .pista span { display: block; height: 100%; border-radius: inherit; background: var(--borde); transform-origin: left; }
+    .comparar .pista .si { background: var(--sol); box-shadow: inset 0 0 0 1px var(--sol-texto); }
+    .comparar b { font-variant-numeric: tabular-nums; }
+
+    /* ---- Formas de pago ---- */
+    .pagos { list-style: none; padding: 0; margin: var(--e-2) 0 0; display: grid; gap: var(--e-3); }
+    .pagos li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px var(--e-3); align-items: center; }
+    .pagos .i { color: var(--primario); width: 20px; height: 20px; }
+    .pagos .pista { grid-column: 2 / -1; height: 8px; border-radius: 999px; background: var(--superficie-2); overflow: hidden; }
+    .pagos .pista span { display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--primario); transform-origin: left; }
+    .pagos b { font-variant-numeric: tabular-nums; }
+
+    /* ================= Movimiento propio de la página ================= */
+    @media (prefers-reduced-motion: no-preference) {
+      .mov .barras.crece .barra__26 { animation: sube 700ms var(--ease) both; animation-delay: calc(var(--i) * 45ms); }
+      .mov .barras.crece .barra__25 { animation: aparece 500ms var(--ease) both; animation-delay: calc(200ms + var(--i) * 45ms); }
+      .mov .barras:not(.crece) .barra__26, .mov .barras:not(.crece) .barra__25 { transform: scaleY(0); }
+      @keyframes sube { from { transform: scaleY(0); } }
+      @keyframes aparece { from { opacity: 0; } }
+      .mov .crece .pista span { animation: llena 900ms var(--ease) both; animation-delay: calc(150ms + var(--i, 0) * 80ms); }
+      .mov :not(.crece) > li > .pista span, .mov .comparar:not(.crece) .pista span { transform: scaleX(0); }
+      @keyframes llena { from { transform: scaleX(0); } }
+      .mov .saludo .sol-hola svg { animation: saluda 1.4s var(--ease) 600ms both; transform-origin: center; }
+      @keyframes saluda { from { opacity: 0; transform: rotate(-60deg) scale(.4); } }
+      /* Llegada desde el login: la luz se retira */
+      .mov.llega .velo-llegada { animation: retira 900ms var(--ease-suave) 80ms both; }
+      @keyframes retira { from { opacity: 1; transform: scale(1.6); } to { opacity: 0; transform: scale(1.9); } }
+      .mov.llega .amanece [data-entra] { animation-delay: calc(520ms + var(--i, 0) * 60ms); }
+      .mov .cert.emitiendo .sello-mini svg { animation: gira-suave 2.4s linear infinite; }
+      @keyframes gira-suave { to { transform: rotate(360deg); } }
+      .mov .cert.hecho .sello-mini { animation: estampa-mini 600ms var(--ease) both; }
+      @keyframes estampa-mini { 0% { transform: scale(1.5) rotate(-20deg); opacity: 0; } 60% { transform: scale(.92) rotate(-6deg); opacity: 1; } 100% { transform: rotate(-8deg); } }
+    }
+    .cert.hecho .sello-mini { transform: rotate(-8deg); }
+    .velo-llegada { display: none; }
+    .llega .velo-llegada {
+      display: block; position: fixed; inset: -30vmax; z-index: 70; pointer-events: none; opacity: 0;
+      background: radial-gradient(circle at 70% 35%, #FFF6DC 0%, #FFE7A3 12%, #EAF8F6 38%, var(--fondo) 60%);
+    }
+    [data-tema="oscuro"] .llega .velo-llegada { background: radial-gradient(circle at 70% 35%, #3A3116 0%, #143B39 30%, var(--fondo) 60%); }
+  </style>
+</head>
+<body class="app amanece">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <nav class="barra-marca" aria-label="Web de AFDA">
+    <div class="barra-marca__in">
+      <a href="https://asociacionafda.com/"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="barra-marca__largo">Volver a&nbsp;</span>asociacionafda.com</a>
+      <span>Mockup<span class="barra-marca__largo"> · datos ficticios</span></span>
+    </div>
+  </nav>
+
+  <div class="app-marco">
+    <!-- ======================= BARRA LATERAL ======================= -->
+    <aside class="lateral" aria-label="Menú principal">
+      <a class="marca lateral__marca" href="02-panel.html" aria-label="afda · dona, ir al panel (marcador provisional)">
+        <span class="marca__afda">afda<span class="marca__sol" data-sol="marca"></span></span>
+        <span class="marca__sep" aria-hidden="true">·</span>
+        <span class="marca__dona">dona</span>
+        <span class="marca__prov">provisional</span>
+      </a>
+      <nav class="nav-lat" aria-label="Secciones">
+        <a href="02-panel.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="nav-lat__txt">Panel</span></a>
+        <a href="03-donantes.html"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span class="nav-lat__txt">Donantes</span></a>
+        <a href="05-nueva-donacion.html"><svg class="i" aria-hidden="true"><use href="#i-euro"/></svg><span class="nav-lat__txt">Donaciones</span></a>
+        <a href="06-certificado.html"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg><span class="nav-lat__txt">Certificados</span></a>
+        <a href="#" data-pronto="Exportar el modelo 182"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="nav-lat__txt">Exportar (182)</span></a>
+      </nav>
+      <div class="lateral__pie">
+        <div class="usuario">
+          <span class="avatar" data-av="3" aria-hidden="true">MU</span>
+          <span class="usuario__txt"><strong>María Usón</strong><span>Gestión · demo</span></span>
+        </div>
+        <div class="nav-lat">
+          <a href="01-login.html"><svg class="i" aria-hidden="true"><use href="#i-log-out"/></svg><span class="nav-lat__txt">Salir</span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="app-col">
+      <!-- ======================= CABECERA ======================= -->
+      <header class="cabecera">
+        <a class="marca" href="02-panel.html" aria-label="afda · dona, ir al panel (marcador provisional)">
+          <span class="marca__afda">afda<span class="marca__sol" data-sol="marca"></span></span>
+          <span class="marca__sep" aria-hidden="true">·</span>
+          <span class="marca__dona">dona</span>
+        </a>
+        <div class="cabecera__acciones">
+          <button type="button" class="buscar-btn" data-abrir-paleta aria-keyshortcuts="Control+K Meta+K">
+            <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+            <span class="buscar-btn__txt">Buscar donante o acción…</span>
+            <kbd aria-hidden="true"><span class="kbd-mod"></span>&nbsp;K</kbd>
+            <span class="sr-only">Abrir la paleta de comandos</span>
+          </button>
+          <a class="btn btn--primario" href="05-nueva-donacion.html"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Nueva donación</a>
+          <div data-prefs></div>
+        </div>
+      </header>
+
+      <main id="contenido" tabindex="-1">
+        <div class="contenido">
+
+          <!-- ======================= SALUDO ======================= -->
+          <section class="saludo" aria-labelledby="titulo" data-entra style="--i:0">
+            <div class="aurora"><div class="aurora__capa"></div></div>
+            <div class="saludo__fila">
+              <div>
+                <h1 id="titulo"><span id="saludo-txt">Hola</span>, María<span class="sol-hola" data-sol="marca" aria-hidden="true"></span></h1>
+                <p class="saludo__fecha">Martes, 15 de diciembre de 2026 · Ejercicio 2026</p>
+              </div>
+            </div>
+            <ul class="hitos" aria-label="Fechas clave">
+              <li class="hito"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg><span>Quedan <strong>16 días</strong> del ejercicio</span></li>
+              <li class="hito hito--sol"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>Modelo 182: antes del 31 de enero · <strong>47&nbsp;días</strong></span></li>
+            </ul>
+          </section>
+
+          <!-- ======================= BENTO ======================= -->
+          <div class="bento">
+
+            <!-- Recaudado -->
+            <section class="tarjeta tarjeta--destacada spot a-hero" aria-labelledby="t-recaudado" data-entra style="--i:1">
+              <div class="hero">
+                <div>
+                  <h2 id="t-recaudado" class="etiqueta"><svg class="i" aria-hidden="true"><use href="#i-euro"/></svg>Recaudado en 2026</h2>
+                  <p class="cifra-xl"><span class="contador" data-valor="26992" data-formato="eur" data-duracion="1600"><span class="sr-only">26.992,00 €</span><span aria-hidden="true">26.992,00 €</span></span></p>
+                  <div class="hero__comp">
+                    <span class="tendencia"><svg class="i" aria-hidden="true"><use href="#i-trending-up"/></svg>+20,1 %</span>
+                    <span class="sec">frente a 2025 (22.467,00 €)</span>
+                  </div>
+                </div>
+                <figure class="hero__anillo">
+                  <div data-sol="meses" data-valores="682,622,1542,617,1109.5,2592,736.5,634,1666.5,1491,823.5,14476" data-actual="11"
+                       data-label="Anillo-sol de 2026: los 12 meses tienen donaciones. El rayo más largo es diciembre, con 14.476,00 €."></div>
+                  <figcaption>Un rayo por mes; más largo, más recaudado.</figcaption>
+                </figure>
+                <dl class="hero__datos">
+                    <div class="dato"><dt>Donaciones</dt><dd>329</dd></div>
+                    <div class="dato"><dt>Donación media</dt><dd>82,04 €</dd></div>
+                    <div class="dato"><dt>Diciembre, al día 14</dt><dd>14.476,00 €</dd></div>
+                    <div class="dato"><dt>Cuotas mensuales</dt><dd>25</dd></div>
+                  </dl>
+              </div>
+            </section>
+
+            <!-- Donantes -->
+            <section class="tarjeta spot a-don" aria-labelledby="t-donantes" data-entra style="--i:2">
+              <h2 id="t-donantes" class="etiqueta"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Donantes en 2026</h2>
+              <p class="cifra-l" style="margin-top:var(--e-2)"><span class="contador" data-valor="102"><span class="sr-only">102</span><span aria-hidden="true">102</span></span></p>
+              <p class="mini-dato"><svg class="i" aria-hidden="true" style="width:18px;height:18px;color:var(--exito)"><use href="#i-user-plus"/></svg><span><strong>40</strong> han llegado este año</span></p>
+              <div class="pila" aria-hidden="true">
+                <span class="avatar" data-av="1">CR</span><span class="avatar" data-av="2">LG</span><span class="avatar" data-av="4">FL</span><span class="avatar" data-av="5">IL</span><span class="avatar" data-av="6">MI</span>
+                <span class="pila__mas">+97</span>
+              </div>
+              <p class="pie-tarjeta"><a class="enlace-flecha" href="03-donantes.html">Ver donantes<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+            </section>
+
+            <!-- Certificados pendientes -->
+            <section class="tarjeta tarjeta--sol spot cert a-cert" id="cert" aria-labelledby="t-cert" data-entra style="--i:3">
+              <h2 id="t-cert" class="etiqueta"><svg class="i" aria-hidden="true"><use href="#i-files"/></svg>Certificados de 2026</h2>
+              <div class="cert__fila">
+                <div>
+                  <p class="cifra-l"><span id="cert-num">96</span></p>
+                  <p class="solo-pendiente" id="cert-estado">pendientes de emitir</p>
+                  <p class="solo-hecho">emitidos · <strong>0</strong> pendientes</p>
+                </div>
+                <span class="sello-mini" aria-hidden="true" data-sol="sello" data-numero="2026"></span>
+              </div>
+              <div class="cert__progreso" aria-hidden="true"><div class="cert__barra" id="cert-barra"></div></div>
+              <p class="cert__nota solo-pendiente">6 donantes no llegan al mínimo de 15 € y no necesitan certificado.</p>
+              <p class="cert__nota solo-hecho">Un único PDF de 96 páginas, listo para enviar o imprimir.</p>
+              <div class="acciones">
+                <button type="button" class="btn btn--emitir solo-pendiente" id="emitir-todos">
+                  <svg class="i" aria-hidden="true"><use href="#i-files"/></svg><span class="emitir__txt">Emitir los 96</span>
+                </button>
+                <a class="btn btn--fantasma solo-pendiente" href="06-certificado.html">Ver uno de ejemplo</a>
+                <a class="btn btn--primario solo-hecho" href="#" data-pronto="Descargar el PDF del lote"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Descargar PDF</a>
+              </div>
+              <p class="sr-only" aria-live="polite" id="cert-vivo"></p>
+            </section>
+
+            <!-- Mes a mes -->
+            <section class="tarjeta spot graf a-graf" aria-labelledby="mes-a-mes" data-entra style="--i:4">
+              <div class="graf__cab">
+                <h2 id="mes-a-mes">Mes a mes</h2>
+                <fieldset class="segmentos"><legend class="sr-only">Cómo ver los datos</legend><div class="segmentos__ops">
+                  <label><input type="radio" name="vista" value="grafico" checked><span><svg class="i" aria-hidden="true"><use href="#i-chart-column"/></svg>Gráfico</span></label>
+                  <label><input type="radio" name="vista" value="tabla"><span><svg class="i" aria-hidden="true"><use href="#i-table"/></svg>Tabla</span></label>
+                </div></fieldset>
+              </div>
+              <div id="vista-grafico">
+                <ul class="leyenda" aria-hidden="true"><li><span class="m"></span>2026</li><li><span class="m m--25"></span>2025</li></ul>
+                <div class="barras" id="barras" role="img"
+                     aria-label="Gráfico de barras: recaudación de cada mes de 2026 frente a 2025. Diciembre concentra el 54 % del año. La tabla tiene los datos exactos."></div>
+                <div class="meses-eje" id="eje" aria-hidden="true"></div>
+                <p class="graf__nota">Diciembre, con rayas, sigue en curso: datos hasta el día 14. Navidad y Giving Tuesday concentran más de la mitad del año.</p>
+              </div>
+              <div id="vista-tabla" hidden>
+                <div class="tabla-marco">
+                  <table class="tabla tabla--resp">
+                    <caption class="sr-only">Recaudación por mes, 2026 frente a 2025</caption>
+                    <thead><tr><th scope="col">Mes</th><th scope="col" class="num">2026</th><th scope="col" class="num">2025</th><th scope="col" class="num">Diferencia</th></tr></thead>
+                    <tbody id="tabla-meses"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- Actividad reciente -->
+            <section class="tarjeta spot a-act" aria-labelledby="t-act" data-entra style="--i:5">
+              <div class="tarjeta__cab"><h2 id="t-act">Últimas donaciones</h2></div>
+              <ul class="actividad">
+                <li class="nueva"><span class="avatar" data-av="6" aria-hidden="true">MI</span>
+                  <span><span class="nombre">María Ibáñez Ramos</span><span class="meta"><svg class="i" aria-hidden="true"><use href="#i-credit-card"/></svg>Tarjeta · Zaragoza</span></span>
+                  <span class="cant">200,00 €<small>ayer</small></span></li>
+                <li><span class="avatar" data-av="2" aria-hidden="true">LJ</span>
+                  <span><span class="nombre">Lucía Jiménez Cebrián</span><span class="meta"><svg class="i" aria-hidden="true"><use href="#i-landmark"/></svg>Transferencia · Cuarte de Huerva</span></span>
+                  <span class="cant">75,00 €<small>13 dic</small></span></li>
+                <li><span class="avatar avatar--emp" data-av="4" aria-hidden="true">GP</span>
+                  <span><span class="nombre">Gestoría Pirineo Ficticia SL</span><span class="meta"><svg class="i" aria-hidden="true"><use href="#i-landmark"/></svg>Transferencia · Zaragoza</span></span>
+                  <span class="cant">1.600,00 €<small>12 dic</small></span></li>
+                <li><span class="avatar avatar--emp" data-av="1" aria-hidden="true">CA</span>
+                  <span><span class="nombre">Cooperativa Agraria Valle Inventado</span><span class="meta"><svg class="i" aria-hidden="true"><use href="#i-landmark"/></svg>Transferencia · Zaragoza</span></span>
+                  <span class="cant">700,00 €<small>12 dic</small></span></li>
+                <li><span class="avatar" data-av="5" aria-hidden="true">IL</span>
+                  <span><span class="nombre">Ionuț Lázaro Hernández</span><span class="meta"><svg class="i" aria-hidden="true"><use href="#i-smartphone"/></svg>Bizum · Zaragoza</span></span>
+                  <span class="cant">15,00 €<small>12 dic</small></span></li>
+                <li><span class="avatar avatar--emp" data-av="3" aria-hidden="true">LE</span>
+                  <span><span class="nombre">Logística Ebro Verde Demo SL</span><span class="meta"><svg class="i" aria-hidden="true"><use href="#i-landmark"/></svg>Transferencia · Huesca</span></span>
+                  <span class="cant">1.500,00 €<small>11 dic</small></span></li>
+              </ul>
+              <p class="pie-tarjeta"><a class="enlace-flecha" href="05-nueva-donacion.html">Registrar una donación<svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+            </section>
+
+            <!-- Recurrentes -->
+            <section class="tarjeta spot a-rec" aria-labelledby="t-rec" data-entra style="--i:6">
+              <h2 id="t-rec" class="etiqueta"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg>Donantes recurrentes</h2>
+              <div class="rec__fila">
+                <span data-sol="recurrente" data-anios="3" aria-hidden="true"></span>
+                <div>
+                  <p class="cifra-l"><span class="contador" data-valor="34"><span class="sr-only">34</span><span aria-hidden="true">34</span></span></p>
+                  <p class="sec">han donado a AFDA tres años seguidos</p>
+                </div>
+              </div>
+              <div class="comparar crece-al-ver" aria-label="Deducción en el IRPF por encima de 250 €">
+                <span>Recurrente</span><span class="pista"><span class="si" style="width:100%;--i:0"></span></span><b>45 %</b>
+                <span>Resto</span><span class="pista"><span style="width:88.9%;--i:1"></span></span><b>40 %</b>
+              </div>
+              <p class="cert__nota">En el IRPF, lo que pasa de 250 € les desgrava un 45 % en vez de un 40 %. Las empresas, un 50 % en vez de un 40 %.</p>
+            </section>
+
+            <!-- Formas de pago -->
+            <section class="tarjeta spot a-pago" aria-labelledby="t-pago" data-entra style="--i:7">
+              <h2 id="t-pago" class="etiqueta"><svg class="i" aria-hidden="true"><use href="#i-credit-card"/></svg>Cómo llegan</h2>
+              <p class="sec">De las 329 donaciones de 2026</p>
+              <ul class="pagos crece-al-ver">
+                <li><svg class="i" aria-hidden="true"><use href="#i-building-2"/></svg><span>Domiciliación (cuotas)</span><b>74 %</b><span class="pista" aria-hidden="true"><span style="--w:74%;--i:0"></span></span></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-landmark"/></svg><span>Transferencia</span><b>12 %</b><span class="pista" aria-hidden="true"><span style="--w:12%;--i:1"></span></span></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-smartphone"/></svg><span>Bizum</span><b>9 %</b><span class="pista" aria-hidden="true"><span style="--w:9%;--i:2"></span></span></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-credit-card"/></svg><span>Tarjeta</span><b>3 %</b><span class="pista" aria-hidden="true"><span style="--w:3%;--i:3"></span></span></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-banknote"/></svg><span>Efectivo</span><b>2 %</b><span class="pista" aria-hidden="true"><span style="--w:2%;--i:4"></span></span></li>
+              </ul>
+            </section>
+
+          </div>
+        </div>
+      </main>
+
+      <footer class="pie">
+        <div class="pie__in">
+          <nav aria-label="Información legal">
+            <ul>
+              <li><a href="index.html#legales">Aviso legal</a></li>
+              <li><a href="index.html#legales">Privacidad</a></li>
+              <li><a href="index.html#legales">Cookies</a></li>
+              <li><a href="index.html#legales">Accesibilidad</a></li>
+            </ul>
+          </nav>
+          <span class="sec">afda · dona · mockup v0.2 · datos ficticios</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ======================= NAVEGACIÓN MÓVIL ======================= -->
+  <nav class="nav-inferior" aria-label="Secciones">
+    <a href="02-panel.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-layout-dashboard"/></svg>Panel</a>
+    <a href="03-donantes.html"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Donantes</a>
+    <a href="05-nueva-donacion.html"><span class="nav-inferior__mas"><svg class="i i--lg" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="sr-only">Nueva donación</span></a>
+    <a href="06-certificado.html"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg>Certificados</a>
+    <a href="#" data-abrir-paleta><svg class="i" aria-hidden="true"><use href="#i-ellipsis"/></svg>Más</a>
+  </nav>
+
+  <div class="velo-llegada" aria-hidden="true"></div>
+
+  <script>
+    /* Comandos propios del panel para la paleta Ctrl/⌘ K (antes de cargar afda.js) */
+    window.AFDA = window.AFDA || {};
+    AFDA.comandos = [
+      { grupo: 'Acciones', t: 'Emitir los certificados pendientes de 2026', i: 'files', fn: () => { document.getElementById('cert').scrollIntoView({ block: 'center' }); document.getElementById('emitir-todos').focus(); } },
+      { grupo: 'Acciones', t: 'Registrar una donación', i: 'plus', href: '05-nueva-donacion.html' },
+      { grupo: 'Donantes', t: 'Carmen Royo Lasierra', sub: 'DON-0001 · Fraga · recurrente', i: 'user', href: '04-ficha-donante.html' },
+      { grupo: 'Donantes', t: 'Laura Gil Lacasa', sub: 'DON-0002 · Teruel · cuota mensual', i: 'user', href: '04-ficha-donante.html' },
+      { grupo: 'Donantes', t: 'Logística Ebro Verde Demo SL', sub: 'DON-0007 · Huesca · empresa recurrente', i: 'building-2', href: '04-ficha-donante.html' },
+      { grupo: 'Donantes', t: 'María Ibáñez Ramos', sub: 'DON-0103 · Zaragoza', i: 'user', href: '04-ficha-donante.html' }
+    ];
+  </script>
+  <script src="assets/js/iconos.js"></script>
+  <script src="assets/js/sol.js"></script>
+  <script src="assets/js/afda.js"></script>
+  <script>
+    (function () {
+      const A = window.AFDA, $ = (s, r = document) => r.querySelector(s);
+
+      /* ---------- El velo de la llegada se quita siempre, aunque la pestaña estuviera en segundo plano ---------- */
+      setTimeout(() => document.querySelector('.velo-llegada')?.remove(), 1600);
+
+      /* ---------- Saludo según la hora ---------- */
+      const h = new Date().getHours();
+      $('#saludo-txt').textContent = h >= 6 && h < 14 ? 'Buenos días' : h >= 14 && h < 21 ? 'Buenas tardes' : 'Buenas noches';
+
+      /* ---------- Gráfico mes a mes + tabla equivalente (mismos datos) ---------- */
+      const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+      const v26 = [682, 622, 1542, 617, 1109.5, 2592, 736.5, 634, 1666.5, 1491, 823.5, 14476];
+      const v25 = [275, 850, 335, 755, 770, 640, 377, 382, 712, 1327, 974.5, 15069.5];
+      const max = Math.max(...v26, ...v25), eur = (n) => A.fmt.eur.format(n);
+      const cap = (s) => s[0].toUpperCase() + s.slice(1);
+      $('#barras').innerHTML = v26.map((v, i) => {
+        const h26 = (v / max) * 100, h25 = (v25[i] / max) * 100;
+        return `<div class="barra${i === 11 ? ' barra--curso' : ''}" style="--i:${i};--h26:${h26}%;--h25:${h25}%;--h-max:${Math.max(h26, h25)}%">
+          <span class="barra__25"></span><span class="barra__26"></span>
+          <span class="barra__tip">${cap(MESES[i])}: ${eur(v)}</span></div>`;
+      }).join('') + `<span class="callout"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg>Diciembre: 54 % del año</span>`;
+      $('#eje').innerHTML = MESES.map((m, i) => `<span class="${i === 11 ? 'actual' : ''}"><span class="largo">${cap(m.slice(0, 3))}</span><span class="corto">${m[0].toUpperCase()}</span></span>`).join('');
+      $('#tabla-meses').innerHTML = v26.map((v, i) => {
+        const d = v - v25[i], cls = d >= 0 ? 'pos' : 'neg';
+        return `<tr><th scope="row" data-label="Mes">${cap(MESES[i])}${i === 11 ? ' (al día 14)' : ''}</th>
+          <td class="num importe" data-label="2026">${eur(v)}</td><td class="num" data-label="2025">${eur(v25[i])}</td>
+          <td class="num ${cls}" data-label="Diferencia">${d >= 0 ? '+' : '−'}${eur(Math.abs(d))}</td></tr>`;
+      }).join('') + `<tr><th scope="row" data-label="Mes"><strong>Total</strong></th><td class="num importe" data-label="2026">${eur(26992)}</td><td class="num" data-label="2025">${eur(22467)}</td><td class="num pos" data-label="Diferencia">+${eur(4525)}</td></tr>`;
+      document.querySelectorAll('input[name="vista"]').forEach((r) => r.addEventListener('change', () => {
+        const tabla = r.value === 'tabla' && r.checked;
+        $('#vista-tabla').hidden = !tabla; $('#vista-grafico').hidden = tabla;
+      }));
+
+      /* Las barras y las pistas crecen cuando entran en pantalla */
+      const io = new IntersectionObserver((ents) => ents.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('crece'); io.unobserve(e.target); }
+      }), { threshold: .3 });
+      [$('#barras'), ...document.querySelectorAll('.crece-al-ver')].forEach((el) => io.observe(el));
+
+      /* ---------- Emitir los 96 (RF-14): progreso + sello + ola de luz (W8) ---------- */
+      const tarjeta = $('#cert'), btn = $('#emitir-todos'), num = $('#cert-num'), barra = $('#cert-barra'), vivo = $('#cert-vivo');
+      btn.addEventListener('click', () => {
+        if (btn.getAttribute('aria-busy')) return;
+        btn.setAttribute('aria-busy', 'true'); btn.setAttribute('aria-disabled', 'true');
+        btn.innerHTML = `<span data-sol="carga" data-label=""></span><span>Generando…</span>`;
+        A.pintarSoles(btn); btn.querySelectorAll('.rayo').forEach((r) => (r.style.stroke = 'currentColor'));
+        tarjeta.classList.add('emitiendo');
+        $('#cert-estado').textContent = 'generando certificados…';
+        vivo.textContent = 'Generando 96 certificados. Puede tardar unos segundos.';
+        const total = 96, dur = A.hayMovimiento() ? 2600 : 0, t0 = performance.now();
+        const terminar = () => {
+          tarjeta.classList.remove('emitiendo'); tarjeta.classList.add('hecho');
+          num.textContent = '96'; barra.style.setProperty('--p', 1);
+          vivo.textContent = '';
+          A.ola({ titulo: '96 certificados emitidos', texto: 'Un PDF de 96 páginas. Cada uno lleva su código de verificación.' });
+          $('#t-cert').focus?.();
+        };
+        if (!dur) { terminar(); return; }
+        const paso = (t) => {
+          const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 2);
+          num.textContent = String(Math.round(total * e));
+          barra.style.setProperty('--p', e);
+          if (k < 1) requestAnimationFrame(paso); else terminar();
+        };
+        num.textContent = '0';
+        requestAnimationFrame(paso);
+      });
+      $('#t-cert').setAttribute('tabindex', '-1');
+
+      /* ---------- Enlaces de pantallas que aún no existen en el mockup ---------- */
+      document.querySelectorAll('[data-pronto]').forEach((a) => a.addEventListener('click', (e) => {
+        e.preventDefault();
+        A.toast({ tipo: 'info', titulo: a.dataset.pronto, texto: 'En la aplicación real; no forma parte de los mockups.' });
+      }));
+    })();
+  </script>
+</body>
+</html>

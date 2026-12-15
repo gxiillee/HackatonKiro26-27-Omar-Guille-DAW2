@@ -1,0 +1,236 @@
+/* ==========================================================================
+   afda · dona — TOKENS ("Sol sereno")
+   Única fuente de verdad de color, tipo, espacio, forma y movimiento.
+   Los contrastes están comprobados con la fórmula WCAG (doc 11 §4) y la
+   página 00-design-system.html los recalcula en vivo en cada modo.
+   ========================================================================== */
+
+@layer tokens, base, componentes, utilidades, movimiento;
+
+/* --- Fuentes servidas en local (sin CDN: RGPD). Licencia OFL en assets/fonts.
+   Fallback documentado: si no cargan (p. ej. al abrir por file:// en Chrome),
+   cada pila cae en una fuente del sistema de métrica parecida. ---------- */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Comfortaa";
+  src: url("../fonts/comfortaa-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 300 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+
+@layer tokens {
+  :root, [data-tema="claro"] {
+    color-scheme: light;
+
+    /* ---- Marca ---- */
+    --afda-turquesa: #00BBB4;   /* SOLO decorativo, o con --tinta encima (6,3:1) */
+    --aguamarina:    #7FE0D9;   /* solo en auroras */
+    --primario:        #00756F; /* botones, enlaces, iconos activos · blanco encima 5,6:1 */
+    --primario-hover:  #005A55; /* hover, títulos de marca · 8,1:1 */
+    --primario-tinte:  #E2F5F4; /* fondos suaves, chips · primario encima 4,9:1 */
+    --sobre-primario:  #FFFFFF;
+    --sobre-turquesa:  #0B2B2A; /* texto sobre el turquesa de marca: SIEMPRE oscuro */
+    --sobre-sol:       #0B2B2A; /* texto sobre el sol: SIEMPRE oscuro */
+
+    /* ---- Superficies y texto ---- */
+    --fondo:       #F7FAF9;
+    --superficie:  #FFFFFF;
+    --superficie-2:#EEF5F4;     /* hundido: barras, pistas, campos de solo lectura */
+    --tinta:       #0B2B2A;     /* 14,4:1 */
+    --texto-sec:   #46605E;     /* 6,5:1 */
+    --linea:       rgb(0 90 85 / .10); /* separadores decorativos (no informativos) */
+
+    /* ---- Sol (logros y recurrentes) ---- */
+    --sol:        #FFD166;      /* siempre con texto --tinta (10,5:1) */
+    --sol-texto:  #8A5A00;      /* cuando el acento cálido es texto (5,9:1) */
+    --sol-tinte:  #FFF3D6;
+
+    /* ---- Acción única ---- */
+    --coral:        #C2452D;    /* EXCLUSIVO "Emitir certificado" · blanco encima 5,0:1 */
+    --coral-hover:  #A33822;    /* 6,6:1 */
+    --sobre-coral:  #FFFFFF;
+
+    /* ---- Estados (siempre con icono + texto, nunca solo color) ---- */
+    --exito: #1E6B3A;  --exito-tinte: #E3F2E8;
+    --error: #B3261E;  --error-tinte: #FBE9E7;
+    --info:  #1F4E9C;  --info-tinte:  #E6EEF9;
+    --aviso: var(--sol-texto); --aviso-tinte: var(--sol-tinte);
+
+    /* ---- Bordes de componentes de UI (≥ 3:1) ---- */
+    --borde: #7C8F8D;           /* 3,4:1 */
+    --deshab-fondo: #E7EEED;
+    --deshab-texto: #5F7472;
+
+    /* ---- Foco: anillo tinta 3 px + halo sol ---- */
+    --foco-anillo: #0B2B2A;
+    --foco-halo:   #FFD166;
+
+    /* ---- Sol como sistema (SVG) ---- */
+    --rayo-on:  var(--primario);   /* rayo con dato: 5,3:1 → cumple 1.4.11 */
+    --rayo-off: #B9CBC9;           /* rayo sin dato: decorativo, se distingue por forma */
+    --rayo-deco: var(--afda-turquesa);
+    --nucleo:   var(--sol);
+    --sello-tinta: var(--primario-hover);
+
+    /* ---- Avatares de iniciales (texto tinta > 10:1 en todos) ---- */
+    --av-1: #CDEFEC; --av-2: #FFE7AD; --av-3: #F8D9D1;
+    --av-4: #D7E4F7; --av-5: #D6EEDC; --av-6: #EDE6DA;
+    --av-texto: var(--tinta);
+
+    /* ---- Tipografía ---- */
+    --f-marca:  "Comfortaa", ui-rounded, "Arial Rounded MT Bold", "Segoe UI", sans-serif;
+    --f-titulo: "Plus Jakarta Sans", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    --f-texto:  "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+    --f-doc:    "Fraunces", Georgia, "Times New Roman", serif;
+    --f-mono:   ui-monospace, "Cascadia Mono", "Consolas", monospace;
+
+    /* Escala (base 16 px). --t-meta solo para metadatos repetidos en otro
+       sitio: insignias, teclas, ejes y antetítulos. El texto de lectura ≥ 16 px. */
+    --t-meta: .875rem;
+    --t-0: 1rem;
+    --t-1: 1.125rem;
+    --t-2: 1.25rem;
+    --t-3: 1.5rem;
+    --t-4: clamp(1.625rem, 1.3rem + 1.2vw, 2rem);
+    --t-5: clamp(2rem, 1.35rem + 2.4vw, 2.75rem);      /* h1 */
+    --t-cifra: clamp(2.5rem, 1.6rem + 3.4vw, 4rem);    /* cifras protagonistas */
+    --t-display: clamp(2.75rem, 1.4rem + 5vw, 5rem);
+
+    --tracking-titulo: -0.025em;
+    --tracking-cifra:  -0.035em;
+
+    /* ---- Espacio (escala de 4 px) ---- */
+    --e-1: 4px;  --e-2: 8px;  --e-3: 12px; --e-4: 16px; --e-5: 24px;
+    --e-6: 32px; --e-7: 48px; --e-8: 64px; --e-9: 96px;
+
+    /* ---- Retícula ---- */
+    --col-gap: 24px;
+    --margen:  32px;
+    --ancho-max: 1184px;
+    --lateral: 248px;
+
+    /* ---- Forma ---- */
+    --r-campo: 8px;
+    --r-boton: 12px;
+    --r-tarjeta: 16px;
+    --r-panel: 24px;
+    --r-chip: 999px;
+    --toque: 44px;
+
+    /* ---- Profundidad: sombras teñidas de turquesa, nunca grises ---- */
+    --luz-interior: inset 0 1px 0 rgb(255 255 255 / .6);
+    --contorno: 0 0 0 1px rgb(0 90 85 / .07);
+    --sombra-1: 0 1px 2px rgb(0 90 85 / .07), 0 2px 6px -2px rgb(0 117 111 / .08);
+    --sombra-2: 0 1px 2px rgb(0 90 85 / .06), 0 12px 32px -12px rgb(0 117 111 / .18);
+    --sombra-3: 0 2px 6px rgb(0 90 85 / .08), 0 28px 64px -20px rgb(0 90 85 / .32);
+    --sombra-boton: inset 0 1px 0 rgb(255 255 255 / .18), 0 1px 2px rgb(0 90 85 / .28), 0 6px 14px -6px rgb(0 117 111 / .55);
+
+    /* ---- Movimiento ---- */
+    --ease: cubic-bezier(.2, .8, .2, 1);
+    --ease-suave: cubic-bezier(.4, 0, .2, 1);
+    --d-1: 150ms;  --d-2: 250ms;  --d-3: 400ms;
+    --d-amb: 800ms; --d-respira: 4s;
+  }
+
+  @media (min-width: 1200px) { :root { --margen: 40px; } }
+  @media (max-width: 767px)  { :root { --col-gap: 16px; --margen: 16px; } }
+
+  /* ------------------------------------------------------------------ */
+  /* Modo oscuro: el turquesa SÍ vale como texto (9,7:1)                 */
+  /* ------------------------------------------------------------------ */
+  [data-tema="oscuro"] {
+    color-scheme: dark;
+    --afda-turquesa: #2FD3CB;
+    --aguamarina: #1F8C86;
+    --primario: #2FD3CB;
+    --primario-hover: #6BE3DC;
+    --primario-tinte: #143B39;
+    --sobre-primario: #062120;
+    --sobre-turquesa: #06201F;
+    --sobre-sol: #0A1918;
+
+    --fondo: #0A1918;
+    --superficie: #112423;
+    --superficie-2: #0D1E1D;
+    --tinta: #E6F2F1;
+    --texto-sec: #9DB5B3;
+    --linea: rgb(157 181 179 / .14);
+
+    --sol: #FFD166;
+    --sol-texto: #FFD166;
+    --sol-tinte: #3A3116;
+
+    --coral: #C2452D;
+    --coral-hover: #D65A40;
+
+    --exito: #7BD69E;  --exito-tinte: #15301F;
+    --error: #FF9C8F;  --error-tinte: #3A1A17;
+    --info:  #A8C4F7;  --info-tinte:  #172741;
+
+    --borde: #5E7775;
+    --deshab-fondo: #1A2E2D;
+    --deshab-texto: #8AA2A0;
+
+    --foco-anillo: #FFD166;
+    --foco-halo: rgb(47 211 203 / .55);
+
+    --rayo-on: #2FD3CB;
+    --rayo-off: #2C4544;
+    --sello-tinta: #0B2B2A; /* el certificado siempre es papel blanco */
+
+    --av-1: #1E4A47; --av-2: #4A3D12; --av-3: #4A2A22;
+    --av-4: #22344F; --av-5: #1F3E2A; --av-6: #3B352B;
+
+    --luz-interior: inset 0 1px 0 rgb(255 255 255 / .05);
+    --contorno: 0 0 0 1px rgb(157 181 179 / .10);
+    --sombra-1: 0 1px 2px rgb(0 0 0 / .4);
+    --sombra-2: 0 1px 2px rgb(0 0 0 / .35), 0 16px 36px -16px rgb(0 0 0 / .6);
+    --sombra-3: 0 2px 6px rgb(0 0 0 / .4), 0 30px 70px -20px rgb(0 0 0 / .7);
+    --sombra-boton: inset 0 1px 0 rgb(255 255 255 / .25), 0 6px 16px -8px rgb(47 211 203 / .45);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Alto contraste: negro, blanco y amarillo. Sin sombras ni texturas.   */
+  /* ------------------------------------------------------------------ */
+  [data-contraste="alto"] {
+    color-scheme: dark;
+    --afda-turquesa: #FFE600;
+    --aguamarina: #000;
+    --primario: #FFE600; --primario-hover: #FFFFFF; --primario-tinte: #000;
+    --sobre-primario: #000;
+    --sobre-turquesa: #000; --sobre-sol: #000;
+    --fondo: #000; --superficie: #000; --superficie-2: #000;
+    --tinta: #FFF; --texto-sec: #FFF; --linea: #FFF;
+    --sol: #FFE600; --sol-texto: #FFE600; --sol-tinte: #000;
+    --coral: #FFE600; --coral-hover: #FFF; --sobre-coral: #000;
+    --exito: #FFF; --exito-tinte: #000; --error: #FFE600; --error-tinte: #000;
+    --info: #FFF; --info-tinte: #000;
+    --borde: #FFF; --deshab-fondo: #000; --deshab-texto: #BDBDBD;
+    --foco-anillo: #FFE600; --foco-halo: #FFF;
+    --rayo-on: #FFE600; --rayo-off: #6B6B6B; --rayo-deco: #FFF; --nucleo: #FFE600;
+    --sello-tinta: #000;
+    --av-1: #000; --av-2: #000; --av-3: #000; --av-4: #000; --av-5: #000; --av-6: #000;
+    --av-texto: #FFF;
+    --luz-interior: 0 0 0 0 transparent; --contorno: 0 0 0 2px #FFF;
+    --sombra-1: 0 0 0 2px #FFF; --sombra-2: 0 0 0 2px #FFF; --sombra-3: 0 0 0 2px #FFF;
+    --sombra-boton: 0 0 0 2px #FFF;
+  }
+
+  /* Tamaño del texto (panel de accesibilidad): todo está en rem */
+  :root[data-texto="125"] { font-size: 125%; }
+  :root[data-texto="150"] { font-size: 150%; }
+  :root[data-texto="200"] { font-size: 200%; }
+}

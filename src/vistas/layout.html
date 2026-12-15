@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<!-- afda · dona — armazón de la aplicación (barra lateral, cabecera, pie y navegación móvil). -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{titulo}} · afda · dona</title>
+  <meta name="description" content="afda · dona, la subweb de donaciones de AFDA. Datos ficticios.">
+  <meta name="theme-color" content="#00BBB4">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('afda-prefs') || '{}'), d = document.documentElement;
+        var t = p.tema && p.tema !== 'sistema' ? p.tema : (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro');
+        d.dataset.tema = t; if (p.contraste) d.dataset.contraste = 'alto'; d.dataset.texto = p.texto || '100';
+        if (!p.reducir && matchMedia('(prefers-reduced-motion: no-preference)').matches) d.classList.add('mov');
+        if (sessionStorage.getItem('afda-amanecer')) { d.classList.add('llega'); sessionStorage.removeItem('afda-amanecer'); }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/motion.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <style>
+    /* ================= Cabecera de la app ================= */
+    .cabecera .marca { flex-wrap: nowrap; }
+    @media (min-width: 768px) { .cabecera .marca { display: none; } }
+    .cabecera .btn--primario { display: none; }
+    @media (min-width: 768px) { .cabecera .btn--primario { display: inline-flex; } }
+    .usuario { display: flex; align-items: center; gap: var(--e-3); padding: var(--e-3); border-radius: var(--r-boton); background: var(--superficie-2); }
+    .usuario__txt { line-height: 1.25; min-width: 0; }
+    .usuario__txt strong { display: block; }
+    .usuario__txt span { color: var(--texto-sec); font-size: var(--t-meta); }
+    @media (min-width: 768px) and (max-width: 1199px) { .usuario { padding: 0; background: none; justify-content: center; } .usuario__txt { display: none; } }
+
+  </style>
+  {{estilos}}
+</head>
+<body class="app amanece">
+  {{aviso_flash}}
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <nav class="barra-marca" aria-label="Web de AFDA">
+    <div class="barra-marca__in">
+      <a href="https://asociacionafda.com/"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="barra-marca__largo">Volver a&nbsp;</span>asociacionafda.com</a>
+      <span>Demo<span class="barra-marca__largo"> · datos ficticios</span></span>
+    </div>
+  </nav>
+
+  <div class="app-marco">
+    <!-- ======================= BARRA LATERAL ======================= -->
+    <aside class="lateral" aria-label="Menú principal">
+      <a class="marca lateral__marca" href="/" aria-label="afda · dona, ir al panel (marcador provisional)">
+        <span class="marca__afda">afda<span class="marca__sol" data-sol="marca"></span></span>
+        <span class="marca__sep" aria-hidden="true">·</span>
+        <span class="marca__dona">dona</span>
+        <span class="marca__prov">provisional</span>
+      </a>
+      <nav class="nav-lat" aria-label="Secciones">
+        <a href="/" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="nav-lat__txt">Panel</span></a>
+        <a href="/donantes"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span class="nav-lat__txt">Donantes</span></a>
+        <a href="/donaciones/nueva"><svg class="i" aria-hidden="true"><use href="#i-euro"/></svg><span class="nav-lat__txt">Donaciones</span></a>
+        <a href="/certificados"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg><span class="nav-lat__txt">Certificados</span></a>
+        <a href="/exportar/182" aria-label="Exportar (182)"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="nav-lat__txt">Exportar (182)</span></a>
+      </nav>
+      <div class="lateral__pie">
+        <div class="usuario">
+          <span class="avatar" data-av="3" aria-hidden="true">{{usuario_ini}}</span>
+          <span class="usuario__txt"><strong>{{usuario_nombre}}</strong><span>{{usuario_rol}}</span></span>
+        </div>
+        <div class="nav-lat">
+          <a href="/logout" data-salir><svg class="i" aria-hidden="true"><use href="#i-log-out"/></svg><span class="nav-lat__txt">Salir</span></a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="app-col">
+      <!-- ======================= CABECERA ======================= -->
+      <header class="cabecera">
+        <a class="marca" href="/" aria-label="afda · dona, ir al panel (marcador provisional)">
+          <span class="marca__afda">afda<span class="marca__sol" data-sol="marca"></span></span>
+          <span class="marca__sep" aria-hidden="true">·</span>
+          <span class="marca__dona">dona</span>
+        </a>
+        <div class="cabecera__acciones">
+          <button type="button" class="buscar-btn" data-abrir-paleta aria-keyshortcuts="Control+K Meta+K">
+            <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+            <span class="buscar-btn__txt">Buscar donante o acción…</span>
+            <kbd aria-hidden="true"><span class="kbd-mod"></span>&nbsp;K</kbd>
+            <span class="sr-only">Abrir la paleta de comandos</span>
+          </button>
+          <a class="btn btn--primario" href="/donaciones/nueva"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Nueva donación</a>
+          <div data-prefs></div>
+        </div>
+      </header>
+
+      <main id="contenido" tabindex="-1">
+        <div class="contenido">
+{{contenido}}
+        </div>
+      </main>
+
+      <footer class="pie">
+        <div class="pie__in">
+          <nav aria-label="Información legal">
+            <ul>
+              <li><a href="/legal">Aviso legal</a></li>
+              <li><a href="/legal">Privacidad</a></li>
+              <li><a href="/legal">Cookies</a></li>
+              <li><a href="/legal">Accesibilidad</a></li>
+            </ul>
+          </nav>
+          <span class="sec">afda · dona · v0.1 · datos ficticios</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ======================= NAVEGACIÓN MÓVIL ======================= -->
+  <nav class="nav-inferior" aria-label="Secciones">
+    <a href="/" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-layout-dashboard"/></svg>Panel</a>
+    <a href="/donantes"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Donantes</a>
+    <a href="/donaciones/nueva"><span class="nav-inferior__mas"><svg class="i i--lg" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="sr-only">Nueva donación</span></a>
+    <a href="/certificados"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg>Certificados</a>
+    <a href="#" data-abrir-paleta><svg class="i" aria-hidden="true"><use href="#i-ellipsis"/></svg>Más</a>
+  </nav>
+
+  
+
+  <script>window.AFDA = window.AFDA || {}; AFDA.comandos = {{comandos_json}};</script>
+  <script src="/assets/js/iconos.js"></script>
+  <script src="/assets/js/sol.js"></script>
+  <script src="/assets/js/afda.js"></script>
+  {{script}}
+</body>
+</html>

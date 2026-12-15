@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-15T09:50:41.187Z",
+        "reason": "Font mandated by the user's brief (§3) and decision D-09 in docs/analisis/10-decisiones.md"
+      },
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "createdAt": "2026-12-15T09:50:41.282Z",
+        "reason": "Certificate font mandated by the user's brief (§3) and decision D-09 in docs/analisis/10-decisiones.md"
+      }
+    ]
+  }
+}

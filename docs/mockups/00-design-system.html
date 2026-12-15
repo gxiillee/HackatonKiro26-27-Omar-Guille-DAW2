@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="claro">
+<!--
+  ==========================================================================
+  00 · SISTEMA DE DISEÑO "SOL SERENO" — afda · dona
+  ==========================================================================
+  POR QUÉ ESTA COMPOSICIÓN
+
+  · Es una página de referencia, no de marketing: nada de hero centrado con
+    tres tarjetas. Arranca con el titular a la izquierda (lectura en F) y las
+    cuatro reglas que no se rompen, numeradas en sol, porque son lo primero
+    que necesita quien construya con Kiro.
+  · Cada sección abre con un número grande en Plus Jakarta Sans (ritmo de
+    índice editorial) y el texto alineado a la columna 6: la asimetría marca
+    jerarquía sin necesidad de cajas.
+  · Las "láminas" tienen tamaños distintos según su peso (el color y el sol
+    ocupan más que los iconos): es el mismo bento que tendrá el panel.
+  · Los contrastes NO están escritos a mano: se recalculan en vivo con la
+    fórmula WCAG en cada modo (claro, oscuro, alto contraste). Si un token
+    cambia y deja de cumplir, la página lo dice.
+  · El índice lateral fijo permite saltar con teclado (y con Ctrl/⌘ K);
+    en móvil se pliega en un <details> para no empujar el contenido.
+  · Cada animación tiene su demo con "Reproducir" y un interruptor de
+    movimiento reducido arriba de la sección: se puede comprobar que todo
+    tiene un estado final sin movimiento.
+  ==========================================================================
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de diseño · afda · dona</title>
+  <meta name="description" content="Tokens, tipografía, componentes, el sol como sistema y movimiento de afda · dona, la subweb de donaciones de AFDA. Mockup con datos ficticios.">
+  <meta name="theme-color" content="#00BBB4">
+  <!-- Preferencias antes de pintar: evita el parpadeo de tema -->
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('afda-prefs') || '{}'), d = document.documentElement;
+        var t = p.tema && p.tema !== 'sistema' ? p.tema : (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro');
+        d.dataset.tema = t; if (p.contraste) d.dataset.contraste = 'alto'; d.dataset.texto = p.texto || '100';
+        if (!p.reducir && matchMedia('(prefers-reduced-motion: no-preference)').matches) d.classList.add('mov');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <style>
+    /* ---------- Maquetación propia de la documentación ---------- */
+    .doc .cabecera { padding-inline: var(--margen); }
+    .cabecera__titulo { font-family: var(--f-titulo); font-weight: 700; color: var(--texto-sec); padding-left: var(--e-4); margin-left: var(--e-2); box-shadow: -1px 0 0 var(--linea); }
+    @media (max-width: 599px) { .cabecera__titulo { display: none; } }
+
+    .doc-marco { max-width: 1440px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 1024px) { .doc-marco { grid-template-columns: 232px minmax(0, 1fr); } }
+
+    .indice-nav { padding: var(--e-4) var(--margen) 0; }
+    @media (min-width: 1024px) { .indice-nav { position: sticky; top: 68px; align-self: start; max-height: calc(100dvh - 68px); overflow-y: auto; padding: var(--e-6) 0 var(--e-6) var(--margen); } }
+    .indice summary { display: flex; align-items: center; gap: var(--e-2); min-height: var(--toque); font-family: var(--f-titulo); font-weight: 700; cursor: pointer; border-radius: var(--r-boton); padding: 0 var(--e-3); background: var(--superficie); box-shadow: var(--contorno), var(--sombra-1); }
+    @media (min-width: 1024px) { .indice summary { display: none; } }
+    .indice ol { list-style: none; margin: var(--e-2) 0 0; padding: 0; display: grid; gap: 2px; counter-reset: idx; }
+    .indice a { display: flex; gap: var(--e-3); align-items: center; min-height: 40px; padding: 0 var(--e-3); border-radius: var(--r-campo); color: var(--texto-sec); text-decoration: none; font-weight: 600; }
+    .indice a::before { counter-increment: idx; content: counter(idx, decimal-leading-zero); font-family: var(--f-titulo); font-size: var(--t-meta); font-variant-numeric: tabular-nums; color: var(--borde); }
+    .indice a:hover { background: var(--superficie-2); color: var(--tinta); }
+    .indice a[aria-current="true"] { color: var(--primario-hover); background: var(--primario-tinte); }
+
+    .doc main { padding: 0 var(--margen) var(--e-8); min-width: 0; }
+    @media (min-width: 1024px) { .doc main { padding-left: var(--e-7); } }
+
+    /* Intro: titular a la izquierda, sol a la derecha, sin hero centrado */
+    .intro { position: relative; display: grid; gap: var(--e-6); padding: var(--e-7) 0 var(--e-8); }
+    @media (min-width: 900px) { .intro { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; } }
+    .intro h1 { font-size: clamp(2.5rem, 1.3rem + 3.6vw, 4.25rem); line-height: 1.02; letter-spacing: -0.04em; max-width: 16ch; }
+    .intro h1 em { font-style: normal; color: var(--primario-hover); }
+    .intro .lead { margin-top: var(--e-5); }
+    .intro__sol { justify-self: center; width: min(320px, 70vw); position: relative; }
+    .intro__sol .sol { width: 100%; height: auto; }
+    .intro__meta { display: flex; flex-wrap: wrap; gap: var(--e-2); margin-top: var(--e-5); }
+
+    .reglas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-4); counter-reset: r; }
+    @media (min-width: 768px) { .reglas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1400px) { .reglas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .reglas li { counter-increment: r; position: relative; padding: var(--e-5) var(--e-5) var(--e-5) 72px; border-radius: var(--r-tarjeta); background: var(--superficie); box-shadow: var(--luz-interior), var(--contorno), var(--sombra-1); }
+    .reglas li::before { content: counter(r); position: absolute; left: var(--e-5); top: var(--e-5); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--sol); color: var(--sobre-sol); font-family: var(--f-titulo); font-weight: 800; }
+    .reglas strong { display: block; font-family: var(--f-titulo); font-size: var(--t-1); letter-spacing: -.01em; margin-bottom: 4px; }
+
+    /* Cabecera de sección: número editorial + titular + entradilla en col. 6 */
+    .seccion { padding: var(--e-8) 0 var(--e-4); border-top: 1px solid var(--linea); scroll-margin-top: 72px; }
+    .seccion__cab { display: grid; gap: var(--e-3) var(--col-gap); margin-bottom: var(--e-6); }
+    @media (min-width: 900px) { .seccion__cab { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; } }
+    .seccion__num { display: block; font-family: var(--f-titulo); font-weight: 800; font-size: var(--t-meta); letter-spacing: .1em; color: var(--primario); margin-bottom: var(--e-2); }
+    .seccion h2 { scroll-margin-top: 88px; }
+
+    .lamina { min-width: 0; padding: var(--e-5); border-radius: var(--r-tarjeta); background: var(--superficie); box-shadow: var(--luz-interior), var(--contorno), var(--sombra-1); }
+    .lamina > h3 { margin-bottom: var(--e-2); }
+    .lamina > h3 + p { color: var(--texto-sec); margin-bottom: var(--e-5); max-width: 60ch; }
+    .lamina--hundida { background: var(--superficie-2); box-shadow: none; }
+    @media (min-width: 1200px) {
+      .c-12 { grid-column: span 12; } .c-8 { grid-column: span 8; } .c-7 { grid-column: span 7; } .c-6 { grid-column: span 6; }
+      .c-5 { grid-column: span 5; } .c-4 { grid-column: span 4; } .c-3 { grid-column: span 3; }
+    }
+    @media (min-width: 768px) and (max-width: 1199px) {
+      .c-8, .c-7, .c-12 { grid-column: span 8; } .c-6, .c-5, .c-4 { grid-column: span 4; } .c-3 { grid-column: span 4; }
+      .t-8 { grid-column: span 8 !important; }
+    }
+
+    /* ---------- Color ---------- */
+    .muestras { display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+    .muestra { display: grid; gap: var(--e-3); align-content: start; }
+    .muestra__color { position: relative; height: 104px; border-radius: var(--r-boton); display: flex; align-items: flex-end; padding: var(--e-3) var(--e-4); font-family: var(--f-titulo); font-weight: 800; font-size: var(--t-3); letter-spacing: -.02em; box-shadow: inset 0 0 0 1px rgb(0 90 85 / .10); }
+    .muestra--ancha { grid-column: 1 / -1; }
+    .muestras--compactas { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+    .muestras--compactas .muestra__color { height: 64px; }
+    @media (min-width: 600px) { .muestra--ancha { grid-column: span 2; } }
+    .muestra figcaption { display: grid; gap: 2px; }
+    .muestra figcaption strong { font-family: var(--f-titulo); }
+    .muestra code { color: var(--texto-sec); }
+    .ratio { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .ratio--ok { color: var(--exito); } .ratio--mal { color: var(--error); }
+    .muestra--no .muestra__color { background: var(--superficie); color: var(--afda-turquesa); box-shadow: inset 0 0 0 2px var(--error); }
+    .muestra--no .muestra__color::after { content: "Así no"; position: absolute; top: 10px; right: 10px; font-size: var(--t-meta); font-family: var(--f-texto); letter-spacing: 0; color: #fff; background: var(--error); border-radius: 999px; padding: 2px 10px; }
+    [data-tema="oscuro"] .muestra--no .muestra__color { box-shadow: inset 0 0 0 2px var(--exito); }
+    [data-tema="oscuro"] .muestra--no .muestra__color::after { content: "En oscuro, sí"; color: #0A1918; background: var(--exito); }
+
+    .modos { display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+    .modo { background: var(--fondo); color: var(--tinta); padding: var(--e-4); border-radius: var(--r-tarjeta); box-shadow: inset 0 0 0 1px var(--linea); }
+    .modo .persona { flex-wrap: wrap; padding: var(--e-4); }
+    .modo .persona > span:nth-child(2) { flex: 1 1 140px; }
+    .modo__nombre { font-family: var(--f-titulo); font-weight: 700; font-size: var(--t-meta); letter-spacing: .08em; text-transform: uppercase; color: var(--texto-sec); margin-bottom: var(--e-3); }
+
+    /* ---------- Tipografía ---------- */
+    .familia { display: grid; gap: var(--e-3); }
+    .familia__muestra { line-height: 1.05; color: var(--tinta); overflow-wrap: anywhere; }
+    .familia__datos { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-4); color: var(--texto-sec); }
+    .escala { width: 100%; border-collapse: collapse; }
+    .escala td, .escala th { padding: 12px 8px; border-top: 1px solid var(--linea); text-align: left; vertical-align: baseline; }
+    .escala th { font-size: var(--t-meta); text-transform: uppercase; letter-spacing: .06em; color: var(--texto-sec); border-top: 0; }
+    .escala code { color: var(--texto-sec); white-space: nowrap; }
+    @media (max-width: 599px) { .escala .opcional { display: none; } }
+    .legible { font-size: var(--t-4); letter-spacing: .04em; font-weight: 600; }
+    .cifras { display: grid; gap: 4px; justify-items: end; font-family: var(--f-titulo); font-weight: 700; font-size: var(--t-2); }
+    .cifras span { font-variant-numeric: tabular-nums; }
+
+    /* ---------- Forma ---------- */
+    .espacios { display: grid; gap: 10px; }
+    .espacio { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: var(--e-3); font-variant-numeric: tabular-nums; }
+    .espacio i { display: block; height: 14px; border-radius: 4px; background: linear-gradient(90deg, var(--primario), var(--afda-turquesa)); }
+    [data-contraste="alto"] .espacio i { background: #FFE600; }
+    .radios, .sombras { display: flex; flex-wrap: wrap; gap: var(--e-5); }
+    .radio-m { width: 104px; height: 80px; background: var(--primario-tinte); box-shadow: inset 0 0 0 1.5px var(--primario); display: grid; place-items: end start; padding: 8px 10px; font-weight: 700; color: var(--primario-hover); }
+    .sombra-m { width: 132px; height: 96px; background: var(--superficie); border-radius: var(--r-tarjeta); display: grid; place-items: end start; padding: 10px 12px; font-weight: 700; }
+    .reticula-demo { position: relative; padding: var(--e-4); border-radius: var(--r-tarjeta); background: var(--superficie-2); }
+    .reticula-demo__cols { position: absolute; inset: var(--e-4); display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; pointer-events: none; }
+    .reticula-demo__cols i { background: rgb(0 187 180 / .12); border-radius: 4px; }
+    .reticula-demo__bento { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+    .reticula-demo__bento div { min-height: 72px; border-radius: 12px; background: var(--superficie); box-shadow: var(--contorno), var(--sombra-1); padding: 10px 12px; font-weight: 700; font-size: var(--t-meta); display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .reticula-demo__bento span { color: var(--texto-sec); font-weight: 600; }
+    .b-8 { grid-column: span 8; min-height: 112px !important; } .b-4 { grid-column: span 4; } .b-3 { grid-column: span 3; } .b-6 { grid-column: span 6; }
+    .b-act { grid-row: span 2; }
+    @media (max-width: 767px) {
+      .reticula-demo__cols { grid-template-columns: repeat(4, 1fr); } .reticula-demo__cols i:nth-child(n+5) { display: none; }
+      .reticula-demo__bento { grid-template-columns: repeat(4, 1fr); }
+      .b-8, .b-4, .b-6 { grid-column: span 4; } .b-3 { grid-column: span 2; } .b-act { grid-row: auto; }
+    }
+
+    /* ---------- Iconos ---------- */
+    .iconos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-2); grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+    .iconos li { display: grid; justify-items: center; gap: 8px; padding: var(--e-4) var(--e-2); border-radius: var(--r-boton); color: var(--tinta); text-align: center; font-size: var(--t-meta); }
+    .iconos li:hover { background: var(--primario-tinte); }
+    .iconos .i { width: 28px; height: 28px; }
+    .iconos code { color: var(--texto-sec); font-size: .8125rem; overflow-wrap: anywhere; }
+
+    /* ---------- Sol ---------- */
+    .soles { display: grid; gap: var(--col-gap); }
+    .sol-ficha { display: grid; gap: var(--e-3); align-content: start; }
+    .sol-ficha__lienzo { display: grid; place-items: center; min-height: 200px; padding: var(--e-5); border-radius: var(--r-boton); background: var(--superficie-2); }
+    .anillos { display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+    .anillo-caso { display: grid; gap: var(--e-3); padding: var(--e-4); border-radius: var(--r-boton); background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linea); }
+    .anillo-caso .sol { width: min(240px, 100%); margin-inline: auto; }
+    .anillo-caso--b { box-shadow: inset 0 0 0 2px var(--error); }
+    .veredicto { display: flex; gap: 8px; align-items: flex-start; font-weight: 700; }
+    .veredicto--ok { color: var(--exito); } .veredicto--mal { color: var(--error); }
+    .sello-demo { width: 180px; }
+    .marca-grande .marca__afda { font-size: 2.375rem; padding-right: 22px; }
+    .marca-grande .marca__sol { width: 32px; height: 32px; top: -18px; right: -10px; }
+    .marca-grande .marca__dona { font-size: 2rem; } .marca-grande .marca__sep { font-size: 1.9rem; }
+    .sol-ficha__lienzo { overflow: hidden; }
+    .marca-blanca { color: #fff; } .marca-blanca .marca__dona { color: #fff; } .marca-blanca .marca__sep { color: #FFD166; }
+    .marca-sobre-profundo { background: linear-gradient(135deg, #005A55, #00756F); }
+    .insignias-fila { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: center; }
+
+    /* ---------- Botones ---------- */
+    .estados { display: grid; gap: var(--e-5); }
+    .estados__fila { display: grid; gap: var(--e-3); }
+    @media (min-width: 900px) { .estados__fila { grid-template-columns: 160px minmax(0, 1fr); align-items: center; } }
+    .estados__nombre { font-family: var(--f-titulo); font-weight: 700; }
+    .estados__nombre small { display: block; color: var(--texto-sec); font-family: var(--f-texto); font-weight: 400; font-size: var(--t-meta); }
+    .estados__celdas { display: flex; flex-wrap: wrap; gap: var(--e-4) var(--e-5); }
+    .estado-celda { display: grid; gap: 6px; justify-items: start; }
+    .estado-celda > span { font-size: var(--t-meta); color: var(--texto-sec); font-weight: 600; }
+    .btn.es-activo { transform: translateY(1px) scale(.98); }
+    .btn .sol-carga { width: 22px; height: 22px; } .btn .sol-carga .rayo { stroke: currentColor; opacity: .35; }
+
+    /* ---------- Campos ---------- */
+    .campos-grid { display: grid; gap: var(--e-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+    .rgpd { display: grid; gap: var(--e-3); padding: var(--e-4); border-radius: var(--r-boton); background: var(--superficie-2); }
+    .rgpd dl { display: grid; grid-template-columns: auto 1fr; gap: 4px var(--e-3); }
+    .rgpd dt { font-weight: 700; } .rgpd dd { margin: 0; color: var(--texto-sec); }
+    @media (max-width: 479px) { .rgpd dl { grid-template-columns: 1fr; } .rgpd dd { margin-bottom: 6px; } }
+    .coste { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: var(--e-4) var(--e-5); border-radius: var(--r-boton); background: var(--sol-tinte); }
+    .coste strong { font-family: var(--f-titulo); font-size: var(--t-4); letter-spacing: var(--tracking-cifra); font-variant-numeric: tabular-nums; }
+    .coste-barra { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--superficie-2); width: 100%; }
+    .coste-barra i:first-child { background: var(--primario); } .coste-barra i:last-child { background: var(--sol); }
+
+    /* ---------- Navegación (maquetas) ---------- */
+    .marco-movil { width: 300px; max-width: 100%; height: 420px; margin-inline: auto; position: relative; overflow: hidden; border-radius: 36px; background: var(--fondo); box-shadow: 0 0 0 8px var(--tinta), var(--sombra-3); }
+    .marco-movil .nav-inferior { position: absolute; display: grid; }
+    .marco-movil__cont { padding: 40px 16px; display: grid; gap: 12px; }
+    .marco-lateral { display: flex; flex-direction: column; gap: 8px; width: 248px; max-width: 100%; padding: var(--e-4); border-radius: var(--r-tarjeta); background: var(--superficie); box-shadow: var(--contorno), var(--sombra-1); }
+    .marco-lateral .nav-lat__txt { display: inline; }
+
+    /* ---------- Movimiento ---------- */
+    .demos { display: grid; gap: var(--col-gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+    .demo { display: grid; grid-template-rows: auto 1fr auto; gap: var(--e-4); padding: var(--e-5); border-radius: var(--r-tarjeta); background: var(--superficie); box-shadow: var(--luz-interior), var(--contorno), var(--sombra-1); min-width: 0; }
+    .demo--ancha { grid-column: 1 / -1; }
+    .demo__cab { display: flex; gap: var(--e-3); align-items: baseline; }
+    .demo__cod { font-family: var(--f-titulo); font-weight: 800; color: var(--sol-texto); background: var(--sol-tinte); border-radius: 8px; padding: 2px 8px; font-size: var(--t-meta); }
+    .demo__escenario { position: relative; overflow: hidden; min-height: 200px; border-radius: var(--r-boton); background: var(--superficie-2); display: grid; place-items: center; padding: var(--e-4); isolation: isolate; }
+    .demo__pie { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: center; justify-content: space-between; }
+    .demo__pie p { color: var(--texto-sec); font-size: var(--t-meta); max-width: 40ch; }
+    .amanecer-cartas { position: relative; z-index: 1; display: grid; grid-template-columns: 2fr 1fr; gap: 8px; width: 100%; }
+    .amanecer-cartas div { min-height: 56px; border-radius: 10px; background: var(--superficie); box-shadow: var(--contorno), var(--sombra-1); }
+    .amanecer-cartas div:first-child { grid-row: span 2; }
+    .mini-cert { position: relative; width: min(260px, 100%); aspect-ratio: 210 / 297; background: #fff; color: #0B2B2A; padding: 18px 16px; box-shadow: 0 1px 2px rgb(0 0 0 / .1), 0 18px 40px -16px rgb(0 90 85 / .45); display: grid; align-content: start; gap: 6px; }
+    .mini-cert h4 { font-family: var(--f-doc); font-weight: 600; letter-spacing: -.01em; color: #0B2B2A; font-size: 1rem; }
+    .mini-cert i { display: block; height: 6px; border-radius: 3px; background: #E3ECEB; }
+    .mini-cert .sello { position: absolute; right: 10px; bottom: 12px; width: 92px; }
+    .mini-cert .cert-qr { position: absolute; left: 14px; bottom: 16px; width: 56px; height: 56px; }
+    .demo-cert:not(.emitido) .sello, .demo-cert:not(.emitido) .cert-qr { visibility: hidden; }
+    .vt-escena { width: 100%; }
+    .vt-tarjeta { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: var(--superficie); box-shadow: var(--contorno), var(--sombra-1); view-transition-name: vt-tarjeta; }
+    .vt-tarjeta .avatar { view-transition-name: vt-avatar; }
+    .vt-tarjeta .vt-nombre { view-transition-name: vt-nombre; font-weight: 700; }
+    .vt-escena.abierta .vt-tarjeta { flex-direction: column; align-items: flex-start; padding: 22px; min-height: 180px; background: linear-gradient(160deg, var(--primario-tinte), var(--superficie) 70%); }
+    .vt-escena.abierta .avatar { width: 64px; height: 64px; font-size: 1.4rem; }
+    .vt-escena.abierta .vt-nombre { font-family: var(--f-titulo); font-size: var(--t-3); letter-spacing: -.02em; }
+    .vt-extra { display: none; color: var(--texto-sec); }
+    .vt-escena.abierta .vt-extra { display: block; }
+    .spot-demo { width: 100%; min-height: 168px; display: grid; place-items: center; text-align: center; }
+    .ola-demo { width: 100%; text-align: center; display: grid; gap: 8px; justify-items: center; }
+    .interruptor--destacado { padding: var(--e-3) var(--e-4); border-radius: var(--r-boton); background: var(--sol-tinte); max-width: 520px; }
+  </style>
+</head>
+<body class="doc">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <nav class="barra-marca" aria-label="Web de AFDA">
+    <div class="barra-marca__in">
+      <a href="https://asociacionafda.com/"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="barra-marca__largo">Volver a&nbsp;</span>asociacionafda.com</a>
+      <span>Mockup<span class="barra-marca__largo"> · datos ficticios</span> · logo provisional</span>
+    </div>
+  </nav>
+
+  <header class="cabecera">
+    <a class="marca" href="index.html" aria-label="afda · dona (marcador provisional), ir a la galería de mockups">
+      <span class="marca__afda">afda<span class="marca__sol" data-sol="marca"></span></span>
+      <span class="marca__sep" aria-hidden="true">·</span>
+      <span class="marca__dona">dona</span>
+      <span class="marca__prov">provisional</span>
+    </a>
+    <span class="cabecera__titulo">Sistema de diseño</span>
+    <div class="cabecera__acciones">
+      <button type="button" class="buscar-btn" data-abrir-paleta aria-keyshortcuts="Control+K Meta+K">
+        <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+        <span class="buscar-btn__txt">Buscar en el sistema…</span>
+        <kbd aria-hidden="true"><span class="kbd-mod"></span>&nbsp;K</kbd>
+        <span class="sr-only">Abrir la paleta de comandos</span>
+      </button>
+      <div data-prefs></div>
+    </div>
+  </header>
+
+  <div class="doc-marco">
+    <nav class="indice-nav" aria-label="Índice del sistema de diseño">
+      <details class="indice" open>
+        <summary><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>Índice</summary>
+        <ol>
+          <li><a href="#color">Color</a></li>
+          <li><a href="#tipografia">Tipografía</a></li>
+          <li><a href="#forma">Espacio y forma</a></li>
+          <li><a href="#iconos">Iconos</a></li>
+          <li><a href="#sol">El sol</a></li>
+          <li><a href="#botones">Botones</a></li>
+          <li><a href="#campos">Campos</a></li>
+          <li><a href="#chips">Chips e insignias</a></li>
+          <li><a href="#tablas">Tablas</a></li>
+          <li><a href="#avisos">Avisos y toasts</a></li>
+          <li><a href="#estados">Carga, vacío y error</a></li>
+          <li><a href="#navegacion">Navegación</a></li>
+          <li><a href="#movimiento">Movimiento</a></li>
+        </ol>
+      </details>
+    </nav>
+
+    <main id="contenido" tabindex="-1">
+      <!-- ================================================================ -->
+      <section class="intro" aria-labelledby="titulo">
+        <div>
+          <p class="antetitulo">afda · dona · v0.1 · 15 dic 2026</p>
+          <h1 id="titulo">Sol sereno: <em>calma luminosa</em> y rigor documental</h1>
+          <p class="lead">El sistema visual de la subweb de donaciones de AFDA. Se reconoce como suya (su turquesa, su sol, su Comfortaa) pero cumple WCAG 2.1 AA en todos los modos y se mueve despacio, porque quien la usa y quien dona puede estar pasando por un mal momento.</p>
+          <div class="intro__meta">
+            <span class="insignia"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg>WCAG 2.1 AA</span>
+            <span class="insignia insignia--sol">Claro · oscuro · alto contraste</span>
+            <span class="insignia insignia--neutra">Sin CDN ni librerías</span>
+          </div>
+        </div>
+        <div class="intro__sol">
+          <div data-sol="meses" data-valores="1240,980,1655.5,0,2130,1460,0,0,1890,2475,3120,3487" data-actual="11"
+               data-label="El anillo-sol: 9 de 12 meses de 2026 con donaciones"></div>
+        </div>
+      </section>
+
+      <ol class="reglas" aria-label="Reglas que no se rompen">
+        <li><strong>El turquesa de AFDA decora, no habla</strong>Como texto sobre blanco da 2,4:1. Para texto, enlaces y botones: <code>--primario</code> (5,6:1). Encima, siempre texto oscuro.</li>
+        <li><strong>El coral solo emite</strong>Es el único botón caliente y sirve para una sola cosa: «Emitir certificado».</li>
+        <li><strong>El sol, con texto oscuro</strong>El amarillo nunca lleva texto blanco ni se usa como texto (en claro).</li>
+        <li><strong>Nada se mueve sin permiso</strong>Todo respeta <code>prefers-reduced-motion</code> y el interruptor, y tiene un estado final quieto.</li>
+      </ol>
+
+      <!-- ================================================================ -->
+      <section class="seccion" aria-labelledby="color">
+        <div class="seccion__cab">
+          <div><span class="seccion__num">01 · Tokens</span><h2 id="color">Color</h2></div>
+          <p class="lead">Paleta «AFDA 2.0». Los ratios se calculan en vivo con la fórmula WCAG sobre los valores reales de cada modo: cambia a oscuro o a alto contraste y se recalculan.</p>
+        </div>
+
+        <div class="reticula">
+          <div class="lamina c-12">
+            <h3>Marca y acción</h3>
+            <p>El turquesa original vive en la barra superior, el sol y las auroras. El primario es su versión profunda y accesible.</p>
+            <div class="muestras">
+              <figure class="muestra muestra--ancha" data-fg="--sobre-turquesa" data-bg="--afda-turquesa" data-min="4.5">
+                <div class="muestra__color" style="background:var(--afda-turquesa);color:var(--sobre-turquesa)">afda turquesa</div>
+                <figcaption><strong>Turquesa de marca</strong><code>--afda-turquesa · <span data-hex="--afda-turquesa"></span></code><span class="ratio" data-ratio></span><span class="sec">Solo decorativo, o con <code>--sobre-turquesa</code> encima (oscuro en todos los modos).</span></figcaption>
+              </figure>
+              <figure class="muestra muestra--no" data-fg="--afda-turquesa" data-bg="--superficie" data-min="4.5">
+                <div class="muestra__color">Texto</div>
+                <figcaption><strong>Turquesa como texto</strong><code>prohibido en claro</code><span class="ratio" data-ratio></span><span class="sec">Por esto existe el primario. En oscuro (#2FD3CB) sí vale como texto.</span></figcaption>
+              </figure>
+              <figure class="muestra" data-fg="--sobre-primario" data-bg="--primario" data-min="4.5">
+                <div class="muestra__color" style="background:var(--primario);color:var(--sobre-primario)">Aa</div>
+                <figcaption><strong>Primario</strong><code>--primario · <span data-hex="--primario"></span></code><span class="ratio" data-ratio></span><span class="sec">Botones, enlaces, iconos activos.</span></figcaption>
+              </figure>
+              <figure class="muestra" data-fg="--sobre-primario" data-bg="--primario-hover" data-min="4.5">
+                <div class="muestra__color" style="background:var(--primario-hover);color:var(--sobre-primario)">Aa</div>
+                <figcaption><strong>Primario hover</strong><code>--primario-hover · <span data-hex="--primario-hover"></span></code><span class="ratio" data-ratio></span><span class="sec">Hover, pulsado, títulos de marca.</span></figcaption>
+              </figure>
+              <figure class="muestra" data-fg="--primario" data-bg="--primario-tinte" data-min="4.5">
+                <div class="muestra__color" style="background:var(--primario-tinte);color:var(--primario)">Aa</div>
+                <figcaption><strong>Primario tinte</strong><code>--primario-tinte · <span data-hex="--primario-tinte"></span></code><span class="ratio" data-ratio></span><span class="sec">Chips, filas seleccionadas.</span></figcaption>
+              </figure>
+              <figure class="muestra" data-fg="--sobre-coral" data-bg="--coral" data-min="4.5">
+                <div class="muestra__color" style="background:var(--coral);color:var(--sobre-coral)">Emitir</div>
+                <figcaption><strong>Coral</strong><code>--coral · <span data-hex="--coral"></span></code><span class="ratio" data-ratio></span><span class="sec">Exclusivo de «Emitir certificado».</span></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="lamina c-7">
+            <h3>Superficies, texto y sol</h3>
+            <p>Fondo blanco con un toque verde, tinta casi negra y verdosa (más cálida que el negro) y el sol para los logros.</p>
+            <div class="muestras">
+              <figure class="muestra" data-fg="--tinta" data-bg="--fondo" data-min="4.5">
+                <div class="muestra__color" style="background:var(--fondo);color:var(--tinta)">Aa</div>
+                <figcaption><strong>Fondo + tinta</strong><code>--fondo · <span data-hex="--fondo"></span></code><span class="ratio" data-ratio></span></figcaption>
+              </figure>
+              <figure class="muestra" data-fg="--texto-sec" data-bg="--superficie" data-min="4.5">
+                <div class="muestra__color" style="background:var(--superficie);color:var(--texto-sec)">Aa</div>
+                <figcaption><strong>Texto secundario</strong><code>--texto-sec · <span data-hex="--texto-sec"></span></code><span class="ratio" data-ratio></span></figcaption>
+              </figure>
+              <figure class="muestra" data-fg="--sobre-sol" data-bg="--sol" data-min="4.5">
+                <div class="muestra__color" style="background:var(--sol);color:var(--sobre-sol)">Aa</div>
+                <figcaption><strong>Sol + texto oscuro</strong><code>--sol · <span data-hex="--sol"></span></code><span class="ratio" data-ratio></span></figcaption>
+              </figure>
+              <figure class="muestra" data-fg="--sol-texto" data-bg="--sol-tinte" data-min="4.5">
+                <div class="muestra__color" style="background:var(--sol-tinte);color:var(--sol-texto)">Aa</div>
+                <figcaption><strong>Sol texto / tinte</strong><code>--sol-texto · <span data-hex="--sol-texto"></span></code><span class="ratio" data-ratio></span></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="lamina c-5">
+            <h3>Estados y bordes</h3>
+            <p>El color nunca va solo: siempre con icono y texto.</p>
+            <div class="muestras muestras--compactas">
+              <figure class="muestra" data-fg="--exito" data-bg="--exito-tinte" data-min="4.5">
+                <div class="muestra__color" style="background:var(--exito-tinte);color:var(--exito)"><svg class="i" aria-hidden="true"><use href="#i-circle-check"/></svg></div>
+                <figcaption><strong>Éxito</strong><span class="ratio" data-ratio></span></figcaption>
+              </figure>
+              <figure class="muestra" data-fg="--error" data-bg="--error-tinte" data-min="4.5">
+                <div class="muestra__color" style="background:var(--error-tinte);color:var(--error)"><svg class="i" aria-hidden="true"><use href="#i-circle-alert"/></svg></div>
+                <figcaption><strong>Error</strong><span class="ratio" data-ratio></span></figcaption>
+              </figure>
+              <figure class="muestra" data-fg="--info" data-bg="--info-tinte" data-min="4.5">
+                <div class="muestra__color" style="background:var(--info-tinte);color:var(--info)"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg></div>
+                <figcaption><strong>Información</strong><span class="ratio" data-ratio></span></figcaption>
+              </figure>
+              <figure class="muestra" data-fg="--borde" data-bg="--superficie" data-min="3">
+                <div class="muestra__color" style="background:var(--superficie);box-shadow:inset 0 0 0 2px var(--borde)"></div>
+                <figcaption><strong>Borde de campo</strong><span class="ratio" data-ratio></span><span class="sec">Componentes de UI: mínimo 3:1.</span></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="lamina c-12">
+            <h3>Los tres modos, a la vez</h3>
+            <p>La misma tarjeta de donante con los tokens de cada modo. El modo se elige en <strong>Accesibilidad</strong> (arriba a la derecha) y se recuerda.</p>
+            <div class="modos">
+              <div class="modo" data-tema="claro"><p class="modo__nombre">Claro</p><div class="tarjeta tarjeta--plana persona"><span class="avatar" data-av="2" aria-hidden="true">LF</span><span><span class="persona__nombre">Lucía Ferrer Abad</span><br><span class="persona__meta">***4567* · 37,50 €</span></span><span class="insignia insignia--sol" style="margin-left:auto"><span data-sol="recurrente" data-anios="3"></span>3 años</span></div></div>
+              <div class="modo" data-tema="oscuro"><p class="modo__nombre">Oscuro</p><div class="tarjeta tarjeta--plana persona"><span class="avatar" data-av="2" aria-hidden="true">LF</span><span><span class="persona__nombre">Lucía Ferrer Abad</span><br><span class="persona__meta">***4567* · 37,50 €</span></span><span class="insignia insignia--sol" style="margin-left:auto"><span data-sol="recurrente" data-anios="3"></span>3 años</span></div></div>
+              <div class="modo" data-contraste="alto"><p class="modo__nombre">Alto contraste</p><div class="tarjeta tarjeta--plana persona"><span class="avatar" data-av="2" aria-hidden="true">LF</span><span><span class="persona__nombre">Lucía Ferrer Abad</span><br><span class="persona__meta">***4567* · 37,50 €</span></span><span class="insignia insignia--sol" style="margin-left:auto"><span data-sol="recurrente" data-anios="3"></span>3 años</span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="seccion" aria-labelledby="tipografia">
+        <div class="seccion__cab">
+          <div><span class="seccion__num">02 · Tokens</span><h2 id="tipografia">Tipografía</h2></div>
+          <p class="lead">Cuatro familias con un papel cada una. Todas servidas en local (licencia OFL): ninguna IP viaja a Google. Si no cargan, cada pila cae en una fuente del sistema de métrica parecida.</p>
+        </div>
+        <div class="reticula">
+          <div class="lamina c-5 familia">
+            <p class="antetitulo">Marca · Comfortaa 700</p>
+            <p class="familia__muestra" style="font-family:var(--f-marca);font-weight:700;font-size:clamp(2.25rem,1.6rem + 2vw,3.25rem);color:var(--primario-hover);white-space:nowrap">afda · dona</p>
+            <p class="sec">Solo para el nombre de la subweb. Es la letra de su logo: continuidad.</p>
+          </div>
+          <div class="lamina c-7 familia">
+            <p class="antetitulo">Títulos y cifras · Plus Jakarta Sans 700–800 · tracking −2,5 %</p>
+            <p class="familia__muestra" style="font-family:var(--f-titulo);font-weight:800;font-size:clamp(2rem,1.4rem + 2.6vw,3.25rem);letter-spacing:-.035em">Cada donación es luz para alguien</p>
+            <div class="familia__datos"><span style="font-family:var(--f-titulo);font-weight:600">Semibold 600</span><span style="font-family:var(--f-titulo);font-weight:700">Bold 700</span><span style="font-family:var(--f-titulo);font-weight:800">ExtraBold 800</span></div>
+          </div>
+          <div class="lamina c-7 familia">
+            <p class="antetitulo">Texto e interfaz · Atkinson Hyperlegible Next · 16 px mínimo</p>
+            <p style="font-size:var(--t-1);max-width:58ch">Diseñada por el Braille Institute para personas con baja visión: cada letra que se suele confundir tiene una forma distinta. Por eso el NIF, los importes y las fechas se leen sin dudar.</p>
+            <p class="legible" aria-label="Pares que se confunden en otras fuentes: I mayúscula, l minúscula, uno; cero y O; cinco y S; ocho y B">Il1 · 0O · 5S · 8B · rn m</p>
+          </div>
+          <div class="lamina c-5 familia" style="background:#fff;color:#0B2B2A">
+            <p class="antetitulo" style="color:#46605E">Certificado · Fraunces 600</p>
+            <p class="familia__muestra" style="font-family:var(--f-doc);font-weight:600;font-size:clamp(1.75rem,1.4rem + 1.4vw,2.5rem);letter-spacing:-.01em;color:#0B2B2A">Certificado de donación</p>
+            <p style="font-family:var(--f-doc);font-size:var(--t-1);color:#46605E">Ley 49/2002, de 23 de diciembre, artículo 24</p>
+          </div>
+          <div class="lamina c-8">
+            <h3>Escala</h3>
+            <p>Base de 16 px y escalado fluido con <code>clamp()</code>. El tamaño «meta» (14 px) solo se usa en insignias, teclas, ejes y antetítulos, nunca en texto de lectura.</p>
+            <table class="escala">
+              <thead><tr><th scope="col">Token</th><th scope="col" class="opcional">Tamaño</th><th scope="col">Uso y muestra</th></tr></thead>
+              <tbody>
+                <tr><td><code>--t-cifra</code></td><td class="opcional">40 → 64</td><td><span class="cifra-l" style="font-size:var(--t-cifra)">18.437,50 €</span></td></tr>
+                <tr><td><code>--t-5</code></td><td class="opcional">32 → 44</td><td><span style="font-family:var(--f-titulo);font-weight:800;font-size:var(--t-5);letter-spacing:-.025em;line-height:1.1">Titular h1</span></td></tr>
+                <tr><td><code>--t-4</code></td><td class="opcional">26 → 32</td><td><span style="font-family:var(--f-titulo);font-weight:750;font-size:var(--t-4);letter-spacing:-.025em">Sección h2</span></td></tr>
+                <tr><td><code>--t-2</code></td><td class="opcional">20</td><td><span style="font-family:var(--f-titulo);font-weight:700;font-size:var(--t-2)">Tarjeta h3</span></td></tr>
+                <tr><td><code>--t-1</code></td><td class="opcional">18</td><td><span style="font-size:var(--t-1)">Entradilla y campos destacados</span></td></tr>
+                <tr><td><code>--t-0</code></td><td class="opcional">16</td><td>Texto, etiquetas y ayudas</td></tr>
+                <tr><td><code>--t-meta</code></td><td class="opcional">14</td><td><span class="antetitulo">Antetítulo · insignia</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="lamina c-4">
+            <h3>Cifras tabulares</h3>
+            <p>Con <code>tabular-nums</code> los importes se alinean como en contabilidad.</p>
+            <div class="cifras" aria-label="Ejemplo de importes alineados">
+              <span>37,50 €</span><span>250,00 €</span><span>1.655,50 €</span><span>18.437,50 €</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="seccion" aria-labelledby="forma">
+        <div class="seccion__cab">
+          <div><span class="seccion__num">03 · Tokens</span><h2 id="forma">Espacio, forma y profundidad</h2></div>
+          <p class="lead">Escala de 4 px, retícula de 12 columnas (8 en tableta, 4 en móvil) y sombras teñidas de turquesa con un borde de luz interior. Nada de bordes grises de 1 px en todo.</p>
+        </div>
+        <div class="reticula">
+          <div class="lamina c-12">
+            <h3>La retícula, con el bento del panel encima</h3>
+            <p>Asimetría intencionada: 8 + 4, luego 3 + 3 + 6, y la actividad ocupa dos filas. En móvil todo pasa a 4 columnas.</p>
+            <div class="reticula-demo" aria-hidden="true">
+              <div class="reticula-demo__cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="reticula-demo__bento">
+                <div class="b-8">Recaudado + anillo-sol <span>8 col</span></div>
+                <div class="b-4">Pendientes <span>4</span></div>
+                <div class="b-3">Donantes <span>3</span></div>
+                <div class="b-3">Recurrentes <span>3</span></div>
+                <div class="b-6 b-act">Actividad reciente <span>6 · 2 filas</span></div>
+                <div class="b-6">Donaciones por mes <span>6</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="lamina c-4">
+            <h3>Espacio</h3>
+            <p>Todo es múltiplo de 4.</p>
+            <div class="espacios">
+              <div class="espacio"><code>4</code><i style="width:4px"></i></div>
+              <div class="espacio"><code>8</code><i style="width:8px"></i></div>
+              <div class="espacio"><code>12</code><i style="width:12px"></i></div>
+              <div class="espacio"><code>16</code><i style="width:16px"></i></div>
+              <div class="espacio"><code>24</code><i style="width:24px"></i></div>
+              <div class="espacio"><code>32</code><i style="width:32px"></i></div>
+              <div class="espacio"><code>48</code><i style="width:48px"></i></div>
+              <div class="espacio"><code>64</code><i style="width:64px"></i></div>
+              <div class="espacio"><code>96</code><i style="width:96px"></i></div>
+            </div>
+          </div>
+          <div class="lamina c-4">
+            <h3>Radios</h3>
+            <p>Campos 8, botones 12, tarjetas 16, chips 999. El certificado, recto: es papel.</p>
+            <div class="radios">
+              <div class="radio-m" style="border-radius:8px">8</div>
+              <div class="radio-m" style="border-radius:12px">12</div>
+              <div class="radio-m" style="border-radius:16px">16</div>
+              <div class="radio-m" style="border-radius:999px;width:120px;height:44px;place-items:center">999</div>
+              <div class="radio-m" style="border-radius:0;background:#fff;color:#0B2B2A;box-shadow:0 8px 20px -10px rgb(0 90 85 / .5)">0 · A4</div>
+            </div>
+          </div>
+          <div class="lamina c-4 lamina--hundida">
+            <h3>Profundidad</h3>
+            <p>Sombras teñidas de turquesa, nunca grises.</p>
+            <div class="sombras">
+              <div class="sombra-m" style="box-shadow:var(--luz-interior),var(--contorno),var(--sombra-1)">1 · reposo</div>
+              <div class="sombra-m" style="box-shadow:var(--luz-interior),var(--contorno),var(--sombra-2)">2 · tarjeta</div>
+              <div class="sombra-m" style="box-shadow:var(--luz-interior),var(--contorno),var(--sombra-3)">3 · flota</div>
+            </div>
+          </div>
+          <div class="lamina c-12" style="position:relative;overflow:hidden;min-height:220px">
+            <div class="aurora"><div class="aurora__capa"></div></div>
+            <div style="position:relative;z-index:1;max-width:46ch;background:color-mix(in srgb,var(--superficie) 86%,transparent);padding:var(--e-5);border-radius:var(--r-tarjeta);box-shadow:var(--luz-interior),var(--contorno)">
+              <h3>Aurora + grano</h3>
+              <p class="sec" style="margin-top:var(--e-2)">Manchas difuminadas turquesa → aguamarina → sol al 25–35 % y un grano casi invisible para que no parezca un degradado de plantilla. Solo en el login, la cabecera de la ficha, la verificación y la franja del saludo del panel. Nunca hay texto sobre la parte saturada.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="seccion" aria-labelledby="iconos">
+        <div class="seccion__cab">
+          <div><span class="seccion__num">04 · Lenguaje</span><h2 id="iconos">Iconos</h2></div>
+          <p class="lead">Lucide en línea, trazo de 1,75 px y extremos redondeados (rima con Comfortaa). Siempre acompañan a un texto y llevan <code>aria-hidden</code>; los botones solo con icono llevan texto oculto.</p>
+        </div>
+        <div class="lamina">
+          <ul class="iconos" id="lista-iconos"></ul>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="seccion" aria-labelledby="sol">
+        <div class="seccion__cab">
+          <div><span class="seccion__num">05 · Lenguaje</span><h2 id="sol">El sol como sistema</h2></div>
+          <p class="lead">Una sola geometría (núcleo + 12 rayos a 30°, extremos redondeados) para todo: marca, carga, progreso, sello y recurrencia. «Cada donación enciende un rayo.»</p>
+        </div>
+        <div class="reticula">
+          <div class="lamina c-12">
+            <h3>Anillo de meses: dos opciones, lado a lado</h3>
+            <p>Cada rayo es un mes de 2026; encendido si hubo donaciones y más largo cuanto más se recaudó. Como da información, WCAG 1.4.11 pide 3:1. Propongo la A.</p>
+            <div class="anillos">
+              <div class="anillo-caso">
+                <div data-sol="meses" data-opcion="a" data-valores="1240,980,1655.5,0,2130,1460,0,0,1890,2475,3120,3487" data-actual="11" data-label="Opción A: 9 de 12 meses con donaciones"></div>
+                <p class="veredicto veredicto--ok"><svg class="i" aria-hidden="true"><use href="#i-circle-check"/></svg><span>A · Rayo en primario (5,3:1) con halo de sol. Se distingue también por forma: largo y grueso frente a corto y fino.</span></p>
+              </div>
+              <div class="anillo-caso anillo-caso--b">
+                <div data-sol="meses" data-opcion="b" data-valores="1240,980,1655.5,0,2130,1460,0,0,1890,2475,3120,3487" data-actual="11" data-label="Opción B: 9 de 12 meses con donaciones, solo en amarillo"></div>
+                <p class="veredicto veredicto--mal"><svg class="i" aria-hidden="true"><use href="#i-circle-alert"/></svg><span>B · Todo en sol: más cálido, pero el rayo da 1,4:1 sobre blanco. No cumple 1.4.11.</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lamina c-4 sol-ficha">
+            <h3>Marca provisional</h3>
+            <div class="sol-ficha__lienzo">
+              <span class="marca marca-grande" role="img" aria-label="afda · dona, marcador provisional"><span class="marca__afda">afda<span class="marca__sol" data-sol="marca"></span></span><span class="marca__sep">·</span><span class="marca__dona">dona</span></span>
+            </div>
+            <div class="sol-ficha__lienzo marca-sobre-profundo">
+              <span class="marca marca-grande marca-blanca" role="img" aria-label="afda · dona, versión en blanco"><span class="marca__afda">afda<span class="marca__sol" data-sol="marca"></span></span><span class="marca__sep">·</span><span class="marca__dona">dona</span></span>
+            </div>
+            <p class="sec">Hasta tener el permiso de AFDA. Luego, su logo oficial en color y en blanco.</p>
+          </div>
+
+          <div class="lamina c-4 sol-ficha">
+            <h3>Sello del certificado</h3>
+            <div class="sol-ficha__lienzo" style="background:#fff">
+              <div class="sello-demo" data-sol="sello" data-numero="2026-0042"></div>
+            </div>
+            <p class="sec">Tinta de imprenta (sale bien en blanco y negro), texto en curva y número en el centro. Sus 12 rayos se encienden al emitir (W2).</p>
+          </div>
+
+          <div class="lamina c-4 sol-ficha">
+            <h3>Verificación</h3>
+            <div class="sol-ficha__lienzo">
+              <div style="width:150px" data-sol="verificado"></div>
+            </div>
+            <p class="sec">Lo que ve quien escanea el QR: un sol con un check. Respira despacio.</p>
+          </div>
+
+          <div class="lamina c-4 sol-ficha">
+            <h3>Carga</h3>
+            <div class="sol-ficha__lienzo">
+              <p class="cargando" role="status"><span data-sol="carga" data-label=""></span>Preparando 23 certificados…</p>
+            </div>
+            <p class="sec">Los rayos se encienden uno a uno y el núcleo respira. Sin movimiento: rayos quietos y el texto.</p>
+          </div>
+
+          <div class="lamina c-4 sol-ficha">
+            <h3>Recurrente</h3>
+            <div class="sol-ficha__lienzo" style="gap:12px">
+              <span class="insignia insignia--sol"><span data-sol="recurrente" data-anios="1"></span>1 año</span>
+              <span class="insignia insignia--sol"><span data-sol="recurrente" data-anios="2"></span>2 años</span>
+              <span class="insignia insignia--sol"><span data-sol="recurrente" data-anios="3"></span>Recurrente · 3 años</span>
+            </div>
+            <p class="sec">Un arco de 3 rayos: años seguidos donando. Con 3 se aplica el 45 % en el IRPF.</p>
+          </div>
+
+          <div class="lamina c-4 sol-ficha">
+            <h3>Estado vacío</h3>
+            <div class="sol-ficha__lienzo">
+              <div class="vacio" style="padding:0"><div data-sol="vacio"></div><p>Aún no hay donaciones este año. ¡Registra la primera!</p></div>
+            </div>
+            <p class="sec">Un sol a medio salir: algo está por empezar.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="seccion" aria-labelledby="botones">
+        <div class="seccion__cab">
+          <div><span class="seccion__num">06 · Componentes</span><h2 id="botones">Botones</h2></div>
+          <p class="lead">44 px de alto como mínimo. Se hunden 1 px al pulsar. El estado de carga lleva el sol y <code>aria-busy</code>. El coral es solo para emitir.</p>
+        </div>
+        <div class="lamina">
+          <div class="estados">
+            <div class="estados__fila">
+              <p class="estados__nombre">Primario<small>Una acción principal por vista</small></p>
+              <div class="estados__celdas">
+                <div class="estado-celda"><button class="btn btn--primario" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Nueva donación</button><span>Normal</span></div>
+                <div class="estado-celda"><button class="btn btn--primario es-hover" type="button" tabindex="-1">Nueva donación</button><span>Hover</span></div>
+                <div class="estado-celda"><button class="btn btn--primario es-foco" type="button" tabindex="-1">Nueva donación</button><span>Foco</span></div>
+                <div class="estado-celda"><button class="btn btn--primario es-hover es-activo" type="button" tabindex="-1">Nueva donación</button><span>Pulsado</span></div>
+                <div class="estado-celda"><button class="btn btn--primario" type="button" disabled>Nueva donación</button><span>Deshabilitado</span></div>
+                <div class="estado-celda"><button class="btn btn--primario" type="button" aria-busy="true" aria-disabled="true"><span data-sol="carga" data-label=""></span>Guardando…</button><span>Cargando</span></div>
+              </div>
+            </div>
+            <div class="estados__fila">
+              <p class="estados__nombre">Secundario<small>Acciones de apoyo</small></p>
+              <div class="estados__celdas">
+                <div class="estado-celda"><button class="btn" type="button"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Descargar PDF</button><span>Normal</span></div>
+                <div class="estado-celda"><button class="btn es-hover" type="button" tabindex="-1">Descargar PDF</button><span>Hover</span></div>
+                <div class="estado-celda"><button class="btn es-foco" type="button" tabindex="-1">Descargar PDF</button><span>Foco</span></div>
+                <div class="estado-celda"><button class="btn" type="button" disabled>Descargar PDF</button><span>Deshabilitado</span></div>
+              </div>
+            </div>
+            <div class="estados__fila">
+              <p class="estados__nombre">Fantasma<small>Terciarias, barras</small></p>
+              <div class="estados__celdas">
+                <div class="estado-celda"><button class="btn btn--fantasma" type="button"><svg class="i" aria-hidden="true"><use href="#i-volume-2"/></svg>Leer en voz alta</button><span>Normal</span></div>
+                <div class="estado-celda"><button class="btn btn--fantasma es-hover" type="button" tabindex="-1">Leer en voz alta</button><span>Hover</span></div>
+                <div class="estado-celda"><span class="tip-ancla"><button class="btn btn--fantasma btn--icono" type="button" aria-describedby="tip-imprimir"><svg class="i" aria-hidden="true"><use href="#i-printer"/></svg><span class="sr-only">Imprimir</span></button><span class="tip" role="tooltip" id="tip-imprimir">Imprimir <span class="kbd"><span class="kbd-mod"></span>&nbsp;P</span></span></span><span>Solo icono + tooltip</span></div>
+              </div>
+            </div>
+            <div class="estados__fila">
+              <p class="estados__nombre">Emitir<small>Coral · exclusivo</small></p>
+              <div class="estados__celdas">
+                <div class="estado-celda"><button class="btn btn--emitir btn--lg" type="button"><span data-sol="marca" style="width:22px;height:22px"></span>Emitir certificado</button><span>Normal</span></div>
+                <div class="estado-celda"><button class="btn btn--emitir btn--lg es-hover" type="button" tabindex="-1">Emitir certificado</button><span>Hover</span></div>
+                <div class="estado-celda"><button class="btn btn--emitir btn--lg" type="button" disabled>Emitir certificado</button><span>Bloqueado: falta un dato del art. 24</span></div>
+                <div class="estado-celda"><button class="btn btn--emitir btn--lg" type="button" aria-busy="true" aria-disabled="true"><span data-sol="carga" data-label=""></span>Emitiendo…</button><span>Cargando</span></div>
+              </div>
+            </div>
+            <div class="estados__fila">
+              <p class="estados__nombre">Peligro<small>Bajas y borrados (RGPD)</small></p>
+              <div class="estados__celdas">
+                <div class="estado-celda"><button class="btn btn--peligro" type="button"><svg class="i" aria-hidden="true"><use href="#i-triangle-alert"/></svg>Dar de baja</button><span>Normal</span></div>
+                <div class="estado-celda"><button class="btn btn--peligro es-hover" type="button" tabindex="-1">Dar de baja</button><span>Hover</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="seccion" aria-labelledby="campos">
+        <div class="seccion__cab">
+          <div><span class="seccion__num">07 · Componentes</span><h2 id="campos">Campos</h2></div>
+          <p class="lead">Etiqueta siempre visible (nunca el <em>placeholder</em> como etiqueta), ayuda debajo, error con icono y texto, <code>aria-describedby</code> y <code>aria-invalid</code>. Prueba el NIF en vivo.</p>
+        </div>
+        <div class="reticula">
+          <div class="lamina c-7">
+            <h3>NIF con validación en vivo</h3>
+            <p>Escribe <code>12345678Z</code> (válido) o <code>12345678A</code> (letra mal). El check se dibuja con un trazo y el error da una sacudida de 2 px.</p>
+            <div class="campo">
+              <label class="campo__label" for="nif-demo">NIF del donante</label>
+              <span class="campo__ayuda" id="nif-demo-ayuda">DNI, NIE o CIF. Sin espacios ni guiones.</span>
+              <div class="campo__caja">
+                <input class="input" id="nif-demo" name="nif" data-nif autocomplete="off" spellcheck="false" inputmode="text"
+                       aria-describedby="nif-demo-ayuda nif-demo-error nif-demo-ok" style="text-transform:uppercase;font-variant-numeric:tabular-nums">
+                <svg class="campo__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              </div>
+              <span class="sr-only" id="nif-demo-ok" aria-live="polite" data-nif-ok></span>
+              <p class="campo__error" id="nif-demo-error" aria-live="assertive"><svg class="i" aria-hidden="true"><use href="#i-circle-alert"/></svg><span class="campo__error-txt"></span></p>
+            </div>
+          </div>
+          <div class="lamina c-5">
+            <h3>Importe</h3>
+            <p>Alineado a la derecha, con cifras tabulares y el € fuera del valor.</p>
+            <div class="campo">
+              <label class="campo__label" for="importe-demo">Importe</label>
+              <div class="campo__caja">
+                <input class="input input--importe" id="importe-demo" inputmode="decimal" value="37,50" aria-describedby="importe-demo-ayuda">
+                <span class="campo__sufijo" aria-hidden="true">€</span>
+              </div>
+              <span class="campo__ayuda" id="importe-demo-ayuda">Hasta dos decimales, con coma.</span>
+            </div>
+          </div>
+
+          <div class="lamina c-12">
+            <h3>Todos los estados</h3>
+            <p>Los estados hover y foco están forzados para documentarlos.</p>
+            <div class="campos-grid">
+              <div class="campo"><label class="campo__label" for="c1">Nombre <span class="campo__opc">· vacío</span></label><input class="input" id="c1" placeholder="Ej.: Lucía"></div>
+              <div class="campo"><label class="campo__label" for="c2">Nombre <span class="campo__opc">· hover</span></label><input class="input es-hover" id="c2" value="Lucía" tabindex="-1"></div>
+              <div class="campo"><label class="campo__label" for="c3">Nombre <span class="campo__opc">· foco</span></label><input class="input es-foco" id="c3" value="Lucía" tabindex="-1"></div>
+              <div class="campo es-valido"><label class="campo__label" for="c4">NIF <span class="campo__opc">· válido</span></label><div class="campo__caja"><input class="input" id="c4" value="12345678Z" tabindex="-1"><svg class="campo__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+              <div class="campo es-error"><label class="campo__label" for="c5">Fecha <span class="campo__opc">· error</span></label><input class="input" id="c5" value="18/12/2026" aria-invalid="true" aria-describedby="c5-e" tabindex="-1"><p class="campo__error" id="c5-e"><svg class="i" aria-hidden="true"><use href="#i-circle-alert"/></svg>La fecha no puede ser futura: hoy es 15/12/2026.</p></div>
+              <div class="campo"><label class="campo__label" for="c6">Ejercicio <span class="campo__opc">· deshabilitado</span></label><input class="input" id="c6" value="2026" disabled></div>
+              <div class="campo"><label class="campo__label" for="c7">Nº de certificado <span class="campo__opc">· solo lectura</span></label><input class="input" id="c7" value="2026-0042" readonly></div>
+              <div class="campo"><label class="campo__label" for="c8">Forma de pago</label><select class="select" id="c8"><option>Bizum</option><option>Transferencia</option><option>Tarjeta</option><option>Domiciliación</option><option>Efectivo</option></select></div>
+              <div class="campo"><label class="campo__label" for="c9">Buscar <span class="campo__opc">· con icono</span></label><div class="campo__caja"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input class="input" id="c9" type="search" placeholder="Nombre o NIF"></div></div>
+            </div>
+          </div>
+
+          <div class="lamina c-6">
+            <h3>Privacidad: casilla sin marcar + información básica</h3>
+            <p>La información básica va antes de la casilla, en lenguaje claro, y la casilla nunca viene marcada.</p>
+            <div class="rgpd">
+              <dl>
+                <dt>Responsable</dt><dd>AFDA (datos de demostración)</dd>
+                <dt>Finalidad</dt><dd>Gestionar tu donación y emitir el certificado fiscal.</dd>
+                <dt>Legitimación</dt><dd>Obligación legal (modelo 182) y tu consentimiento para lo demás.</dd>
+                <dt>Derechos</dt><dd>Acceder, corregir, exportar o suprimir tus datos. <a href="#campos">Más información</a></dd>
+              </dl>
+              <label class="casilla"><input type="checkbox" name="privacidad" required aria-describedby="priv-ayuda"><span>He leído la información de privacidad y acepto el tratamiento de mis datos.</span></label>
+              <span class="campo__ayuda" id="priv-ayuda">Versión 1.0 de la política, 15/12/2026.</span>
+            </div>
+          </div>
+
+          <div class="lamina c-6">
+            <h3>Importes en tarjetas + «te cuesta» en vivo</h3>
+            <p>80 % de deducción hasta 250 €. Cálculo orientativo.</p>
+            <fieldset class="importes" id="importes-demo">
+              <legend class="sr-only">Elige un importe</legend>
+              <label class="importe"><input type="radio" name="imp" value="10"><span class="importe__caja"><span class="importe__cifra">10 €</span><span class="importe__nota">Un taller</span></span></label>
+              <label class="importe"><input type="radio" name="imp" value="25"><span class="importe__caja"><span class="importe__cifra">25 €</span><span class="importe__nota">Una sesión</span></span></label>
+              <label class="importe"><input type="radio" name="imp" value="50" checked><span class="importe__caja"><span class="importe__cifra">50 €</span><span class="importe__nota">Un mes de grupo</span></span></label>
+              <label class="importe"><input type="radio" name="imp" value="0"><span class="importe__caja"><span class="importe__cifra">Otro</span><span class="importe__nota">Tú decides</span></span></label>
+            </fieldset>
+            <p class="coste" style="margin-top:var(--e-4)" aria-live="polite"><span>Si donas <b id="coste-dona">50,00 €</b>, te cuesta</span><strong id="coste-real">10,00 €</strong><span class="sec">Hacienda te devuelve <b id="coste-dev">40,00 €</b>.</span></p>
+          </div>
+
+          <div class="lamina c-12">
+            <h3>Interruptores y opciones segmentadas</h3>
+            <p>Para preferencias. Con <code>role="switch"</code> y grupos con <code>fieldset</code>/<code>legend</code>.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--e-6);align-items:flex-start">
+              <div style="min-width:min(100%,300px)">
+                <label class="interruptor"><span><strong>Avisarme de recurrencias</strong><br><span class="sec">Cuando a alguien le falte poco para el 45 %</span></span><input type="checkbox" role="switch" checked></label>
+                <label class="interruptor"><span><strong>Incluir carta de agradecimiento</strong></span><input type="checkbox" role="switch"></label>
+              </div>
+              <fieldset class="segmentos"><legend>Vista</legend><div class="segmentos__ops">
+                <label><input type="radio" name="vista" checked><span><svg class="i" aria-hidden="true"><use href="#i-chart-column"/></svg>Gráfico</span></label>
+                <label><input type="radio" name="vista"><span><svg class="i" aria-hidden="true"><use href="#i-table"/></svg>Tabla</span></label>
+              </div></fieldset>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="seccion" aria-labelledby="chips">
+        <div class="seccion__cab">
+          <div><span class="seccion__num">08 · Componentes</span><h2 id="chips">Chips, insignias y avatares</h2></div>
+          <p class="lead">Los chips filtran (son botones con <code>aria-pressed</code>); las insignias informan (no se pulsan). Los avatares de iniciales tienen el color generado a partir del nombre.</p>
+        </div>
+        <div class="reticula">
+          <div class="lamina c-7">
+            <h3>Filtros en chips</h3>
+            <p>Pulsa para activar. El seleccionado lleva un check, no solo color.</p>
+            <ul class="chips" role="list" aria-label="Filtrar donantes">
+              <li><button class="chip" type="button" aria-pressed="true"><svg class="i chip__marca" aria-hidden="true"><use href="#i-check"/></svg>Todos <span class="chip__n">147</span></button></li>
+              <li><button class="chip" type="button" aria-pressed="false"><svg class="i chip__marca" aria-hidden="true"><use href="#i-check"/></svg>Recurrentes <span class="chip__n">38</span></button></li>
+              <li><button class="chip" type="button" aria-pressed="false"><svg class="i chip__marca" aria-hidden="true"><use href="#i-check"/></svg>Personas <span class="chip__n">131</span></button></li>
+              <li><button class="chip" type="button" aria-pressed="false"><svg class="i chip__marca" aria-hidden="true"><use href="#i-check"/></svg>Empresas <span class="chip__n">16</span></button></li>
+              <li><button class="chip" type="button" aria-pressed="false"><svg class="i chip__marca" aria-hidden="true"><use href="#i-check"/></svg>Sin certificado <span class="chip__n">23</span></button></li>
+              <li><button class="chip" type="button" disabled>De baja <span class="chip__n">0</span></button></li>
+            </ul>
+          </div>
+          <div class="lamina c-5">
+            <h3>Avatares de iniciales</h3>
+            <p>Seis tintes con texto tinta (más de 10:1). El color sale del nombre: siempre el mismo para la misma persona.</p>
+            <div class="insignias-fila" id="avatares-demo"></div>
+          </div>
+          <div class="lamina c-12">
+            <h3>Insignias</h3>
+            <p>Siempre con texto. 14 px en negrita (meta).</p>
+            <div class="insignias-fila">
+              <span class="insignia insignia--sol"><span data-sol="recurrente" data-anios="3"></span>Recurrente · 3 años</span>
+              <span class="insignia"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Persona física</span>
+              <span class="insignia insignia--info"><svg class="i" aria-hidden="true"><use href="#i-building-2"/></svg>Empresa</span>
+              <span class="insignia insignia--exito"><svg class="i" aria-hidden="true"><use href="#i-circle-check"/></svg>Certificado emitido</span>
+              <span class="insignia insignia--pendiente"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg>Pendiente</span>
+              <span class="insignia insignia--error"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Anulado</span>
+              <span class="insignia insignia--neutra">Bizum</span>
+              <span class="insignia insignia--sol"><svg class="i" aria-hidden="true"><use href="#i-triangle-alert"/></svg>Por debajo de 15 €</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="seccion" aria-labelledby="tablas">
+        <div class="seccion__cab">
+          <div><span class="seccion__num">09 · Componentes</span><h2 id="tablas">Tablas que pasan a tarjetas</h2></div>
+          <p class="lead">Por debajo de 640 px cada fila se convierte en una tarjeta con pares etiqueta–valor (<code>data-label</code>). Sin scroll horizontal. El NIF siempre enmascarado en los listados.</p>
+        </div>
+        <div class="tabla-marco">
+          <table class="tabla tabla--resp">
+            <caption>Últimas donaciones de diciembre de 2026</caption>
+            <thead><tr><th scope="col">Donante</th><th scope="col">Fecha</th><th scope="col">Forma de pago</th><th scope="col" class="importe">Importe</th><th scope="col">Certificado</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="persona"><span class="avatar" data-av="2" aria-hidden="true">LF</span><span><span class="persona__nombre">Lucía Ferrer Abad</span><br><span class="persona__meta">***4567*</span></span></span></th><td data-label="Fecha">14/12/2026</td><td data-label="Forma de pago">Bizum</td><td data-label="Importe" class="importe">37,50 €</td><td data-label="Certificado"><span class="insignia insignia--pendiente">Pendiente</span></td></tr>
+              <tr><th scope="row"><span class="persona"><span class="avatar" data-av="4" aria-hidden="true">TE</span><span><span class="persona__nombre">Talleres Ebro S.L.</span><br><span class="persona__meta">B***8412*</span></span></span></th><td data-label="Fecha">12/12/2026</td><td data-label="Forma de pago">Transferencia</td><td data-label="Importe" class="importe">250,00 €</td><td data-label="Certificado"><span class="insignia insignia--exito">Emitido</span></td></tr>
+              <tr><th scope="row"><span class="persona"><span class="avatar" data-av="5" aria-hidden="true">ME</span><span><span class="persona__nombre">Mohamed El Idrissi</span><br><span class="persona__meta">***2093*</span></span></span></th><td data-label="Fecha">09/12/2026</td><td data-label="Forma de pago">Domiciliación</td><td data-label="Importe" class="importe">20,00 €</td><td data-label="Certificado"><span class="insignia insignia--pendiente">Pendiente</span></td></tr>
+              <tr><th scope="row"><span class="persona"><span class="avatar" data-av="3" aria-hidden="true">PG</span><span><span class="persona__nombre">Pilar Gimeno Cebrián</span><br><span class="persona__meta">***7751*</span></span></span></th><td data-label="Fecha">03/12/2026</td><td data-label="Forma de pago">Tarjeta</td><td data-label="Importe" class="importe">120,00 €</td><td data-label="Certificado"><span class="insignia insignia--exito">Emitido</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="seccion" aria-labelledby="avisos">
+        <div class="seccion__cab">
+          <div><span class="seccion__num">10 · Componentes</span><h2 id="avisos">Avisos, toasts y tooltips</h2></div>
+          <p class="lead">Los toasts se anuncian en una región <code>aria-live="polite"</code>, duran 6 s, se pausan al pasar el ratón o al enfocarlos y se cierran con teclado. Los tooltips se ocultan con Esc.</p>
+        </div>
+        <div class="reticula">
+          <div class="lamina c-7" style="display:grid;gap:var(--e-3)">
+            <h3>Avisos en línea</h3>
+            <div class="aviso"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><p>El cálculo es orientativo: no incluye el límite del 15 % de la base liquidable ni las deducciones autonómicas.</p></div>
+            <div class="aviso aviso--sol"><svg class="i" aria-hidden="true"><use href="#i-triangle-alert"/></svg><p><strong>A Lucía le faltan 12,50 € este año</strong> para mantener el 45 % por recurrencia.</p></div>
+            <div class="aviso aviso--error"><svg class="i" aria-hidden="true"><use href="#i-circle-alert"/></svg><p><strong>No se puede emitir todavía:</strong> falta el domicilio fiscal del donante.</p></div>
+          </div>
+          <div class="lamina c-5">
+            <h3>Toasts</h3>
+            <p>Pruébalos.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--e-3)">
+              <button type="button" class="btn" data-toast="exito">Éxito</button>
+              <button type="button" class="btn" data-toast="info">Información</button>
+              <button type="button" class="btn" data-toast="error">Error</button>
+            </div>
+            <hr>
+            <h3>Atajos visibles</h3>
+            <p class="sec" style="margin-top:var(--e-2)">Abrir la paleta: <kbd><span class="kbd-mod"></span>&nbsp;K</kbd> · Nueva donación: <kbd>N</kbd> · Imprimir: <kbd><span class="kbd-mod"></span>&nbsp;P</kbd></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="seccion" aria-labelledby="estados">
+        <div class="seccion__cab">
+          <div><span class="seccion__num">11 · Componentes</span><h2 id="estados">Carga, vacío y error</h2></div>
+          <p class="lead">Los <em>skeletons</em> tienen la forma real de lo que va a aparecer (no barras genéricas) y el vacío propone la siguiente acción.</p>
+        </div>
+        <div class="reticula">
+          <div class="lamina c-4" aria-busy="true" aria-label="Cargando donantes">
+            <h3>Cargando</h3>
+            <p>La fila de donante, en esqueleto.</p>
+            <div style="display:grid;gap:var(--e-4)">
+              <div style="display:flex;gap:12px;align-items:center"><span class="esqueleto esqueleto--circulo" style="width:44px;height:44px"></span><span style="flex:1;display:grid;gap:8px"><span class="esqueleto esqueleto--linea" style="width:70%"></span><span class="esqueleto esqueleto--linea" style="width:40%"></span></span><span class="esqueleto esqueleto--linea" style="width:56px"></span></div>
+              <div style="display:flex;gap:12px;align-items:center"><span class="esqueleto esqueleto--circulo" style="width:44px;height:44px"></span><span style="flex:1;display:grid;gap:8px"><span class="esqueleto esqueleto--linea" style="width:55%"></span><span class="esqueleto esqueleto--linea" style="width:35%"></span></span><span class="esqueleto esqueleto--linea" style="width:56px"></span></div>
+              <div style="display:flex;gap:12px;align-items:center"><span class="esqueleto esqueleto--circulo" style="width:44px;height:44px"></span><span style="flex:1;display:grid;gap:8px"><span class="esqueleto esqueleto--linea" style="width:62%"></span><span class="esqueleto esqueleto--linea" style="width:30%"></span></span><span class="esqueleto esqueleto--linea" style="width:56px"></span></div>
+            </div>
+          </div>
+          <div class="lamina c-4">
+            <h3>Vacío</h3>
+            <div class="vacio"><div data-sol="vacio"></div><p><strong>Aún no hay donantes.</strong><br>Cuando registres el primero, aparecerá aquí.</p><a class="btn btn--primario" href="05-nueva-donacion.html"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Dar de alta</a></div>
+          </div>
+          <div class="lamina c-4">
+            <h3>Error</h3>
+            <div class="vacio">
+              <svg class="i" style="width:48px;height:48px;color:var(--error)" aria-hidden="true"><use href="#i-circle-alert"/></svg>
+              <p><strong>No he podido cargar las donaciones.</strong><br>Puede que se haya cortado la conexión. Tus datos están a salvo.</p>
+              <button type="button" class="btn"><svg class="i" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>Reintentar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="seccion" aria-labelledby="navegacion">
+        <div class="seccion__cab">
+          <div><span class="seccion__num">12 · Patrones</span><h2 id="navegacion">Navegación</h2></div>
+          <p class="lead">Barra lateral en escritorio, carril de iconos en tableta y barra inferior en móvil con «Nueva donación» en el centro, que es lo que más se hace.</p>
+        </div>
+        <div class="reticula">
+          <div class="lamina c-5">
+            <h3>Barra lateral</h3>
+            <p>El elemento activo con tinte y <code>aria-current="page"</code>.</p>
+            <nav class="marco-lateral" aria-label="Ejemplo de barra lateral">
+              <div class="nav-lat">
+                <a href="02-panel.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="nav-lat__txt">Panel</span></a>
+                <a href="03-donantes.html"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span class="nav-lat__txt">Donantes</span></a>
+                <a href="05-nueva-donacion.html"><svg class="i" aria-hidden="true"><use href="#i-euro"/></svg><span class="nav-lat__txt">Donaciones</span></a>
+                <a href="06-certificado.html"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg><span class="nav-lat__txt">Certificados</span></a>
+                <a href="#navegacion"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span class="nav-lat__txt">Exportar (182)</span></a>
+              </div>
+            </nav>
+          </div>
+          <div class="lamina c-7">
+            <h3>Barra inferior (móvil)</h3>
+            <p>Cinco destinos con texto bajo el icono y objetivos de 52 px.</p>
+            <div class="marco-movil">
+              <div class="marco-movil__cont" aria-hidden="true">
+                <span class="esqueleto" style="height:96px"></span><span class="esqueleto" style="height:64px"></span><span class="esqueleto" style="height:64px"></span>
+              </div>
+              <nav class="nav-inferior" aria-label="Ejemplo de barra inferior">
+                <a href="02-panel.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-layout-dashboard"/></svg>Panel</a>
+                <a href="03-donantes.html"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg>Donantes</a>
+                <a href="05-nueva-donacion.html"><span class="nav-inferior__mas"><svg class="i i--lg" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="sr-only">Nueva donación</span></a>
+                <a href="06-certificado.html"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg>Certificados</a>
+                <a href="#navegacion"><svg class="i" aria-hidden="true"><use href="#i-ellipsis"/></svg>Más</a>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section class="seccion" aria-labelledby="movimiento">
+        <div class="seccion__cab">
+          <div><span class="seccion__num">13 · Movimiento</span><h2 id="movimiento">Movimiento sereno</h2></div>
+          <p class="lead">Solo <code>transform</code> y <code>opacity</code>, de 150 a 400 ms con <code>cubic-bezier(.2,.8,.2,1)</code>; las de ambiente, más largas. Nada rebota ni parpadea. Activa el interruptor y vuelve a reproducirlas: todas tienen un estado final quieto.</p>
+        </div>
+
+        <label class="interruptor interruptor--destacado" style="margin-bottom:var(--e-5)">
+          <span><strong>Reducir movimiento</strong><br><span class="sec">Igual que en el panel de accesibilidad</span></span>
+          <input type="checkbox" role="switch" data-interruptor-mov>
+        </label>
+
+        <div class="demos">
+          <article class="demo">
+            <div class="demo__cab"><span class="demo__cod">W1</span><h3>Amanecer</h3></div>
+            <div class="demo__escenario" id="demo-w1" style="background:var(--fondo)">
+              <div class="aurora"><div class="aurora__capa"></div></div>
+              <div class="amanecer-cartas"><div data-entra style="--i:0"></div><div data-entra style="--i:1"></div><div data-entra style="--i:2"></div></div>
+            </div>
+            <div class="demo__pie"><p>Tras el login la aurora sube y aclara (800 ms) y las tarjetas entran cada 50 ms.</p><button type="button" class="btn" data-reproducir="demo-w1" data-clase="amanece"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Reproducir</button></div>
+          </article>
+
+          <article class="demo">
+            <div class="demo__cab"><span class="demo__cod">W2</span><h3>Sello-sol</h3></div>
+            <div class="demo__escenario demo-cert" id="demo-w2">
+              <div class="mini-cert cert-hoja">
+                <h4>Certificado de donación</h4><i style="width:60%"></i><i></i><i style="width:85%"></i><i style="width:70%"></i><i></i><i style="width:40%"></i>
+                <div class="cert-qr" data-qr="7F3K-9QXM" aria-hidden="true"></div>
+                <div class="sello" data-sol="sello" data-numero="2026-0042"></div>
+              </div>
+            </div>
+            <div class="demo__pie"><p>La hoja se asienta, el sello se estampa, sus 12 rayos se encienden y aparece el QR.</p><button type="button" class="btn btn--emitir" data-reproducir="demo-w2" data-clase="emitido"><span data-sol="marca" style="width:20px;height:20px"></span>Emitir</button></div>
+          </article>
+
+          <article class="demo">
+            <div class="demo__cab"><span class="demo__cod">W3</span><h3>Rayos de meses</h3></div>
+            <div class="demo__escenario" id="demo-w3">
+              <div style="width:200px" data-sol="meses" data-valores="1240,980,1655.5,0,2130,1460,0,0,1890,2475,3120,3487" data-actual="11" data-label="9 de 12 meses con donaciones"></div>
+            </div>
+            <div class="demo__pie"><p>Un rayo por mes con donaciones al entrar en pantalla. Con <code>animation-timeline: view()</code> si está por debajo.</p><button type="button" class="btn" id="rep-w3"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Reproducir</button></div>
+          </article>
+
+          <article class="demo">
+            <div class="demo__cab"><span class="demo__cod">W4</span><h3>View Transitions</h3></div>
+            <div class="demo__escenario">
+              <div class="vt-escena" id="vt-escena">
+                <div class="vt-tarjeta"><span class="avatar" data-av="2" aria-hidden="true">LF</span><div><span class="vt-nombre">Lucía Ferrer Abad</span><p class="vt-extra">Donante desde 2024 · 3 años seguidos</p></div></div>
+              </div>
+            </div>
+            <div class="demo__pie"><p>La tarjeta del donante se convierte en la cabecera de su ficha. Entre páginas: <code>@view-transition</code>.</p><button type="button" class="btn" id="rep-w4" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>Abrir ficha</button></div>
+          </article>
+
+          <article class="demo">
+            <div class="demo__cab"><span class="demo__cod">W5</span><h3>Sol que respira</h3></div>
+            <div class="demo__escenario">
+              <div style="display:flex;gap:var(--e-6);align-items:center">
+                <div style="width:110px" class="respira" data-sol="marca"></div>
+                <p class="cargando" role="status"><span data-sol="carga" data-label=""></span>Cargando…</p>
+              </div>
+            </div>
+            <div class="demo__pie"><p>De 1 a 1,04 cada 4 s, como una respiración. En el login y en la carga.</p></div>
+          </article>
+
+          <article class="demo">
+            <div class="demo__cab"><span class="demo__cod">W6</span><h3>Cifras que cuentan</h3></div>
+            <div class="demo__escenario">
+              <p class="cifra-xl"><span class="contador" id="demo-w6" data-valor="18437.5" data-formato="eur"><span class="sr-only">18.437,50 €</span><span aria-hidden="true">18.437,50 €</span></span></p>
+            </div>
+            <div class="demo__pie"><p>Con <code>Intl.NumberFormat('es-ES')</code>. El valor final está siempre en el DOM para el lector de pantalla.</p><button type="button" class="btn" id="rep-w6"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Reproducir</button></div>
+          </article>
+
+          <article class="demo">
+            <div class="demo__cab"><span class="demo__cod">W7</span><h3>Spotlight</h3></div>
+            <div class="demo__escenario" style="padding:0">
+              <div class="tarjeta spot spot-demo"><p><strong>Pasa el ratón por aquí</strong><br><span class="sec">Halo turquesa, solo con puntero fino.</span></p></div>
+            </div>
+            <div class="demo__pie"><p>Se mueve con <code>transform</code>; en táctil y con movimiento reducido no aparece.</p></div>
+          </article>
+
+          <article class="demo">
+            <div class="demo__cab"><span class="demo__cod">W8</span><h3>Lote completado</h3></div>
+            <div class="demo__escenario">
+              <div class="ola-demo"><p class="cifra-l">124</p><p class="sec">certificados anuales de 2026</p></div>
+            </div>
+            <div class="demo__pie"><p>Una ola de luz cruza la pantalla. Sin confeti.</p><button type="button" class="btn btn--emitir" id="rep-w8"><span data-sol="marca" style="width:20px;height:20px"></span>Emitir el lote</button></div>
+          </article>
+
+          <article class="demo demo--ancha">
+            <div class="demo__cab"><span class="demo__cod">μ</span><h3>Microinteracciones</h3></div>
+            <div class="demo__escenario" style="min-height:120px">
+              <div style="display:flex;flex-wrap:wrap;gap:var(--e-4);justify-content:center;align-items:center">
+                <button type="button" class="btn btn--primario">Púlsame: me hundo</button>
+                <button type="button" class="btn" id="rep-sacude"><svg class="i" aria-hidden="true"><use href="#i-circle-alert"/></svg>Probar un error</button>
+                <input class="input" id="sacude-demo" aria-label="Campo de ejemplo para la sacudida" value="12345678A" style="width:180px;border-color:var(--error);border-width:2px">
+                <button type="button" class="btn" data-abrir-paleta><svg class="i" aria-hidden="true"><use href="#i-command"/></svg>Paleta <kbd><span class="kbd-mod"></span>&nbsp;K</kbd></button>
+              </div>
+            </div>
+            <div class="demo__pie"><p>Hundimiento de 1 px al pulsar, sacudida de 2 px como máximo, check del NIF con trazo (sección Campos) y la paleta con el fondo desenfocado.</p></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="pie pie--marca">
+    <div class="pie__in">
+      <p>afda · dona — mockups de alta fidelidad. Todos los datos son ficticios.</p>
+      <nav aria-label="Información legal">
+        <ul>
+          <li><a href="index.html#legales">Aviso legal</a></li>
+          <li><a href="index.html#legales">Privacidad</a></li>
+          <li><a href="index.html#legales">Cookies</a></li>
+          <li><a href="index.html#legales">Accesibilidad</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/iconos.js"></script>
+  <script src="assets/js/sol.js"></script>
+  <script src="assets/js/afda.js"></script>
+  <script>
+    (function () {
+      const A = window.AFDA, $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+      /* ---- Contraste WCAG en vivo ---- */
+      const hex = (v) => { v = v.trim(); if (v[0] !== '#') return null; if (v.length === 4) v = '#' + [...v.slice(1)].map((c) => c + c).join(''); return [1, 3, 5].map((i) => parseInt(v.slice(i, i + 2), 16)); };
+      const lum = (rgb) => { const [r, g, b] = rgb.map((c) => { c /= 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+      const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+      const valor = (el, t) => (t.startsWith('--') ? getComputedStyle(el).getPropertyValue(t) : t);
+      function contrastes() {
+        $$('[data-fg]').forEach((m) => {
+          const fg = hex(valor(m, m.dataset.fg)), bg = hex(valor(m, m.dataset.bg)), out = $('[data-ratio]', m);
+          $$('[data-hex]', m).forEach((h) => (h.textContent = valor(m, h.dataset.hex).trim().toUpperCase()));
+          if (!fg || !bg || !out) return;
+          const r = ratio(fg, bg), min = +(m.dataset.min || 4.5), ok = r >= min;
+          out.className = `ratio ${ok ? 'ratio--ok' : 'ratio--mal'}`;
+          out.innerHTML = `${A.ico(ok ? 'circle-check' : 'circle-alert')}${A.fmt.pct.format(r)}:1 · ${ok ? `cumple (≥ ${A.fmt.pct.format(min)})` : 'no cumple'}`;
+        });
+      }
+      contrastes();
+      document.addEventListener('afda:prefs', () => requestAnimationFrame(contrastes));
+
+      /* ---- Lista de iconos ---- */
+      $('#lista-iconos').innerHTML = $$('symbol[id^="i-"]').map((s) => `<li>${A.ico(s.id.slice(2))}<code>${s.id.slice(2)}</code></li>`).join('');
+
+      /* ---- Avatares: color estable a partir del nombre ---- */
+      const avatar = (nombre) => {
+        let h = 0; for (const c of nombre) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+        const ini = nombre.replace(/ (S\.L\.|S\.A\.)$/, '').split(' ').filter((p) => p.length > 2 || /^[A-ZÁÉÍÓÚ]/.test(p)).slice(0, 2).map((p) => p[0]).join('');
+        return `<span class="tip-ancla"><span class="avatar" data-av="${(h % 6) + 1}" tabindex="0" role="img" aria-label="${nombre}">${ini}</span><span class="tip" role="tooltip">${nombre}</span></span>`;
+      };
+      $('#avatares-demo').innerHTML = ['Lucía Ferrer Abad', 'Jorge Sanz Lacasa', 'Amaia Etxeberria Ruiz', 'Mohamed El Idrissi', 'Pilar Gimeno Cebrián', 'Talleres Ebro S.L.'].map(avatar).join('');
+
+      /* ---- Chips ---- */
+      $$('.chip[aria-pressed]').forEach((c) => c.addEventListener('click', () => c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'))));
+
+      /* ---- Toasts ---- */
+      const T = {
+        exito: { tipo: 'exito', titulo: 'Donación guardada', texto: 'Lucía Ferrer Abad · 37,50 € · Bizum' },
+        info: { tipo: 'info', titulo: 'Recuerda', texto: 'El modelo 182 se presenta en enero.' },
+        error: { tipo: 'error', titulo: 'No se ha guardado', texto: 'Revisa el NIF: la letra no corresponde.' }
+      };
+      $$('[data-toast]').forEach((b) => b.addEventListener('click', () => A.toast(T[b.dataset.toast])));
+
+      /* ---- «Te cuesta» en vivo (80 % hasta 250 €; 40 %/45 % el resto) ---- */
+      const calc = (v) => { const d = Math.min(v, 250) * .8 + Math.max(0, v - 250) * .4; return { d, coste: v - d }; };
+      $('#importes-demo').addEventListener('change', (e) => {
+        const v = +e.target.value || 100, { d, coste } = calc(v);
+        $('#coste-dona').textContent = A.fmt.eur.format(v); $('#coste-real').textContent = A.fmt.eur.format(coste); $('#coste-dev').textContent = A.fmt.eur.format(d);
+      });
+
+      /* ---- QR de demostración (NO escaneable: patrón con semilla) ---- */
+      $$('[data-qr]').forEach((el) => {
+        let s = [...el.dataset.qr].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) >>> 0;
+        const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+        const n = 25, fin = (x, y) => (x < 7 && y < 7) || (x > n - 8 && y < 7) || (x < 7 && y > n - 8);
+        let d = '';
+        for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!fin(x, y) && rnd() > .52) d += `M${x} ${y}h1v1h-1z`;
+        const f = (x, y) => `M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5zM${x + 2} ${y + 2}h3v3h-3z`;
+        el.innerHTML = `<svg viewBox="-1 -1 27 27" width="100%" height="100%" shape-rendering="crispEdges"><rect x="-1" y="-1" width="27" height="27" fill="#fff"/><path fill="#0B2B2A" fill-rule="evenodd" d="${f(0, 0)}${f(n - 7, 0)}${f(0, n - 7)}${d}"/></svg>`;
+      });
+
+      /* ---- Demos de movimiento ---- */
+      $$('[data-reproducir]').forEach((b) => b.addEventListener('click', () => A.reproducir($('#' + b.dataset.reproducir), b.dataset.clase)));
+      $('#rep-w3').addEventListener('click', () => { const s = $('#demo-w3 svg'); s.classList.remove('por-scroll'); A.reproducir(s, 'encender'); });
+      $('#rep-w6').addEventListener('click', () => A.contar($('#demo-w6')));
+      $('#rep-w8').addEventListener('click', () => A.ola({ titulo: '¡124 certificados listos!', texto: 'Ejercicio 2026 · en un único PDF de 3,2 MB' }));
+      $('#rep-sacude').addEventListener('click', () => A.hayMovimiento() ? A.reproducir($('#sacude-demo'), 'sacude') : $('#sacude-demo').focus());
+      $('#rep-w4').addEventListener('click', (e) => {
+        const esc = $('#vt-escena'), btn = e.currentTarget;
+        const cambiar = () => { const ab = esc.classList.toggle('abierta'); btn.setAttribute('aria-pressed', String(ab)); btn.lastChild.textContent = ab ? 'Volver a la lista' : 'Abrir ficha'; };
+        if (document.startViewTransition && A.hayMovimiento()) document.startViewTransition(cambiar); else cambiar();
+      });
+
+      /* ---- Índice: plegado en móvil y sección actual resaltada ---- */
+      const det = $('.indice');
+      if (innerWidth < 1024) det.open = false;
+      $$('.indice a').forEach((a) => a.addEventListener('click', () => { if (innerWidth < 1024) det.open = false; }));
+      const enlaces = new Map($$('.indice a').map((a) => [a.getAttribute('href').slice(1), a]));
+      const espia = new IntersectionObserver((ents) => ents.forEach((en) => {
+        if (!en.isIntersecting) return;
+        enlaces.forEach((a) => a.removeAttribute('aria-current'));
+        enlaces.get(en.target.id)?.setAttribute('aria-current', 'true');
+      }), { rootMargin: '-70px 0px -60% 0px' });
+      $$('.seccion h2[id]').forEach((h) => espia.observe(h));
+    })();
+  </script>
+</body>
+</html>
